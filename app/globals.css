@@ -1,26 +1,99 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+html[data-theme="dark"] {
+  --bg-page: #0a0a0a;
+  --bg-surface: #121417;
+  --bg-card: #141414;
+  --bg-card-hover: #1b1d24;
+  --bg-glass: rgba(16, 18, 22, 0.78);
+  --text-primary: #f5f7ff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --brand-blue: #0097fe;
+  --brand-blue-deep: #0944df;
+  --brand-cyan: #00f0ff;
+  --brand-gold: #fbbf24;
+  --brand-amber: #f59e0b;
+  --grid-line: rgba(255, 255, 255, 0.045);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg-page: #f8fbff;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.85);
+  --text-primary: #07111f;
+  --text-secondary: #334155;
+  --text-muted: #526179;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --brand-blue: #0944df;
+  --brand-blue-deep: #0097fe;
+  --brand-cyan: #0284c7;
+  --brand-gold: #d97706;
+  --brand-amber: #ea580c;
+  --grid-line: rgba(9, 68, 223, 0.045);
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-hind), var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-hind), var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Rakib's Classroom subtle dot-grid background */
+.rc-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.rc-section-panel {
+  background: linear-gradient(180deg, var(--bg-surface), var(--bg-page));
+  border: 1px solid var(--border-subtle);
+}
+
+.rc-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rc-card:hover {
+  border-color: rgba(0, 151, 254, 0.35);
+  box-shadow: 0 12px 32px -12px rgba(0, 151, 254, 0.2);
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 10px rgba(249, 115, 22, 0);
+  }
+}
+
+.rc-helpline-pulse {
+  animation: pulse-soft 2.8s infinite;
 }
