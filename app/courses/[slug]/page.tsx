@@ -34,9 +34,199 @@ interface CourseDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
-function getRichAcademicDetails(categorySlug: string, courseTitle: string) {
+function getRichAcademicDetails(
+  categorySlug: string,
+  courseTitle: string,
+  courseSlug: string,
+  instructorName: string,
+  highlights: string
+) {
+  const hay = `${courseTitle} ${courseSlug}`.toLowerCase();
+  const parsedHighlights = highlights
+    ? highlights
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+    : [];
+
+  // 1. HSC 28 — Subject-specific tailored breakdowns
+  if (categorySlug === "hsc-28" || hay.includes("hsc-28") || hay.includes("hsc 28")) {
+    if (hay.includes("pcmb")) {
+      return {
+        booksAddonPrice: 6000,
+        stats: [
+          "HSC 28-এর সব ২৬–২৭টি একাডেমিক সাইকেল এক বান্ডেলে (১ম + ২য় পত্র)",
+          "Physics, Chemistry, Higher Math, Biology + EBI ফুল সিলেবাস কাভারেজ",
+          "ফেসবুক প্রাইভেট গ্রুপ + ওয়েব অ্যাপে লাইভ ও আনলিমিটেড রেকর্ডেড ক্লাস",
+        ],
+        schedule: {
+          start: "HSC 28 ফুল একাডেমিক সেশন (চলমান)",
+          end: "HSC 2028 বোর্ড ও এডমিশন টেস্ট শেষ না হওয়া পর্যন্ত সব ক্লাস রেকর্ডেড থাকবে",
+        },
+        teachers: [
+          { subject: "Physics", names: "অপূর্ব অপু (BUET) ও এম মাশরুর হোসাইন (BUET)" },
+          { subject: "Higher Math", names: "অভি দত্ত তুষার (BUET) ও কাজী রাকিবুল হাসান (BUET CSE)" },
+          { subject: "Chemistry", names: "সঞ্জয় দাদা (BUET) / পাহলভী ও হিমেল ভাইয়া" },
+          { subject: "Biology & EBI", names: "ACS এক্সপার্ট বায়োলজি ও বাংলা-ইংরেজি-ICT প্যানেল" },
+        ],
+        features: [
+          "প্রতিটি সাইকেলের বেসিক থেকে এডভান্স ও এডমিশন-লিঙ্কড কনসেপ্ট ক্লাস",
+          "ফেসবুক প্রাইভেট গ্রুপ এবং ওয়েব অ্যাপে একসাথে লাইভ + সিরিয়াল অনুযায়ী রেকর্ডিং",
+          "প্রতিটি অধ্যায়ের লেকচার শিট, প্র্যাকটিস প্রবলেম ও ফর্মুলা নোট",
+          "প্রতি সপ্তাহে প্রবলেম সলভিং ক্লাস ও অধ্যায়ভিত্তিক পরীক্ষা",
+          "HSC ও Admission টেস্ট শেষ হওয়া পর্যন্ত পুরো আর্কাইভ অ্যাক্সেস",
+        ],
+        intro: `${courseTitle} হলো HSC 28 বিজ্ঞান বিভাগের পূর্ণাঙ্গ অল-ইন-ওয়ান প্যাকেজ—এক বান্ডেলেই বোর্ড ও বুয়েট/মেডিকেল/ঢাবি এডমিশনের শক্ত ভিত্তি তৈরি হবে।`,
+      };
+    }
+
+    if (hay.includes("bio") || hay.includes("জীববিজ্ঞান")) {
+      return {
+        booksAddonPrice: 1700,
+        stats: [
+          "HSC 28 বায়োলজি একাডেমিক কোর্সের সব সাইকেলের অধ্যায় একসাথে",
+          "Botany (১ম পত্র) + Zoology (২য় পত্র) ফুল সিলেবাস + মেডিকেল এডমিশন টেকনিক",
+          "প্রতি সপ্তাহে প্রবলেম সলভিং ক্লাস ও অধ্যায়ভিত্তিক পর্যাপ্ত পরীক্ষা",
+        ],
+        schedule: {
+          start: "HSC 28 Biology Academic Session (চলমান)",
+          end: "তোমাদের HSC পরীক্ষা এবং Admission টেস্ট শেষ না হওয়া পর্যন্ত সবগুলো ক্লাস রেকর্ডেড থাকবে",
+        },
+        teachers: [
+          {
+            subject: "HSC Biology",
+            names: instructorName || "ACS এক্সপার্ট মেডিকেল ও বায়োলজি টিচার প্যানেল",
+          },
+        ],
+        features: [
+          "HSC 28 ব্যাচের বায়োলজি একাডেমিক কোর্সের Total Combo-এর সকল সাইকেলের অধ্যায়গুলো একসাথে ক্লাস করানো হবে",
+          "ক্লাসগুলো একসাথে ফেসবুক প্রাইভেট গ্রুপে এবং ওয়েব অ্যাপে লাইভ হবে; সিরিয়াল ওয়াইজ রেকর্ডেড ভিডিও থাকবে",
+          "একদম বেসিক থেকে শুরু করে প্রতিটি চ্যাপ্টারের সকল প্রয়োজনীয় টপিক ও এডমিশনের গুরুত্বপূর্ণ টেকনিক কভার করা হবে",
+          "তোমাদের পার্সোনাল প্রবলেম সলভিংয়ের জন্য প্রতি সপ্তাহে প্রবলেম সলভিং ক্লাস নেওয়া হবে",
+          "প্রতি সপ্তাহে যতটুকু পড়ানো হবে তার ওপর পরীক্ষা নিয়ে এখন থেকেই সর্বোচ্চ প্রস্তুতি নিশ্চিত করা হবে",
+        ],
+        intro: `যাদের টার্গেট HSC Biology-তে শক্ত ভিত্তি তৈরি করা এবং মেডিকেল/ভার্সিটি Admission প্রস্তুতিতে এগিয়ে থাকা—তাদের জন্য ${courseTitle} হলো সেরা সমাধান।`,
+      };
+    }
+
+    if (hay.includes("phy") || hay.includes("পদার্থ")) {
+      return {
+        booksAddonPrice: 2000,
+        stats: [
+          "HSC 28 Physics ১ম ও ২য় পত্রের সাইকেলভিত্তিক ফুল একাডেমিক কাভারেজ",
+          "কনসেপ্ট + ম্যাথমেটিকাল প্রবলেম সলভিং + ইঞ্জিনিয়ারিং/বোর্ড ফাউন্ডেশন",
+          "অধ্যায়ভিত্তিক প্র্যাকটিস শিট, কুইজ ও লিখিত মূল্যায়ন পরীক্ষা",
+        ],
+        schedule: {
+          start: "HSC 28 Physics Academic Session (চলমান)",
+          end: "HSC 2028 বোর্ড ও এডমিশন টেস্ট শেষ না হওয়া পর্যন্ত সব রেকর্ডেড ক্লাস থাকবে",
+        },
+        teachers: [
+          {
+            subject: "HSC Physics",
+            names: instructorName || "অপূর্ব অপু (BUET) ও এম মাশরুর হোসাইন (BUET)",
+          },
+        ],
+        features: [
+          "HSC 28 Physics-এর প্রতিটি অধ্যায়ের একদম জিরো বেসিক থেকে এডভান্স কনসেপ্ট ও গ্রাফিকাল ভিজুয়ালাইজেশন",
+          "ফেসবুক প্রাইভেট গ্রুপ + ওয়েব অ্যাপে লাইভ ও সিরিয়াল ওয়াইজ রেকর্ডেড ক্লাস",
+          "বোর্ড সৃজনশীল (CQ), MCQ এবং BUET/ভার্সিটি এডমিশন টাইপ প্রবলেম সলভিং",
+          "প্রতি সপ্তাহে প্রবলেম সলভিং সেশন ও অধ্যায়ভিত্তিক লাইভ এক্সাম",
+        ],
+        intro: `${courseTitle}-এ ফিজিক্সের ভয় দূর করে বোর্ড ও ইঞ্জিনিয়ারিং/ভার্সিটি এডমিশনের জন্য প্রতিটি সূত্র ও ম্যাথ একদম হাতে-কলমে শেখানো হবে।`,
+      };
+    }
+
+    if (hay.includes("math") || hay.includes("গণিত")) {
+      return {
+        booksAddonPrice: 2000,
+        stats: [
+          "HSC 28 Higher Math ১ম ও ২য় পত্রের টাইপভিত্তিক সম্পূর্ণ কাভারেজ",
+          "প্রতিটি অধ্যায়ের শর্টকাট, ফর্মুলা ও বোর্ড-এডমিশন ম্যাথ সলভ",
+          "নিয়মিত প্র্যাকটিস শিট, ডাউট সলভিং ও লাইভ এক্সাম",
+        ],
+        schedule: {
+          start: "HSC 28 Higher Math Session (চলমান)",
+          end: "HSC 2028 ও Admission পরীক্ষা শেষ না হওয়া পর্যন্ত সম্পূর্ণ রেকর্ডেড অ্যাক্সেস",
+        },
+        teachers: [
+          {
+            subject: "HSC Higher Math",
+            names: instructorName || "অভি দত্ত তুষার (BUET) ও কাজী রাকিবুল হাসান (BUET CSE)",
+          },
+        ],
+        features: [
+          "উচ্চতর গণিতের প্রতিটি অধ্যায়ের টাইপভিত্তিক কনসেপ্ট ও শর্টকাট টেকনিক",
+          "ফেসবুক প্রাইভেট গ্রুপ ও ওয়েব অ্যাপে লাইভ + সিরিয়াল ওয়াইজ রেকর্ডিং",
+          "বোর্ডের সকল গুরুত্বপূর্ণ CQ/MCQ এবং এডমিশন স্ট্যান্ডার্ড প্র্যাকটিস প্রবলেম",
+          "অধ্যায়ভিত্তিক পরীক্ষা ও প্রবলেম সলভিং ক্লাস",
+        ],
+        intro: `${courseTitle} তৈরি করা হয়েছে উচ্চতর গণিতে সর্বোচ্চ নম্বর ও ইঞ্জিনিয়ারিং/ভার্সিটি এডমিশনের দুর্দান্ত প্রস্তুতির জন্য।`,
+      };
+    }
+
+    if (hay.includes("chem") || hay.includes("রসায়ন")) {
+      return {
+        booksAddonPrice: 2000,
+        stats: [
+          "HSC 28 Chemistry ১ম ও ২য় পত্রের বিক্রিয়া, কনসেপ্ট ও ম্যাথ কাভারেজ",
+          "জৈব রসায়ন (Organic) + গাণিতিক রসায়নের স্পেশাল ফোকাস",
+          "অধ্যায়ভিত্তিক লেকচার শিট ও নিয়মিত মূল্যায়ন পরীক্ষা",
+        ],
+        schedule: {
+          start: "HSC 28 Chemistry Session (চলমান)",
+          end: "HSC 2028 ও Admission পরীক্ষা শেষ না হওয়া পর্যন্ত সম্পূর্ণ রেকর্ডেড অ্যাক্সেস",
+        },
+        teachers: [
+          {
+            subject: "HSC Chemistry",
+            names: instructorName || "সঞ্জয় দাদা (BUET) / পাহলভী ও হিমেল ভাইয়া",
+          },
+        ],
+        features: [
+          "রসায়নের প্রতিটি অধ্যায়ের কনসেপ্ট, মেকানিজম ও গাণিতিক সমস্যা সহজভাবে সমাধান",
+          "ফেসবুক প্রাইভেট গ্রুপ ও ওয়েব অ্যাপে লাইভ + সিরিয়াল ওয়াইজ রেকর্ডিং",
+          "প্রতিটি ক্লাসের প্রিমিয়াম লেকচার নোট ও বোর্ড-এডমিশন প্র্যাকটিস শিট",
+          "প্রতি সপ্তাহে প্রবলেম সলভিং ও অধ্যায়ভিত্তিক এক্সাম",
+        ],
+        intro: `${courseTitle}-এ রসায়নের জটিল বিক্রিয়া ও ম্যাথগুলো একদম সহজ টেকনিকে আয়ত্ত করতে পারবে।`,
+      };
+    }
+
+    // HSC EBI / Bangla / English / ICT
+    return {
+      booksAddonPrice: 0,
+      stats: parsedHighlights.length > 0
+        ? parsedHighlights
+        : [
+            "HSC 28 বাংলা, ইংরেজি ও ICT (EBI) সম্পূর্ণ বোর্ড সিলেবাস কাভারেজ",
+            "গ্রামার, সৃজনশীল, প্রোগ্রামিং ও ICT প্র্যাকটিক্যাল কনসেপ্ট",
+            "নিয়মিত লেকচার শিট, মডেল টেস্ট ও রেকর্ডেড ক্লাস",
+          ],
+      schedule: {
+        start: "HSC 28 Academic Session (চলমান)",
+        end: "HSC 2028 বোর্ড পরীক্ষা পর্যন্ত সম্পূর্ণ রেকর্ডেড অ্যাক্সেস",
+      },
+      teachers: [
+        {
+          subject: "HSC EBI / Subject Panel",
+          names: instructorName || "আবিদা আপু (DU), ওমর ফারুক (DU) ও ACS EBI টিম",
+        },
+      ],
+      features: [
+        "বোর্ড পরীক্ষায় A+ নিশ্চিত করার জন্য বাংলা, ইংরেজি ও ICT-এর গোছানো সিলেবাস",
+        "ফেসবুক প্রাইভেট গ্রুপ ও ওয়েব অ্যাপে লাইভ + রেকর্ডেড ক্লাস",
+        "প্রতিটি অধ্যায়ের লেকচার শিট, শর্ট নোট ও বোর্ড প্রশ্ন সলভ",
+        "নিয়মিত কুইজ ও মডেল টেস্ট",
+      ],
+      intro: `${courseTitle}-এ বোর্ড পরীক্ষায় বাংলা, ইংরেজি ও ICT-তে নিশ্চিত A+ পাওয়ার পূর্ণাঙ্গ প্রস্তুতি সম্পন্ন হবে।`,
+    };
+  }
+
+  // 2. Class 6-8
   if (categorySlug === "class-6-8") {
     return {
+      booksAddonPrice: 1800,
       stats: [
         "মোট ২১০+ ক্লাস (লাইভ + রেকর্ডেড)",
         "মোট ২৫০+ পরীক্ষা (ডেইলি কুইজ ও লিখিত পরীক্ষা মিলিয়ে)",
@@ -86,39 +276,38 @@ function getRichAcademicDetails(categorySlug: string, courseTitle: string) {
     };
   }
 
+  // 3. Class 9 & 10
   if (categorySlug === "class-9" || categorySlug === "class-10") {
+    const isArts = hay.includes("arts") || hay.includes("মানবিক");
+    const isCommerce = hay.includes("commerce") || hay.includes("ব্যবসায়");
     return {
-      stats: [
-        "মোট ৩০০+ লাইভ ও রেকর্ডেড একাডেমিক ক্লাস",
-        "অধ্যায়ভিত্তিক ডেইলি কুইজ, CQ ও MCQ লিখিত পরীক্ষা",
-        "বোর্ড বইয়ের ১০০% কনসেপ্ট + টেস্ট পেপার সলভ",
-      ],
+      booksAddonPrice: 1800,
+      stats: parsedHighlights.length > 0
+        ? parsedHighlights
+        : [
+            "পুরো বছরের একাডেমিক লাইভ ও রেকর্ডেড ক্লাস",
+            "অধ্যায়ভিত্তিক ডেইলি কুইজ, CQ ও MCQ লিখিত পরীক্ষা",
+            "বোর্ড বইয়ের ১০০% কনসেপ্ট + টেস্ট পেপার সলভ",
+          ],
       schedule: {
         start: "চলমান একাডেমিক সেশন ২০২৭",
         end: "বার্ষিক / প্রি-টেস্ট পরীক্ষার আগেই সম্পূর্ণ সিলেবাস শেষ + রিভিশন",
       },
-      teachers: [
-        {
-          subject: "গণিত ও উচ্চতর গণিত",
-          names: "রাকিব ভাইয়া (বুয়েট, CSE), অহিন ভাইয়া (বুয়েট, CSE) ও অভি দাদা (বুয়েট, ME)",
-        },
-        {
-          subject: "পদার্থবিজ্ঞান",
-          names: "রাকিব ভাইয়া (বুয়েট, CSE) ও অহিন ভাইয়া (বুয়েট, CSE)",
-        },
-        {
-          subject: "রসায়ন",
-          names: "সঞ্জয় দাদা (বুয়েট, ME) ও সাকিব ভাইয়া (ঢাবি, Chemistry)",
-        },
-        {
-          subject: "জীববিজ্ঞান",
-          names: "শুভ্র ভাইয়া (শহীদ সোহরাওয়ার্দী মেডিকেল কলেজ)",
-        },
-        {
-          subject: "ইংরেজি, বাংলা ও ICT",
-          names: "ওমর ফারুক (ঢাবি), সুমন ভাইয়া (জবি) ও এক্সপার্ট প্যানেল",
-        },
-      ],
+      teachers: isArts
+        ? [
+            { subject: "মানবিক গ্রুপ বিষয়সমূহ", names: "ঢাকা বিশ্ববিদ্যালয় ও সেরা এক্সপার্ট টিচার প্যানেল" },
+            { subject: "বাংলা, ইংরেজি, গণিত ও ICT", names: "কাজী রাকিবুল হাসান (BUET), ওমর ফারুক (DU) ও সুমন ভাইয়া (JnU)" },
+          ]
+        : isCommerce
+          ? [
+              { subject: "হিসাববিজ্ঞান, ফিন্যান্স ও ব্যবসায় উদ্যোগ", names: "ঢাবি FBS ও এক্সপার্ট কমার্স টিচার প্যানেল" },
+              { subject: "বাংলা, ইংরেজি, গণিত ও ICT", names: "কাজী রাকিবুল হাসান (BUET), ওমর ফারুক (DU) ও সুমন ভাইয়া (JnU)" },
+            ]
+          : [
+              { subject: "গণিত ও উচ্চতর গণিত", names: "রাকিব ভাইয়া (বুয়েট, CSE), অহিন ভাইয়া (বুয়েট, CSE) ও অভি দাদা (বুয়েট, ME)" },
+              { subject: "পদার্থ ও রসায়ন", names: "রাকিব ভাইয়া (বুয়েট), সঞ্জয় দাদা (বুয়েট) ও সাকিব ভাইয়া (ঢাবি)" },
+              { subject: "জীববিজ্ঞান ও EBI", names: "শুভ্র ভাইয়া (ShSMC), ওমর ফারুক (ঢাবি) ও সুমন ভাইয়া (জবি)" },
+            ],
       features: [
         "রুটিন অনুযায়ী ডেইলি লাইভ ক্লাস ও ইনস্ট্যান্ট ডাউট সলভিং",
         "প্রতিটি অধ্যায়ের কালারফুল লেকচার শিট ও বোর্ড স্ট্যান্ডার্ড নোট",
@@ -127,78 +316,42 @@ function getRichAcademicDetails(categorySlug: string, courseTitle: string) {
         "লাইভ ক্লাস মিস করলে আনলিমিটেড রেকর্ডেড আর্কাইভ (ওয়েব ও অ্যাপ)",
         "অভিভাবকদের জন্য নিয়মিত প্রগ্রেস রিপোর্ট ও পারফরম্যান্স ট্র্যাকিং",
       ],
-      intro: `${courseTitle} তৈরি করা হয়েছে মাধ্যমিকের মূল ভিত্তি শক্ত করার জন্য—যাতে নবম-দশম শ্রেণির বোর্ড প্রস্তুতি ও ভবিষ্যৎ SSC বোর্ড পরীক্ষায় A+ নিশ্চিত হয়।`,
+      intro: `${courseTitle} তৈরি করা হয়েছে মাধ্যমিকের মূল ভিত্তি শক্ত করার জন্য—যাতে বোর্ড প্রস্তুতি ও ভবিষ্যৎ SSC পরীক্ষায় A+ নিশ্চিত হয়।`,
     };
   }
 
-  if (categorySlug === "ssc-27") {
-    return {
-      stats: [
-        "১২০+ হাই-ইম্প্যাক্ট মাস্টার ক্লাস (ফুল সিলেবাস কাভারেজ)",
-        "বোর্ড স্ট্যান্ডার্ড মডেল টেস্ট, ডেইলি কুইজ ও CQ সলভ",
-        "অপশনাল ৬টি কম্প্যাক্ট সিরিজ প্রিন্টেড বুক প্যাকেজ",
-      ],
-      schedule: {
-        start: "SSC 27 ডেডিকেটেড মাস্টার ব্যাচ (চলমান)",
-        end: "SSC 2027 বোর্ড পরীক্ষা পর্যন্ত সম্পূর্ণ অ্যাক্সেস ও ফাইনাল মডেল টেস্ট",
-      },
-      teachers: [
-        {
-          subject: "ম্যাথ ও হায়ার ম্যাথ",
-          names: "কাজী রাকিবুল হাসান (BUET CSE), অভি দত্ত তুষার (BUET) ও অহিন (BUET CSE)",
-        },
-        {
-          subject: "ফিজিক্স ও কেমিস্ট্রি",
-          names: "সঞ্জয় চক্রবর্তী (BUET), সাকিব ভাইয়া (DU) ও রাকিব ভাইয়া (BUET)",
-        },
-        {
-          subject: "বায়োলজি ও EBI",
-          names: "শুভ্র ভাইয়া (ShSMC), ওমর ফারুক (DU) ও মীর জালাল সুমন (JnU)",
-        },
-      ],
-      features: [
-        "১ কোর্সেই SSC 27-এর শতভাগ বোর্ড প্রস্তুতি ও টেস্ট পেপার অ্যানালাইসিস",
-        "প্রতিটি অধ্যায়ের টাইপভিত্তিক CQ + MCQ সাজেশন ও লেকচার শিট",
-        "নিয়মিত লাইভ এক্সাম, লিডারবোর্ড ও দুর্বল অধ্যায়ের রিভিশন গাইড",
-        "২৪/৭ AI ভাইয়া ও ডেডিকেটেড ডাউট সলভিং কমিউনিটি",
-        "লাইভ মিস করলে ওয়েবসাইট ও অ্যাপে সব রেকর্ডেড ক্লাস",
-      ],
-      intro: `${courseTitle} হলো SSC 27 ব্যাচের সবচেয়ে জনপ্রিয় অল-ইন-ওয়ান ফাইনাল প্রস্তুতি প্রোগ্রাম—যেখানে জিরো থেকে এডভান্স লেভেলে পুরো সিলেবাস গুছিয়ে শেষ করানো হয়।`,
-    };
-  }
-
+  // 4. SSC 27
+  const isArtsComm = hay.includes("arts") || hay.includes("commerce");
   return {
-    stats: [
-      "HSC 28 একাডেমিক ফুল সিলেবাস (সাইকেলভিত্তিক গোছানো ক্লাস)",
-      "বোর্ড + এডমিশন ফাউন্ডেশন লেকচার শিট ও প্র্যাকটিস শিট",
-      "অধ্যায়ভিত্তিক MCQ ও লিখিত মূল্যায়ন পরীক্ষা",
-    ],
+    booksAddonPrice: isArtsComm ? 0 : 2000,
+    stats: isArtsComm
+      ? [
+          "৪৫+ ডেডিকেটেড মাস্টার ক্লাস (মানবিক ও ব্যবসায় শিক্ষা)",
+          "বোর্ড স্ট্যান্ডার্ড CQ + MCQ সাজেশন ও মডেল টেস্ট",
+          "অধ্যায়ভিত্তিক লেকচার শিট ও রেকর্ডেড আর্কাইভ",
+        ]
+      : [
+          "১২০+ হাই-ইম্প্যাক্ট মাস্টার ক্লাস (ফুল সিলেবাস কাভারেজ)",
+          "বোর্ড স্ট্যান্ডার্ড মডেল টেস্ট, ডেইলি কুইজ ও CQ সলভ",
+          "অপশনাল ৬টি কম্প্যাক্ট সিরিজ প্রিন্টেড বুক প্যাকেজ",
+        ],
     schedule: {
-      start: "HSC 28 একাডেমিক সেশন (চলমান)",
-      end: "HSC 2028 বোর্ড পরীক্ষা পর্যন্ত সব রেকর্ডেড ক্লাস ও নোটের সম্পূর্ণ অ্যাক্সেস",
+      start: "SSC 27 ডেডিকেটেড মাস্টার ব্যাচ (চলমান)",
+      end: "SSC 2027 বোর্ড পরীক্ষা পর্যন্ত সম্পূর্ণ অ্যাক্সেস ও ফাইনাল মডেল টেস্ট",
     },
     teachers: [
-      {
-        subject: "Physics & Higher Math",
-        names: "অপূর্ব অপু (BUET), মাশরুর হোসাইন (BUET), অভি দত্ত তুষার (BUET) ও রাকিব ভাইয়া (BUET)",
-      },
-      {
-        subject: "Chemistry & Biology",
-        names: "সঞ্জয় দাদা (BUET) / পাহলভী ও হিমেল ভাইয়া এবং ACS এক্সপার্ট বায়োলজি প্যানেল",
-      },
-      {
-        subject: "Bangla, English & ICT",
-        names: "আবিদা আপু (DU), ওমর ফারুক (DU) ও ACS EBI টিম",
-      },
+      { subject: "ম্যাথ ও হায়ার ম্যাথ", names: "কাজী রাকিবুল হাসান (BUET CSE), অভি দত্ত তুষার (BUET) ও অহিন (BUET CSE)" },
+      { subject: "ফিজিক্স ও কেমিস্ট্রি", names: "সঞ্জয় চক্রবর্তী (BUET), সাকিব ভাইয়া (DU) ও রাকিব ভাইয়া (BUET)" },
+      { subject: "বায়োলজি ও EBI", names: "শুভ্র ভাইয়া (ShSMC), ওমর ফারুক (DU) ও মীর জালাল সুমন (JnU)" },
     ],
     features: [
-      "প্রতিটি অধ্যায়ের বেসিক থেকে এডভান্স ও এডমিশন-লিঙ্কড কনসেপ্ট ক্লাস",
-      "অধ্যায়ভিত্তিক লেকচার শিট, প্র্যাকটিস প্রবলেম ও ফর্মুলা বুক",
-      "নিয়মিত কুইজ, সাইকেল এক্সাম ও ইনস্ট্যান্ট রেজাল্ট অ্যানালাইসিস",
-      "লাইভ ক্লাস মিস করলে ওয়েবসাইট ও Android অ্যাপে রেকর্ডিং",
-      "বইসহ (Course + Books) প্যাকেজে সারাদেশে হোম ডেলিভারি সুবিধা",
+      "১ কোর্সেই SSC 27-এর শতভাগ বোর্ড প্রস্তুতি ও টেস্ট পেপার অ্যানালাইসিস",
+      "প্রতিটি অধ্যায়ের টাইপভিত্তিক CQ + MCQ সাজেশন ও লেকচার শিট",
+      "নিয়মিত লাইভ এক্সাম, লিডারবোর্ড ও দুর্বল অধ্যায়ের রিভিশন গাইড",
+      "২৪/৭ AI ভাইয়া ও ডেডিকেটেড ডাউট সলভিং কমিউনিটি",
+      "লাইভ মিস করলে ওয়েবসাইট ও অ্যাপে সব রেকর্ডেড ক্লাস",
     ],
-    intro: `${courseTitle} তৈরি করা হয়েছে HSC 28 শিক্ষার্থীদের কলেজ লাইফের শুরু থেকেই বোর্ড ও বুয়েট/মেডিকেল/ঢাবি এডমিশনের শক্ত ভিত্তি গড়ে তোলার জন্য।`,
+    intro: `${courseTitle} হলো SSC 27 ব্যাচের সবচেয়ে জনপ্রিয় অল-ইন-ওয়ান ফাইনাল প্রস্তুতি প্রোগ্রাম—যেখানে জিরো থেকে এডভান্স লেভেলে পুরো সিলেবাস গুছিয়ে শেষ করানো হয়।`,
   };
 }
 
@@ -253,7 +406,13 @@ export default async function CourseDetailPage({
 
   const isFree = course.discountedPrice <= 0;
   const pricing = getStackedPriceBreakdown(course);
-  const rich = getRichAcademicDetails(category?.slug || "", course.title);
+  const rich = getRichAcademicDetails(
+    category?.slug || "",
+    course.title,
+    course.slug,
+    course.instructorName,
+    course.highlights
+  );
 
   const buyUrl = ensureRefLink(course.affiliateLink);
   const waHref = buildWhatsAppUrl(
@@ -453,7 +612,7 @@ export default async function CourseDetailPage({
                     </p>
                   ) : (
                     <div className="mt-3 space-y-2.5">
-                      {/* Package Selector Visual */}
+                      {/* Package Selector Visual: Course Only + Course + Books */}
                       <div className="rounded-2xl border-2 border-amber-400/60 bg-amber-400/5 p-3.5 flex items-center justify-between">
                         <div>
                           <p className="text-xs font-bold text-[var(--text-primary)]">
@@ -467,6 +626,25 @@ export default async function CourseDetailPage({
                           {formatBDT(pricing.lowestEffectivePrice)}
                         </span>
                       </div>
+
+                      {rich.booksAddonPrice > 0 && (
+                        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-soft)] p-3.5 flex items-center justify-between">
+                          <div>
+                            <p className="text-xs font-bold text-[var(--text-primary)]">
+                              Course + Books (প্রিন্টেড বইসহ)
+                            </p>
+                            <p className="text-[11px] text-[var(--text-muted)]">
+                              সারাদেশে হোম ডেলিভারিসহ
+                            </p>
+                          </div>
+                          <span className="text-lg font-extrabold text-[var(--text-primary)] tabular-nums">
+                            {formatBDT(
+                              pricing.lowestEffectivePrice +
+                                rich.booksAddonPrice
+                            )}
+                          </span>
+                        </div>
+                      )}
 
                       {/* Transparent Stacked Savings Breakdown */}
                       <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/8 p-3.5 space-y-1.5 text-xs">

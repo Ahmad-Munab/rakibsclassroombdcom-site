@@ -20,6 +20,21 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const data = await getStorefrontData();
 
+  // Curate top hero slides across SSC 27, HSC 28, Class 10, and Class 8 so all major programs appear right at the top
+  const prioritySlugs = [
+    "smc27",
+    "hsc-28-pcmb-ebi-full",
+    "hsc-28-biology-academic-all-cycles",
+    "acs-class-10-science-full",
+    "acs-class8",
+  ];
+  const heroSlides = [
+    ...prioritySlugs
+      .map((slug) => data.allCourses.find((c) => c.slug === slug))
+      .filter((c): c is NonNullable<typeof c> => Boolean(c)),
+    ...data.featuredCourses.filter((c) => !prioritySlugs.includes(c.slug)),
+  ].slice(0, 6);
+
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar settings={data.settings} />
@@ -27,7 +42,7 @@ export default async function HomePage() {
       <main className="flex-1">
         <HeroSection
           settings={data.settings}
-          featuredCourses={data.featuredCourses}
+          featuredCourses={heroSlides}
           totalCourses={data.allCourses.length}
         />
 
