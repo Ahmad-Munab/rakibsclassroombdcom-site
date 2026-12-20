@@ -1,5 +1,11 @@
-import { ArrowRight, GraduationCap, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, GraduationCap, MessageCircle, Sparkles } from "lucide-react";
 import { buildWhatsAppUrl, formatBDT } from "@/lib/utils";
+import {
+  AFFILIATE_CODE,
+  ensureRefLink,
+  getStackedPriceBreakdown,
+} from "@/lib/affiliate-config";
 import type { Course } from "@/db/schema";
 
 interface CourseCardProps {
@@ -14,30 +20,25 @@ export function CourseCard({
   categoryName,
 }: CourseCardProps) {
   const isFree = course.discountedPrice <= 0;
-  const hasDiscount =
-    !isFree &&
-    course.originalPrice > 0 &&
-    course.discountedPrice < course.originalPrice;
+  const pricing = getStackedPriceBreakdown(course);
 
   const defaultWaMsg = isFree
     ? `আসসালামু আলাইকুম! আমি "${course.title}" ফ্রি কোর্সটি সম্পর্কে জানতে চাই।`
-    : `আসসালামু আলাইকুম! আমি "${course.title}" (${formatBDT(course.discountedPrice)}) কোর্সে ভর্তি হতে চাই।`;
+    : `আসসালামু আলাইকুম! আমি "${course.title}" (${formatBDT(course.discountedPrice)}) কোর্সে ${AFFILIATE_CODE} কোড দিয়ে ভর্তি হতে চাই।`;
 
   const whatsappHref = buildWhatsAppUrl(
     whatsappNumber,
     course.whatsappMessage?.trim() || defaultWaMsg
   );
 
-  const buyHref =
-    course.affiliateLink?.trim() || "https://rakibsclassroom.com/?ref=RCSAVE";
+  const detailHref = `/courses/${course.slug}`;
+  const directBuyHref = ensureRefLink(course.affiliateLink);
 
   return (
     <article className="rc-course-card group rounded-2xl overflow-hidden shadow-sm flex flex-col">
-      {/* Thumbnail matching rakibsclassroom.com/courses */}
-      <a
-        href={buyHref}
-        target="_blank"
-        rel="noopener noreferrer"
+      {/* Thumbnail links to dedicated SEO Course Detail page */}
+      <Link
+        href={detailHref}
         className="relative aspect-video bg-[var(--bg-soft)] overflow-hidden block"
       >
         {course.thumbnailUrl ? (
@@ -62,25 +63,30 @@ export function CourseCard({
             className={`absolute top-2.5 right-2.5 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider shadow-sm ${
               isFree
                 ? "bg-green-600 text-white"
-                : "bg-[#0a0a0a]/80 text-amber-300 border border-white/15 backdrop-blur-md"
+                : "bg-[#0a0a0a]/85 text-amber-300 border border-white/15 backdrop-blur-md"
             }`}
           >
             {isFree ? "Free" : course.badge}
           </span>
         )}
-      </a>
+
+        {!isFree && pricing.totalExtraSavings > 0 && (
+          <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-lg bg-emerald-600/95 px-2.5 py-0.5 text-[10px] font-bold text-white shadow backdrop-blur-sm">
+            <Sparkles className="h-3 w-3" />
+            ৳{pricing.totalExtraSavings.toLocaleString("en-US")} পর্যন্ত ছাড়
+          </span>
+        )}
+      </Link>
 
       {/* Body */}
       <div className="p-4 flex flex-col flex-1">
-        <a
-          href={buyHref}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href={detailHref}
           className="font-bold text-[var(--text-primary)] mb-1 line-clamp-1 group-hover:text-[var(--rc-orange)] transition-colors"
           title={course.title}
         >
           {course.title}
-        </a>
+        </Link>
 
         {course.shortDescription ? (
           <p className="text-xs text-[var(--text-muted)] mb-3 line-clamp-2 leading-relaxed">
@@ -106,14 +112,21 @@ export function CourseCard({
                 )}
               </span>
             ) : (
-              <span className="text-lg font-black text-[var(--text-primary)] tabular-nums">
-                {formatBDT(course.discountedPrice)}
-                {hasDiscount && (
-                  <span className="text-xs text-[var(--text-muted)] font-medium line-through ml-1.5">
-                    {formatBDT(course.originalPrice)}
+              <div className="flex flex-col">
+                <span className="text-lg font-black text-[var(--text-primary)] tabular-nums leading-tight">
+                  {formatBDT(pricing.lowestEffectivePrice)}
+                  {pricing.officialPrice > pricing.lowestEffectivePrice && (
+                    <span className="text-xs text-[var(--text-muted)] font-medium line-through ml-1.5">
+                      {formatBDT(pricing.officialPrice)}
+                    </span>
+                  )}
+                </span>
+                {pricing.totalExtraSavings > 0 && (
+                  <span className="text-[10px] font-semibold text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">
+                    কুপন + {AFFILIATE_CODE} সহ সর্বনিম্ন প্রাইস
                   </span>
                 )}
-              </span>
+              </div>
             )}
           </div>
 
@@ -129,13 +142,20 @@ export function CourseCard({
               <MessageCircle className="h-4 w-4" />
             </a>
 
+            <Link
+              href={detailHref}
+              className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)]"
+            >
+              <span>বিস্তারিত</span>
+            </Link>
+
             <a
-              href={buyHref}
+              href={directBuyHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-xl bg-green-600 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-green-700"
+              className="inline-flex items-center gap-1 rounded-xl bg-green-600 px-2.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-green-700"
             >
-              <span>{isFree ? "ফ্রি জয়েন" : "বিস্তারিত"}</span>
+              <span>{isFree ? "জয়েন" : "ভর্তি"}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
           </div>

@@ -13,13 +13,13 @@ function subscribe(callback: () => void) {
 }
 
 function getSnapshot(): "dark" | "light" {
-  return document.documentElement.getAttribute("data-theme") === "light"
-    ? "light"
-    : "dark";
+  return document.documentElement.getAttribute("data-theme") === "dark"
+    ? "dark"
+    : "light";
 }
 
 function getServerSnapshot(): "dark" | "light" {
-  return "dark";
+  return "light";
 }
 
 export function ThemeToggle() {
@@ -43,7 +43,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       title={theme === "dark" ? "Switch to light mode" : "Switch to neon dark mode"}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-strong)] text-[var(--text-muted)] transition-all hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] cursor-pointer"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-amber-400/80 bg-amber-400/5 text-[var(--text-primary)] transition-all duration-300 hover:scale-110 hover:rotate-12 hover:bg-amber-400/15 cursor-pointer"
     >
       {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>

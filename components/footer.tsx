@@ -47,9 +47,19 @@ export function Footer({
             </div>
 
             <div className="space-y-4">
-              <div className="space-y-1 text-sm text-white/50 leading-relaxed">
+              <div className="space-y-1 text-sm text-white/55 leading-relaxed">
                 <p>{settings.brandTagline}</p>
-                <p>৮/এ, বকশী বাজার রোড, ঢাকা-১২১১</p>
+                <p className="text-xs text-white/45">
+                  ভেরিফায়েড পার্টনার পেজ:{" "}
+                  <a
+                    href="https://rakibsclassroom.com/a/RCSAVE"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#00f0ff] underline hover:opacity-80"
+                  >
+                    rakibsclassroom.com/a/RCSAVE
+                  </a>
+                </p>
               </div>
               <a
                 href={whatsappHref}
@@ -90,10 +100,34 @@ export function Footer({
                 ))}
                 <li>
                   <Link
-                    href="/admin"
-                    className="text-sm text-white/40 hover:text-white transition-colors"
+                    href="/books"
+                    className="text-sm text-white/55 hover:text-white transition-colors"
                   >
-                    Admin Panel
+                    Book Store (বইসমূহ)
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/promo-code"
+                    className="text-sm text-white/55 hover:text-white transition-colors"
+                  >
+                    Promo Code (RCSAVE)
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/how-to-enroll"
+                    className="text-sm text-white/55 hover:text-white transition-colors"
+                  >
+                    ভর্তি ও ডিসকাউন্ট গাইড
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/blog"
+                    className="text-sm text-white/55 hover:text-white transition-colors"
+                  >
+                    স্টাডি ব্লগ ও টিপস
                   </Link>
                 </li>
               </ul>
@@ -106,17 +140,12 @@ export function Footer({
               <ul className="space-y-3">
                 {runningBatches.map((course) => (
                   <li key={course.id}>
-                    <a
-                      href={
-                        course.affiliateLink ||
-                        "https://rakibsclassroom.com/?ref=RCSAVE"
-                      }
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      href={`/courses/${course.slug}`}
                       className="text-sm text-white/55 hover:text-white transition-colors line-clamp-1"
                     >
                       {course.title}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -148,8 +177,9 @@ export function Footer({
                 </span>
                 <ArrowRight className="ml-auto h-4 w-4 shrink-0 opacity-40 transition-transform group-hover:translate-x-1" />
               </a>
-              <p className="mt-3 text-xs leading-relaxed text-white/40">
-                অফলাইন ক্লাস, লাইভ রুটিন আর পরীক্ষা — এক অ্যাপে।
+              <p className="mt-3 text-xs leading-relaxed text-amber-300/80">
+                বিঃদ্রঃ ডিসকাউন্ট পেতে অ্যাপে না, আগে ব্রাউজারে আমাদের লিংক থেকে
+                ভর্তি হোন—এরপর অ্যাপে লগইন করে ক্লাস করুন!
               </p>
             </div>
           </div>

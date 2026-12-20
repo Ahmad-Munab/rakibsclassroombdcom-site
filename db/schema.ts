@@ -53,8 +53,8 @@ export const siteSettings = pgTable("site_settings", {
   brandTagline: text("brand_tagline")
     .notNull()
     .default("অফিশিয়াল অ্যাফিলিয়েট পার্টনার — এক্সক্লুসিভ ডিসকাউন্ট ও স্টুডেন্ট সাপোর্ট"),
-  whatsappNumber: text("whatsapp_number").notNull().default("8801700000000"),
-  whatsappDisplay: text("whatsapp_display").notNull().default("+880 1700-000000"),
+  whatsappNumber: text("whatsapp_number").notNull().default("8801746508695"),
+  whatsappDisplay: text("whatsapp_display").notNull().default("+880 1746-508695"),
   defaultDiscountPercent: integer("default_discount_percent").notNull().default(5),
   announcementText: text("announcement_text")
     .notNull()

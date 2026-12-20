@@ -14,11 +14,11 @@ export const metadata: Metadata = {
 };
 
 interface CoursesPageProps {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string; q?: string }>;
 }
 
 export default async function CoursesPage({ searchParams }: CoursesPageProps) {
-  const [{ category }, data] = await Promise.all([
+  const [{ category, q }, data] = await Promise.all([
     searchParams,
     getStorefrontData(),
   ]);
@@ -37,6 +37,7 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
           categories={data.categories}
           whatsappNumber={data.settings.whatsappNumber}
           initialCategorySlug={initialSlug}
+          initialQuery={q ?? ""}
         />
       </main>
 

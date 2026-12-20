@@ -150,6 +150,54 @@ html[data-theme="light"] .rc-navbar--scrolled {
   background-size: 200px 200px;
 }
 
+@keyframes rc-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.rc-faculty-marquee {
+  display: flex;
+  width: max-content;
+  animation: rc-marquee 42s linear infinite;
+}
+
+.rc-faculty-marquee:hover {
+  animation-play-state: paused;
+}
+
+.rc-course-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.rc-course-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(9, 68, 223, 0.28);
+  box-shadow: 0 20px 44px -12px rgba(9, 68, 223, 0.16);
+}
+
+html[data-theme="dark"] .rc-course-card:hover {
+  border-color: rgba(0, 151, 254, 0.38);
+  box-shadow: 0 22px 48px -12px rgba(0, 151, 254, 0.22);
+}
+
+.rc-poster-card {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rc-poster-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 24px 48px -10px rgba(190, 18, 60, 0.28);
+}
+
 .rc-dot-grid {
   position: absolute;
   inset: 0;

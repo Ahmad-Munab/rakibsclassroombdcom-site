@@ -10,6 +10,7 @@ interface CourseCatalogProps {
   categories: CategoryWithCourses[];
   whatsappNumber: string;
   initialCategorySlug?: string;
+  initialQuery?: string;
 }
 
 type KindFilter = "all" | "bundle" | "course";
@@ -18,10 +19,11 @@ export function CourseCatalog({
   categories,
   whatsappNumber,
   initialCategorySlug = "all",
+  initialQuery = "",
 }: CourseCatalogProps) {
   const [activeSlug, setActiveSlug] = useState<string>(initialCategorySlug);
   const [kindFilter, setKindFilter] = useState<KindFilter>("all");
-  const [query, setQuery] = useState<string>("");
+  const [query, setQuery] = useState<string>(initialQuery);
 
   const filteredCategories = useMemo(() => {
     const q = query.trim().toLowerCase();

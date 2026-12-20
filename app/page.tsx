@@ -8,6 +8,12 @@ import {
   PremiumShowcaseSection,
   TrustGridSection,
 } from "@/components/home-sections";
+import {
+  BooksPreviewSection,
+  CourseDiscountCalculatorSection,
+  HomeFaqSection,
+  TeacherPanelSection,
+} from "@/components/home-extras";
 
 export const dynamic = "force-dynamic";
 
@@ -27,10 +33,18 @@ export default async function HomePage() {
 
         <PremiumShowcaseSection categories={data.categories} />
 
+        <CourseDiscountCalculatorSection categories={data.categories} />
+
+        <BooksPreviewSection />
+
+        <TeacherPanelSection />
+
         <TrustGridSection
           settings={data.settings}
           totalCourses={data.allCourses.length}
         />
+
+        <HomeFaqSection />
 
         <ContactSection settings={data.settings} />
       </main>

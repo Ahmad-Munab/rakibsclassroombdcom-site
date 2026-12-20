@@ -14,6 +14,10 @@ import {
   getFallbackCategories,
   getFallbackCourses,
 } from "@/db/seed";
+import {
+  resolveWhatsappDisplay,
+  resolveWhatsappNumber,
+} from "@/lib/affiliate-config";
 
 export interface CategoryWithCourses extends Category {
   courses: Course[];
@@ -105,11 +109,18 @@ export async function getStorefrontData(options?: {
       courses: coursesByCat.get(cat.id) ?? [],
     }));
 
+    const rawSettings = settingsRows[0] ?? DEFAULT_SITE_SETTINGS;
+    const normalizedSettings: SiteSettings = {
+      ...rawSettings,
+      whatsappNumber: resolveWhatsappNumber(rawSettings.whatsappNumber),
+      whatsappDisplay: resolveWhatsappDisplay(rawSettings.whatsappDisplay),
+    };
+
     return {
       categories: categoriesWithCourses,
       allCourses: courseRows,
       featuredCourses: courseRows.filter((c) => c.isFeatured),
-      settings: settingsRows[0] ?? DEFAULT_SITE_SETTINGS,
+      settings: normalizedSettings,
       dbConnected: true,
     };
   } catch {

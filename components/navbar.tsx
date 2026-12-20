@@ -4,12 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  BookMarked,
   BookOpen,
-  Compass,
+  FileText,
+  HelpCircle,
   Home,
   Menu,
   MessageCircle,
-  Sparkles,
+  Tag,
   X,
 } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
@@ -20,8 +22,10 @@ interface NavbarProps {
   settings: SiteSettings;
 }
 
-const RC_LOGO_URL =
+const RC_LOGO_DARK =
   "https://assets.codervai.com/site/1779644840327-cropped-image.webp";
+const RC_LOGO_LIGHT =
+  "https://assets.codervai.com/site/1779645739472-cropped-image.webp";
 
 export function Navbar({ settings }: NavbarProps) {
   const pathname = usePathname();
@@ -41,10 +45,12 @@ export function Navbar({ settings }: NavbarProps) {
   );
 
   const navLinks = [
-    { href: "/", label: "হোম", icon: Home },
-    { href: "/courses", label: "সকল কোর্স", icon: BookOpen },
-    { href: "/#premium-courses", label: "প্রিমিয়াম", icon: Sparkles },
-    { href: "/#contact", label: "যোগাযোগ", icon: Compass },
+    { href: "/", label: "Home", icon: Home },
+    { href: "/courses", label: "Courses", icon: BookOpen },
+    { href: "/books", label: "Store", icon: BookMarked },
+    { href: "/promo-code", label: "Promo", icon: Tag },
+    { href: "/how-to-enroll", label: "Guide", icon: HelpCircle },
+    { href: "/blog", label: "Blog", icon: FileText },
   ];
 
   return (
@@ -56,15 +62,23 @@ export function Navbar({ settings }: NavbarProps) {
           }`}
         >
           <div className="flex items-center justify-between h-16 md:h-14 px-4 sm:px-6 gap-3">
-            {/* Official Rakib's Classroom Logo + Partner Pill */}
+            {/* Official Rakib's Classroom × ACS Logo (Native Light & Dark variants) */}
             <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={RC_LOGO_URL}
+                src={RC_LOGO_LIGHT}
                 alt={settings.brandName}
                 width={140}
                 height={40}
-                className="h-9 sm:h-10 w-auto max-w-36 object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+                className="h-8 sm:h-9 w-auto max-w-36 object-contain transition-transform duration-200 group-hover:scale-[1.02] [html[data-theme='dark']_&]:hidden"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={RC_LOGO_DARK}
+                alt={settings.brandName}
+                width={140}
+                height={40}
+                className="hidden h-8 sm:h-9 w-auto max-w-36 object-contain transition-transform duration-200 group-hover:scale-[1.02] [html[data-theme='dark']_&]:block"
               />
               <span className="hidden lg:inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--rc-blue)]">
                 Partner · RCSAVE
@@ -78,46 +92,26 @@ export function Navbar({ settings }: NavbarProps) {
                 const isActive =
                   item.href === "/"
                     ? pathname === "/"
-                    : item.href === "/courses"
-                      ? pathname.startsWith("/courses")
-                      : false;
+                    : pathname.startsWith(item.href);
 
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`relative inline-flex items-center gap-1.5 px-3 py-2 text-sm rounded-xl transition-all duration-200 after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:bg-current after:transition-transform after:origin-left after:duration-300 ${
+                    className={`relative inline-flex items-center gap-1.5 px-3.5 py-2 text-sm rounded-xl transition-all duration-200 hover:bg-black/[0.045] [html[data-theme='dark']_&]:hover:bg-white/[0.07] after:absolute after:bottom-0.5 after:left-3.5 after:right-3.5 after:h-[2.5px] after:rounded-full after:bg-current after:transition-transform after:origin-left after:duration-300 ${
                       isActive
-                        ? "text-[var(--text-primary)] font-semibold after:scale-x-100"
-                        : "text-[var(--text-muted)] font-medium hover:text-[var(--text-primary)] after:scale-x-0 hover:after:scale-x-100"
+                        ? "text-[var(--text-primary)] font-bold after:scale-x-100"
+                        : "text-[var(--text-muted)] font-semibold hover:text-[var(--text-primary)] after:scale-x-0 hover:after:scale-x-100"
                     }`}
                   >
-                    <Icon className="h-4 w-4 opacity-80" />
+                    <Icon className="h-4 w-4 opacity-85" />
                     <span>{item.label}</span>
                   </Link>
                 );
               })}
             </div>
 
-            {/* Mobile inline quick tabs (like Rakib's Classroom mobile nav) */}
-            <div className="md:hidden flex items-center gap-1 mx-auto">
-              <Link
-                href="/courses"
-                className={`inline-flex items-center px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-                  pathname.startsWith("/courses")
-                    ? "text-[var(--text-primary)] bg-[var(--bg-soft)]"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                Courses
-              </Link>
-              <Link
-                href="/#premium-courses"
-                className="inline-flex items-center px-2.5 py-1.5 text-xs font-semibold rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
-              >
-                Bundles
-              </Link>
-            </div>
+            {/* Mobile quick actions stay clean in right controls to avoid cramped phone header */}
 
             {/* Right Controls */}
             <div className="flex items-center gap-2">
@@ -130,15 +124,18 @@ export function Navbar({ settings }: NavbarProps) {
                 className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-full bg-[var(--text-primary)] text-[var(--bg-page)] hover:opacity-90 transition-all hover:scale-[1.03] active:scale-[0.97]"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
-                <span>WhatsApp হেল্প</span>
+                <span>WhatsApp</span>
               </a>
 
-              <Link
-                href="/admin"
-                className="hidden lg:inline-flex items-center rounded-full border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--text-muted)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp Helpline"
+                className="sm:hidden inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366] border border-[#25D366]/30"
               >
-                Admin
-              </Link>
+                <MessageCircle className="h-4 w-4" />
+              </a>
 
               <button
                 type="button"
@@ -183,13 +180,6 @@ export function Navbar({ settings }: NavbarProps) {
                 <MessageCircle className="h-4 w-4 fill-current" />
                 সরাসরি WhatsApp-এ মেসেজ করো
               </a>
-              <Link
-                href="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="mt-1 flex items-center justify-center rounded-xl border border-[var(--border-subtle)] px-4 py-2 text-xs font-semibold text-[var(--text-muted)]"
-              >
-                Admin Panel
-              </Link>
             </div>
           </div>
         )}

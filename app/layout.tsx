@@ -17,20 +17,67 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Rakib's Classroom | অফিশিয়াল অ্যাফিলিয়েট পার্টনার (RCSAVE)",
+  metadataBase: new URL("https://www.rakibsclassroombd.com"),
+  title: {
+    default:
+      "Rakib's Classroom Promo Code (RCSAVE) | ক্লাস ৬–১০, SSC 27 ও HSC 28 কোর্স ও ডিসকাউন্ট",
+    template: "%s | Rakib's Classroom BD (RCSAVE)",
+  },
   description:
-    "Rakib's Classroom-এর অফিশিয়াল অ্যাফিলিয়েট পার্টনার। ক্লাস ৬–১০, SSC 27 ও HSC 28 কোর্স, বান্ডেল ও কম্বো সরাসরি ডিসকাউন্ট লিংকে এবং WhatsApp গাইডলাইনে।",
+    "Rakib's Classroom × ACS-এর অফিশিয়াল অ্যাফিলিয়েট পার্টনার (Code: RCSAVE)। ক্লাস ৬–১০, SSC 27 মাস্টার কোর্স, HSC 28 PCMB+EBI ও বুক স্টোরে সরাসরি ডিসকাউন্ট লিংক, ভর্তি গাইড ও WhatsApp সাপোর্ট।",
+  keywords: [
+    "rakibs classroom",
+    "rakib's classroom",
+    "rakibs classroom promo code",
+    "rakibs classroom coupon code",
+    "rakibs classroom discount code",
+    "RCSAVE",
+    "rakibs classroom x acs",
+    "ssc 27 master course",
+    "hsc 28 pcmb full course",
+    "rakibs classroom books",
+    "rakibsclassroombd",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "bn_BD",
+    url: "https://www.rakibsclassroombd.com",
+    siteName: "Rakib's Classroom BD (RCSAVE)",
+    title:
+      "Rakib's Classroom Promo Code (RCSAVE) | ক্লাস ৬–১০, SSC 27 ও HSC 28 কোর্স ও ডিসকাউন্ট",
+    description:
+      "সরাসরি ব্রাউজার ডিসকাউন্ট লিংক (Code: RCSAVE), Ex-ACS ৳৫০০ ছাড়ের গাইড, বুক স্টোর এবং ২৪/৭ WhatsApp ভর্তি সাপোর্ট।",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Rakib's Classroom Promo Code (RCSAVE) | অফিশিয়াল পার্টনার",
+    description:
+      "ক্লাস ৬–১০, SSC 27 ও HSC 28 কোর্স ও বইয়ে ইনস্ট্যান্ট পার্টনার ডিসকাউন্ট ও গাইডলাইন।",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 const themeInitScript = `
 (function() {
   try {
     var saved = localStorage.getItem('rc-theme');
-    var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+    var theme = (saved === 'light' || saved === 'dark') ? saved : 'light';
     document.documentElement.setAttribute('data-theme', theme);
-    document.documentElement.style.backgroundColor = theme === 'light' ? '#ffffff' : '#0a0a0a';
+    document.documentElement.style.backgroundColor = theme === 'dark' ? '#0a0a0a' : '#ffffff';
   } catch (e) {
-    document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.setAttribute('data-theme', 'light');
   }
 })();
 `;
@@ -43,7 +90,7 @@ export default function RootLayout({
   return (
     <html
       lang="bn"
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
       className={`${hindSiliguri.variable} ${plusJakarta.variable} h-full antialiased`}
     >
