@@ -318,8 +318,8 @@ export default async function CourseDetailPage({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.9fr] gap-8 items-start">
-            {/* Left Column: Rich Official-Depth Academic Information (SEO Goldmine) */}
-            <div className="space-y-6">
+            {/* Left Column (Below Checkout Card on Mobile, Left on Desktop) */}
+            <div className="order-2 lg:order-1 space-y-6">
               {/* Top Summary Card */}
               <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 sm:p-8 shadow-sm space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
@@ -422,8 +422,8 @@ export default async function CourseDetailPage({
               </div>
             </div>
 
-            {/* Right Column: Sticky Thumbnail + Package & Stacked Coupon Checkout */}
-            <aside className="lg:sticky lg:top-24 rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-card)] overflow-hidden shadow-xl">
+            {/* Right Column (Top on Mobile for instant conversion, Sticky Right on Desktop) */}
+            <aside className="order-1 lg:order-2 lg:sticky lg:top-24 rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-card)] overflow-hidden shadow-xl">
               {/* Course Thumbnail */}
               <div className="aspect-video bg-[var(--bg-soft)] overflow-hidden">
                 {course.thumbnailUrl ? (
