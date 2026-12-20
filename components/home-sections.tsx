@@ -610,11 +610,31 @@ const HOME_SUBJECT_FILTERS = [
   { id: "math", label: "গণিত (Math)" },
   { id: "biology", label: "জীববিজ্ঞান (Biology)" },
   { id: "ebi", label: "বাংলা · ইংরেজি · ICT" },
+  { id: "arts", label: "মানবিক (Arts)" },
+  { id: "commerce", label: "ব্যবসায় শিক্ষা (Commerce)" },
 ] as const;
 
 function matchesHomeSubject(course: Course, subject: string): boolean {
   if (subject === "all") return true;
   const hay = `${course.title} ${course.slug} ${course.badge} ${course.shortDescription}`.toLowerCase();
+  const isClass68 =
+    hay.includes("class-6") ||
+    hay.includes("class6") ||
+    hay.includes("class-7") ||
+    hay.includes("class7") ||
+    hay.includes("class-8") ||
+    hay.includes("class8") ||
+    hay.includes("৬ষ্ঠ") ||
+    hay.includes("৭ম") ||
+    hay.includes("৮ম");
+  const isScienceFull =
+    hay.includes("science-full") ||
+    hay.includes("science একাডেমিক") ||
+    hay.includes("pcmmb") ||
+    hay.includes("pcmb") ||
+    (hay.includes("smc27") && !hay.includes("arts"));
+  const isAllSubjects = isClass68 || isScienceFull;
+
   if (subject === "bundle") {
     return (
       hay.includes("full") ||
@@ -623,29 +643,72 @@ function matchesHomeSubject(course: Course, subject: string): boolean {
       hay.includes("বান্ডেল") ||
       hay.includes("মাস্টার") ||
       hay.includes("master") ||
-      hay.includes("একাডেমিক কোর্স ২০২৭")
+      isClass68
     );
   }
   if (subject === "physics") {
-    return hay.includes("physics") || hay.includes("physic") || hay.includes("phy") || hay.includes("পদার্থ");
+    return (
+      isAllSubjects ||
+      hay.includes("physics") ||
+      hay.includes("physic") ||
+      hay.includes("phy") ||
+      hay.includes("পদার্থ")
+    );
   }
   if (subject === "chemistry") {
-    return hay.includes("chem") || hay.includes("রসায়ন") || hay.includes("রসায়ন");
+    return (
+      isAllSubjects ||
+      hay.includes("chem") ||
+      hay.includes("রসায়ন") ||
+      hay.includes("রসায়ন")
+    );
   }
   if (subject === "math") {
-    return hay.includes("math") || hay.includes("গণিত");
+    return (
+      isAllSubjects ||
+      hay.includes("math") ||
+      hay.includes("গণিত") ||
+      hay.includes("compulsory")
+    );
   }
   if (subject === "biology") {
-    return hay.includes("bio") || hay.includes("জীববিজ্ঞান") || hay.includes("botany") || hay.includes("zoology");
+    return (
+      isAllSubjects ||
+      hay.includes("bio") ||
+      hay.includes("জীববিজ্ঞান") ||
+      hay.includes("botany") ||
+      hay.includes("zoology")
+    );
   }
   if (subject === "ebi") {
     return (
+      isClass68 ||
       hay.includes("ebi") ||
+      hay.includes("science-full") ||
+      hay.includes("arts-full") ||
+      hay.includes("commerce-full") ||
+      hay.includes("compulsory") ||
+      hay.includes("smc27") ||
       hay.includes("bangla") ||
       hay.includes("english") ||
       hay.includes("ict") ||
       hay.includes("বাংলা") ||
       hay.includes("ইংরেজি")
+    );
+  }
+  if (subject === "arts") {
+    return (
+      hay.includes("arts") ||
+      hay.includes("মানবিক") ||
+      hay.includes("arts-commerce")
+    );
+  }
+  if (subject === "commerce") {
+    return (
+      hay.includes("commerce") ||
+      hay.includes("ব্যবসায়") ||
+      hay.includes("ব্যবসায়") ||
+      hay.includes("arts-commerce")
     );
   }
   return true;
