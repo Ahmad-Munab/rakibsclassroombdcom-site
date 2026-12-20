@@ -693,36 +693,6 @@ export function PremiumShowcaseSection({
           courses={hsc28}
           viewAllHref="/courses?category=hsc-28"
         />
-        {/* BOLD Dedicated Installment Highlight Strip (50% Now + 50% in 30 Days) */}
-        <div className="rounded-[1.5rem] border-2 border-blue-500/35 bg-gradient-to-r from-[#eff6ff] via-[#ffffff] to-[#ecfdf5] p-4 sm:p-5 shadow-md [html[data-theme='dark']_&]:from-[#0f172a] [html[data-theme='dark']_&]:via-[#111827] [html[data-theme='dark']_&]:to-[#064e3b]/35 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-3.5">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1d4ed8] text-white font-black text-sm shadow-md shadow-blue-600/25">
-              ৫০%
-            </span>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#1d4ed8] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
-                  Installment Available
-                </span>
-                <h2 className="text-sm sm:text-base font-black text-[var(--text-primary)]">
-                  একসাথে পুরো টাকা নেই? সহজ কিস্তিতে ভর্তি হওয়ার সুবর্ণ সুযোগ!
-                </h2>
-              </div>
-              <p className="mt-1 text-xs sm:text-sm font-semibold text-[var(--text-secondary)]">
-                এখন মাত্র <strong className="text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">৫০% টাকা</strong> দিয়েই ক্লাস শুরু করুন — বাকি{" "}
-                <strong className="text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">৫০% পরবর্তী ৩০ দিনের মধ্যে</strong> পরিশোধ করুন!
-              </p>
-            </div>
-          </div>
-
-          <Link
-            href="/how-to-enroll"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1d4ed8] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md shadow-blue-600/20 transition hover:bg-[#1e40af] shrink-0"
-          >
-            <span>কিস্তির নিয়ম জানুন</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
       </div>
     </section>
   );
@@ -789,36 +759,6 @@ export function TrustGridSection({ totalCourses }: TrustGridSectionProps) {
               </div>
             );
           })}
-        </div>
-        {/* BOLD Dedicated Installment Highlight Strip (50% Now + 50% in 30 Days) */}
-        <div className="rounded-[1.5rem] border-2 border-blue-500/35 bg-gradient-to-r from-[#eff6ff] via-[#ffffff] to-[#ecfdf5] p-4 sm:p-5 shadow-md [html[data-theme='dark']_&]:from-[#0f172a] [html[data-theme='dark']_&]:via-[#111827] [html[data-theme='dark']_&]:to-[#064e3b]/35 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-3.5">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1d4ed8] text-white font-black text-sm shadow-md shadow-blue-600/25">
-              ৫০%
-            </span>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#1d4ed8] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
-                  Installment Available
-                </span>
-                <h2 className="text-sm sm:text-base font-black text-[var(--text-primary)]">
-                  একসাথে পুরো টাকা নেই? সহজ কিস্তিতে ভর্তি হওয়ার সুবর্ণ সুযোগ!
-                </h2>
-              </div>
-              <p className="mt-1 text-xs sm:text-sm font-semibold text-[var(--text-secondary)]">
-                এখন মাত্র <strong className="text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">৫০% টাকা</strong> দিয়েই ক্লাস শুরু করুন — বাকি{" "}
-                <strong className="text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">৫০% পরবর্তী ৩০ দিনের মধ্যে</strong> পরিশোধ করুন!
-              </p>
-            </div>
-          </div>
-
-          <Link
-            href="/how-to-enroll"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1d4ed8] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md shadow-blue-600/20 transition hover:bg-[#1e40af] shrink-0"
-          >
-            <span>কিস্তির নিয়ম জানুন</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
       </div>
     </section>
@@ -894,36 +834,6 @@ export function ContactSection({ settings }: { settings: SiteSettings }) {
               )}
             </button>
           </div>
-        </div>
-        {/* BOLD Dedicated Installment Highlight Strip (50% Now + 50% in 30 Days) */}
-        <div className="rounded-[1.5rem] border-2 border-blue-500/35 bg-gradient-to-r from-[#eff6ff] via-[#ffffff] to-[#ecfdf5] p-4 sm:p-5 shadow-md [html[data-theme='dark']_&]:from-[#0f172a] [html[data-theme='dark']_&]:via-[#111827] [html[data-theme='dark']_&]:to-[#064e3b]/35 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-3.5">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1d4ed8] text-white font-black text-sm shadow-md shadow-blue-600/25">
-              ৫০%
-            </span>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#1d4ed8] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
-                  Installment Available
-                </span>
-                <h2 className="text-sm sm:text-base font-black text-[var(--text-primary)]">
-                  একসাথে পুরো টাকা নেই? সহজ কিস্তিতে ভর্তি হওয়ার সুবর্ণ সুযোগ!
-                </h2>
-              </div>
-              <p className="mt-1 text-xs sm:text-sm font-semibold text-[var(--text-secondary)]">
-                এখন মাত্র <strong className="text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">৫০% টাকা</strong> দিয়েই ক্লাস শুরু করুন — বাকি{" "}
-                <strong className="text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">৫০% পরবর্তী ৩০ দিনের মধ্যে</strong> পরিশোধ করুন!
-              </p>
-            </div>
-          </div>
-
-          <Link
-            href="/how-to-enroll"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1d4ed8] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md shadow-blue-600/20 transition hover:bg-[#1e40af] shrink-0"
-          >
-            <span>কিস্তির নিয়ম জানুন</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
       </div>
     </section>
