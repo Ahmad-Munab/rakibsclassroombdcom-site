@@ -26,10 +26,10 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const data = await getStorefrontData();
 
-  // Curate top hero slides strictly Senior -> Junior (HSC 28 -> SSC 27 -> Class 10 -> Class 9 -> Class 8; no Class 6/7)
+  // Curate top hero slides strictly Senior -> Junior flagship full bundles (no single-subject bias, no Class 6/7)
   const prioritySlugs = [
     "hsc-28-pcmb-ebi-full",
-    "hsc-28-biology-academic-all-cycles",
+    "hsc-28-pcmb-full",
     "smc27",
     "acs-class-10-science-full",
     "acs-class-9-science-full",
