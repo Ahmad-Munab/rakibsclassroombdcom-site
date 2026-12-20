@@ -233,6 +233,32 @@ html[data-theme="dark"] .rc-course-card:hover {
   pointer-events: none;
 }
 
+.rc-beam-wrap-gold {
+  position: relative;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.rc-beam-wrap-gold::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 230deg,
+    #f59e0b 275deg,
+    #10b981 320deg,
+    #0ea5e9 350deg,
+    transparent 360deg
+  );
+  animation: rc-border-spin 3.4s linear infinite;
+  pointer-events: none;
+}
+
 .rc-dot-grid {
   position: absolute;
   inset: 0;

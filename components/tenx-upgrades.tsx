@@ -151,7 +151,7 @@ export function SmartCourseWizard({
           </div>
         </div>
 
-        {/* Instant Smart Results */}
+        {/* Instant Smart Results — With Real Course Thumbnails & Rotating Beam on #1 Pick */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {recommendations.map((course, idx) => {
             const pricing = getStackedPriceBreakdown(course);
@@ -161,52 +161,70 @@ export function SmartCourseWizard({
               `আসসালামু আলাইকুম! আমি "${course.title}" কোর্সটিতে সর্বোচ্চ ছাড়ে (${AFFILIATE_CODE}) অথবা কিস্তিতে ভর্তি হতে চাই।`
             );
 
-            return (
-              <div
-                key={course.id}
-                className="rc-course-card rounded-[1.5rem] p-5 flex flex-col justify-between relative"
-              >
+            const cardContent = (
+              <div className="relative z-10 h-full rounded-[calc(1.5rem-2px)] bg-[var(--bg-card)] overflow-hidden flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[10px] font-black text-amber-700 [html[data-theme='dark']_&]:text-amber-300">
+                  {/* Real Course Thumbnail Banner */}
+                  <Link
+                    href={`/courses/${course.slug}`}
+                    className="relative block aspect-video bg-[var(--bg-soft)] overflow-hidden group"
+                  >
+                    {course.thumbnailUrl && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={course.thumbnailUrl}
+                        alt={course.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                      />
+                    )}
+                    <span
+                      className={`absolute top-2.5 left-2.5 rounded-full px-3 py-1 text-[10px] font-black shadow-md ${
+                        idx === 0
+                          ? "bg-amber-400 text-black"
+                          : "bg-[#0f172a]/85 text-white backdrop-blur-md"
+                      }`}
+                    >
                       {idx === 0 ? "★ সেরা পছন্দ" : `Top Pick #${idx + 1}`}
                     </span>
                     {pricing.totalExtraSavings > 0 && (
-                      <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-700 [html[data-theme='dark']_&]:text-emerald-300">
-                        ৳{pricing.totalExtraSavings.toLocaleString("en-US")} ছাড়
+                      <span className="absolute bottom-2.5 left-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-3 py-1 text-xs font-black text-white shadow-lg">
+                        🔥 ৳{pricing.totalExtraSavings.toLocaleString("en-US")} ছাড়!
                       </span>
                     )}
-                  </div>
-
-                  <Link
-                    href={`/courses/${course.slug}`}
-                    className="block text-base font-extrabold text-[var(--text-primary)] hover:text-[#1d4ed8] leading-snug line-clamp-2"
-                  >
-                    {course.title}
                   </Link>
 
-                  <div className="mt-3 flex items-baseline gap-2">
-                    <span className="text-2xl font-black text-[var(--text-primary)] tabular-nums">
-                      {formatBDT(pricing.lowestEffectivePrice)}
-                    </span>
-                    {pricing.officialPrice > pricing.lowestEffectivePrice && (
-                      <span className="text-xs text-[var(--text-muted)] line-through">
-                        {formatBDT(pricing.officialPrice)}
+                  <div className="p-5 pb-0">
+                    <Link
+                      href={`/courses/${course.slug}`}
+                      className="block text-base font-extrabold text-[var(--text-primary)] hover:text-[#1d4ed8] leading-snug line-clamp-2"
+                    >
+                      {course.title}
+                    </Link>
+
+                    <div className="mt-3 flex items-baseline gap-2">
+                      <span className="text-2xl font-black text-[var(--text-primary)] tabular-nums">
+                        {formatBDT(pricing.lowestEffectivePrice)}
                       </span>
+                      {pricing.officialPrice > pricing.lowestEffectivePrice && (
+                        <span className="text-xs text-[var(--text-muted)] line-through">
+                          {formatBDT(pricing.officialPrice)}
+                        </span>
+                      )}
+                    </div>
+
+                    {course.discountedPrice >= 3000 && (
+                      <p className="mt-1.5 inline-flex items-center gap-1 rounded-lg bg-blue-500/10 px-2.5 py-1 text-[11px] font-extrabold text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
+                        কিস্তিতে মাত্র {formatBDT(halfInstallment)} দিয়ে শুরু!
+                      </p>
                     )}
                   </div>
-
-                  {course.discountedPrice >= 3000 && (
-                    <p className="mt-1.5 text-xs font-bold text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
-                      অথবা মাত্র {formatBDT(halfInstallment)} দিয়ে ৫০% কিস্তিতে শুরু!
-                    </p>
-                  )}
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex items-center gap-2">
+                <div className="p-5 pt-4 mt-4 border-t border-[var(--border-subtle)] flex items-center gap-2">
                   <Link
                     href={`/courses/${course.slug}`}
-                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-emerald-600 py-2.5 text-xs font-extrabold text-white hover:bg-emerald-700 transition"
+                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 py-2.5 text-xs font-extrabold text-white shadow-md shadow-emerald-600/20 hover:opacity-95 transition"
                   >
                     <span>বিস্তারিত ও অফার</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -216,11 +234,27 @@ export function SmartCourseWizard({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="WhatsApp help"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#25D366]/15 text-[#128c7e] border border-[#25D366]/30 hover:bg-[#25D366] hover:text-white transition"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#25D366]/15 text-[#128c7e] border border-[#25D366]/30 hover:bg-[#25D366] hover:text-white transition"
                   >
                     <MessageCircle className="h-4 w-4" />
                   </a>
                 </div>
+              </div>
+            );
+
+            return idx === 0 ? (
+              <div
+                key={course.id}
+                className="rc-beam-wrap-gold rounded-[1.5rem] shadow-xl shadow-amber-500/15 transition-transform duration-300 hover:-translate-y-1.5"
+              >
+                {cardContent}
+              </div>
+            ) : (
+              <div
+                key={course.id}
+                className="rc-course-card rounded-[1.5rem] overflow-hidden"
+              >
+                {cardContent}
               </div>
             );
           })}

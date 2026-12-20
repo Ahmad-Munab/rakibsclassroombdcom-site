@@ -112,13 +112,14 @@ export function HeroSection({
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          {/* Floating Elevated White Pill at Top Center */}
+          {/* Floating Elevated White Pill at Top Center with Rotating Light Beam */}
           <div className="relative z-10 flex justify-center px-4 mb-6 sm:mb-8">
-            <button
-              type="button"
-              onClick={handleCopyCode}
-              className="group inline-flex items-center gap-3 rounded-full bg-white px-5 py-2.5 text-[#0f172a] shadow-[0_10px_30px_rgba(15,23,42,0.09)] border border-slate-200/80 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(29,78,216,0.16)] cursor-pointer"
-            >
+            <div className="rc-beam-wrap rounded-full shadow-[0_10px_30px_rgba(15,23,42,0.12)] transition-all duration-300 hover:-translate-y-0.5">
+              <button
+                type="button"
+                onClick={handleCopyCode}
+                className="relative z-10 group inline-flex items-center gap-3 rounded-full bg-white px-5 py-2.5 text-[#0f172a] cursor-pointer"
+              >
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#1d4ed8] to-[#10b981] text-white shadow-sm">
                 {copiedCode ? (
                   <Check className="h-3.5 w-3.5" />
@@ -148,7 +149,8 @@ export function HeroSection({
                   )}
                 </span>
               </span>
-            </button>
+              </button>
+            </div>
           </div>
 
           {/* Clean 3D Coverflow Peek Slider (Zero text clutter over course banners!) */}
