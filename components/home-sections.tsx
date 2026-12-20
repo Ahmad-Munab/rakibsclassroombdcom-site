@@ -158,14 +158,14 @@ export function HeroSection({
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
-              <div className="flex items-center justify-center gap-2 sm:gap-5 px-1 sm:px-6">
-                {/* Left Flanking Peek Slide */}
+              <div className="flex items-center justify-center gap-3 sm:gap-5 px-3 sm:px-6">
+                {/* Left Flanking Peek Slide (Desktop/Tablet only so mobile banner is full-width HUGE) */}
                 {slides.length > 2 && prevItem && (
                   <button
                     type="button"
                     onClick={prevSlide}
                     aria-label={prevItem.title}
-                    className="relative w-[5%] sm:w-[17%] shrink-0 aspect-video rounded-xl sm:rounded-2xl overflow-hidden border border-black/10 [html[data-theme='dark']_&]:border-white/10 opacity-45 scale-[0.9] sm:scale-[0.88] transition-all duration-500 hover:opacity-75 hover:scale-[0.91] shadow-md cursor-pointer"
+                    className="hidden sm:block relative sm:w-[17%] shrink-0 aspect-video rounded-2xl overflow-hidden border border-black/10 [html[data-theme='dark']_&]:border-white/10 opacity-45 scale-[0.88] transition-all duration-500 hover:opacity-75 hover:scale-[0.91] shadow-md cursor-pointer"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -176,8 +176,8 @@ export function HeroSection({
                   </button>
                 )}
 
-                {/* Center Clean Hero Banner (Big 90% width on mobile, 62% on desktop) */}
-                <div className="relative w-[88%] sm:w-[62%] shrink-0">
+                {/* Center Clean Hero Banner (Full-width HUGE on mobile, 62% Coverflow on desktop) */}
+                <div className="relative w-full sm:w-[62%] shrink-0">
                   <Link
                     href={`/courses/${activeSlide.slug}`}
                     className="group block relative aspect-video rounded-[1.5rem] sm:rounded-[1.75rem] overflow-hidden border border-black/10 [html[data-theme='dark']_&]:border-white/20 shadow-[0_24px_60px_rgba(15,23,42,0.22)] [html[data-theme='dark']_&]:shadow-[0_28px_70px_rgba(0,0,0,0.75)] transition-all duration-500 hover:scale-[1.01]"
@@ -196,7 +196,7 @@ export function HeroSection({
                       type="button"
                       onClick={prevSlide}
                       aria-label="Previous slide"
-                      className="absolute -left-4 sm:-left-5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-[#1e293b]/85 text-white border border-white/20 shadow-xl backdrop-blur-md flex items-center justify-center transition-all duration-200 hover:scale-110 hover:bg-[#0f172a] cursor-pointer"
+                      className="absolute left-2 sm:-left-5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-[#1e293b]/85 text-white border border-white/20 shadow-xl backdrop-blur-md flex items-center justify-center transition-all duration-200 hover:scale-110 hover:bg-[#0f172a] cursor-pointer"
                     >
                       <ChevronLeft className="h-5 w-5" />
                     </button>
@@ -208,20 +208,20 @@ export function HeroSection({
                       type="button"
                       onClick={nextSlide}
                       aria-label="Next slide"
-                      className="absolute -right-4 sm:-right-5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-[#1e293b]/85 text-white border border-white/20 shadow-xl backdrop-blur-md flex items-center justify-center transition-all duration-200 hover:scale-110 hover:bg-[#0f172a] cursor-pointer"
+                      className="absolute right-2 sm:-right-5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-[#1e293b]/85 text-white border border-white/20 shadow-xl backdrop-blur-md flex items-center justify-center transition-all duration-200 hover:scale-110 hover:bg-[#0f172a] cursor-pointer"
                     >
                       <ChevronRight className="h-5 w-5" />
                     </button>
                   )}
                 </div>
 
-                {/* Right Flanking Peek Slide */}
+                {/* Right Flanking Peek Slide (Desktop/Tablet only) */}
                 {slides.length > 2 && nextItem && (
                   <button
                     type="button"
                     onClick={nextSlide}
                     aria-label={nextItem.title}
-                    className="relative w-[5%] sm:w-[17%] shrink-0 aspect-video rounded-xl sm:rounded-2xl overflow-hidden border border-black/10 [html[data-theme='dark']_&]:border-white/10 opacity-45 scale-[0.9] sm:scale-[0.88] transition-all duration-500 hover:opacity-75 hover:scale-[0.91] shadow-md cursor-pointer"
+                    className="hidden sm:block relative sm:w-[17%] shrink-0 aspect-video rounded-2xl overflow-hidden border border-black/10 [html[data-theme='dark']_&]:border-white/10 opacity-45 scale-[0.88] transition-all duration-500 hover:opacity-75 hover:scale-[0.91] shadow-md cursor-pointer"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -336,11 +336,13 @@ export function HeroSection({
               href: "/books",
               accent: "from-rose-500/20 to-transparent",
             },
-          ].map((item) => (
+          ].map((item, idx) => (
             <Link
               key={item.title}
               href={item.href}
-              className={`group relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 transition hover:-translate-y-0.5 hover:border-[var(--border-strong)]`}
+              className={`group relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 transition hover:-translate-y-0.5 hover:border-[var(--border-strong)] ${
+                idx === 4 ? "col-span-2 md:col-span-1" : ""
+              }`}
             >
               <div
                 className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${item.accent} opacity-60`}
@@ -679,8 +681,8 @@ export function TrustGridSection({ totalCourses }: TrustGridSectionProps) {
       icon: ShieldCheck,
     },
     {
-      title: "Assisted Enrollment (Pay for a Student)",
-      desc: "অনলাইনে পেমেন্ট করতে সমস্যা হলে বিকাশ/নগদে আমাদের মাধ্যমে ১ মিনিটেই নিজের অ্যাকাউন্টে ভর্তি হোন।",
+      title: "কিস্তিতে ভর্তির সুবিধা (৫০% + ৫০%)",
+      desc: "একসাথে পুরো টাকা দিতে সমস্যা? বড় একাডেমিক কোর্সে প্রথমে ৫০% এবং বাকি ৫০% ৩০ দিনের মধ্যে পরিশোধ করেই ভর্তি হতে পারবেন।",
       icon: Headphones,
     },
     {

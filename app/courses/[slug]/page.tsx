@@ -499,6 +499,20 @@ export default async function CourseDetailPage({
                   )}
                 </div>
 
+                {/* কিস্তি (Installment) সুবিধা — ৫০% + ৫০% */}
+                {!isFree && course.discountedPrice >= 5000 && (
+                  <div className="rounded-2xl border border-blue-500/25 bg-blue-500/8 p-4 space-y-1">
+                    <p className="text-xs font-extrabold text-[var(--rc-blue)]">
+                      কিস্তিতে ভর্তি সুবিধা (Installment Available)
+                    </p>
+                    <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                      একসাথে পুরো ফি দিতে না পারলে প্রথমে <strong>৫০%</strong> এবং বাকি{" "}
+                      <strong>৫০% পরবর্তী ৩০ দিনের মধ্যে</strong> পরিশোধ করেও ভর্তি হওয়ার
+                      সুযোগ রয়েছে। কিস্তিতে ভর্তি হতে নিচের WhatsApp বাটনে নক দিন!
+                    </p>
+                  </div>
+                )}
+
                 <CopyCodeGo
                   href={buyUrl}
                   size="md"

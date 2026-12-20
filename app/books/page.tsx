@@ -93,29 +93,38 @@ export default async function BooksPage() {
                       return (
                         <article
                           key={book.id}
-                          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 flex flex-col justify-between transition hover:border-[var(--border-strong)]"
+                          className="rc-course-card rounded-[1.5rem] overflow-hidden flex flex-col justify-between"
                         >
                           <div>
-                            <div className="flex items-center justify-between gap-2 mb-3">
-                              <span className="rounded-full bg-[var(--rc-blue)]/15 px-2.5 py-0.5 text-[11px] font-bold text-[var(--rc-blue)]">
+                            <div className="relative aspect-[16/10] bg-[var(--bg-soft)] overflow-hidden">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={book.imageUrl}
+                                alt={book.title}
+                                loading="lazy"
+                                className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
+                              />
+                              <span className="absolute top-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-extrabold text-[#1d4ed8] shadow-sm">
                                 {book.badge}
                               </span>
                               {save > 0 && (
-                                <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-500">
+                                <span className="absolute bottom-2 right-2 rounded-lg bg-emerald-600/95 px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
                                   ৳{save} সাশ্রয়
                                 </span>
                               )}
                             </div>
 
-                            <h3 className="text-base font-bold text-[var(--text-primary)] leading-snug">
-                              {book.title}
-                            </h3>
-                            <p className="mt-2 text-xs text-[var(--text-muted)] leading-relaxed">
-                              {book.description}
-                            </p>
+                            <div className="p-5 pb-0">
+                              <h3 className="text-base font-bold text-[var(--text-primary)] leading-snug">
+                                {book.title}
+                              </h3>
+                              <p className="mt-2 text-xs text-[var(--text-muted)] leading-relaxed">
+                                {book.description}
+                              </p>
+                            </div>
                           </div>
 
-                          <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3">
+                          <div className="p-5 pt-4 mt-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3">
                             <div>
                               <span className="text-xl font-black text-[var(--text-primary)] tabular-nums">
                                 {formatBDT(book.discountedPrice)}

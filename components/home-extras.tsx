@@ -348,20 +348,31 @@ export function BooksPreviewSection() {
           {featuredBooks.map((book) => (
             <article
               key={book.id}
-              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 flex flex-col justify-between"
+              className="rc-course-card rounded-[1.5rem] overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-400 [html[data-theme='light']_&]:text-amber-700">
-                  {book.badge}
-                </span>
-                <h3 className="mt-2.5 text-base font-bold text-[var(--text-primary)]">
-                  {book.title}
-                </h3>
-                <p className="mt-1.5 text-xs text-[var(--text-muted)] leading-relaxed">
-                  {book.description}
-                </p>
+                <div className="relative aspect-[16/10] bg-[var(--bg-soft)] overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={book.imageUrl}
+                    alt={book.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
+                  />
+                  <span className="absolute top-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-extrabold text-[#1d4ed8] shadow-sm">
+                    {book.badge}
+                  </span>
+                </div>
+                <div className="p-5 pb-0">
+                  <h3 className="text-base font-bold text-[var(--text-primary)] leading-snug">
+                    {book.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs text-[var(--text-muted)] leading-relaxed line-clamp-2">
+                    {book.description}
+                  </p>
+                </div>
               </div>
-              <div className="mt-4 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between">
+              <div className="p-5 pt-4 mt-4 border-t border-[var(--border-subtle)] flex items-center justify-between">
                 <div>
                   <span className="text-lg font-black text-[var(--text-primary)]">
                     {formatBDT(book.discountedPrice)}
