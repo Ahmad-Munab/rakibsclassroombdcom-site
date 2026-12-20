@@ -26,20 +26,18 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const data = await getStorefrontData();
 
-  // Curate top hero slides across SSC 27, HSC 28, Class 10, and Class 8 so all major programs appear right at the top
+  // Curate top hero slides strictly Senior -> Junior (HSC 28 -> SSC 27 -> Class 10 -> Class 9 -> Class 8; no Class 6/7)
   const prioritySlugs = [
-    "smc27",
     "hsc-28-pcmb-ebi-full",
     "hsc-28-biology-academic-all-cycles",
+    "smc27",
     "acs-class-10-science-full",
+    "acs-class-9-science-full",
     "acs-class8",
   ];
-  const heroSlides = [
-    ...prioritySlugs
-      .map((slug) => data.allCourses.find((c) => c.slug === slug))
-      .filter((c): c is NonNullable<typeof c> => Boolean(c)),
-    ...data.featuredCourses.filter((c) => !prioritySlugs.includes(c.slug)),
-  ].slice(0, 6);
+  const heroSlides = prioritySlugs
+    .map((slug) => data.allCourses.find((c) => c.slug === slug))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
   const categoryMap: Record<number, string> = {};
   for (const cat of data.categories) {

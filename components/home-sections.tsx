@@ -38,8 +38,7 @@ export function HeroSection({
   totalCourses,
 }: HeroSectionProps) {
   const router = useRouter();
-  const slides =
-    featuredCourses.length > 0 ? featuredCourses.slice(0, 5) : [];
+  const slides = featuredCourses.length > 0 ? featuredCourses.slice(0, 6) : [];
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -104,21 +103,21 @@ export function HeroSection({
     : null;
 
   return (
-    <section className="pt-20 md:pt-24 pb-8 px-3 sm:px-5 lg:px-6">
+    <section className="pt-20 md:pt-24 pb-8 px-2 sm:px-5 lg:px-6">
       <div className="mx-auto max-w-[1400px] space-y-5">
         {/* Ultra-Premium Pastel Aurora / Dark Obsidian Rounded Hero Stage */}
         <div
-          className="relative overflow-hidden rounded-[2rem] md:rounded-[2.5rem] border border-[var(--border-subtle)] bg-gradient-to-br from-[#fdf2f8] via-[#ffffff] to-[#e0f2fe] py-7 sm:py-10 shadow-[0_24px_70px_rgba(15,23,42,0.08)] [html[data-theme='dark']_&]:from-[#0c0e14] [html[data-theme='dark']_&]:via-[#0a0a0a] [html[data-theme='dark']_&]:to-[#091526] [html[data-theme='dark']_&]:border-white/[0.09] [html[data-theme='dark']_&]:shadow-[0_28px_80px_rgba(0,0,0,0.6)]"
+          className="relative overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] md:rounded-[2.5rem] border border-[var(--border-subtle)] bg-gradient-to-br from-[#fdf2f8] via-[#ffffff] to-[#e0f2fe] py-5 sm:py-10 shadow-[0_24px_70px_rgba(15,23,42,0.08)] [html[data-theme='dark']_&]:from-[#0c0e14] [html[data-theme='dark']_&]:via-[#0a0a0a] [html[data-theme='dark']_&]:to-[#091526] [html[data-theme='dark']_&]:border-white/[0.09] [html[data-theme='dark']_&]:shadow-[0_28px_80px_rgba(0,0,0,0.6)]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
           {/* Floating Elevated White Pill at Top Center with Rotating Light Beam */}
-          <div className="relative z-10 flex justify-center px-4 mb-6 sm:mb-8">
+          <div className="relative z-10 flex justify-center px-3 mb-4 sm:mb-8">
             <div className="rc-beam-wrap rounded-full shadow-[0_10px_30px_rgba(15,23,42,0.12)] transition-all duration-300 hover:-translate-y-0.5">
               <button
                 type="button"
                 onClick={handleCopyCode}
-                className="relative z-10 group inline-flex items-center gap-3 rounded-full bg-white px-5 py-2.5 text-[#0f172a] cursor-pointer"
+                className="relative z-10 group inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-white px-4 sm:px-5 py-2 sm:py-2.5 text-[#0f172a] cursor-pointer"
               >
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#1d4ed8] to-[#10b981] text-white shadow-sm">
                 {copiedCode ? (
@@ -178,19 +177,31 @@ export function HeroSection({
                   </button>
                 )}
 
-                {/* Center Clean Hero Banner (Full-width HUGE on mobile, 62% Coverflow on desktop) */}
+                {/* Center Clean Hero Banner with Smooth Slow Horizontal Slide Track */}
                 <div className="relative w-full sm:w-[62%] shrink-0">
-                  <Link
-                    href={`/courses/${activeSlide.slug}`}
-                    className="group block relative aspect-video rounded-[1.5rem] sm:rounded-[1.75rem] overflow-hidden border border-black/10 [html[data-theme='dark']_&]:border-white/20 shadow-[0_24px_60px_rgba(15,23,42,0.22)] [html[data-theme='dark']_&]:shadow-[0_28px_70px_rgba(0,0,0,0.75)] transition-all duration-500 hover:scale-[1.01]"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={activeSlide.thumbnailUrl}
-                      alt={activeSlide.title}
-                      className="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                    />
-                  </Link>
+                  <div className="relative aspect-video rounded-[1.25rem] sm:rounded-[1.75rem] overflow-hidden border border-black/10 [html[data-theme='dark']_&]:border-white/20 shadow-[0_20px_50px_rgba(15,23,42,0.2)] [html[data-theme='dark']_&]:shadow-[0_28px_70px_rgba(0,0,0,0.75)]">
+                    <div
+                      className="flex h-full w-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      style={{
+                        transform: `translateX(-${activeIdx * 100}%)`,
+                      }}
+                    >
+                      {slides.map((slide) => (
+                        <Link
+                          key={slide.id}
+                          href={`/courses/${slide.slug}`}
+                          className="group relative block h-full w-full shrink-0"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={slide.thumbnailUrl}
+                            alt={slide.title}
+                            className="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                          />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
 
                   {/* Left Circular Edge Arrow */}
                   {slides.length > 1 && (
@@ -198,9 +209,9 @@ export function HeroSection({
                       type="button"
                       onClick={prevSlide}
                       aria-label="Previous slide"
-                      className="absolute left-2 sm:-left-5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-[#1e293b]/85 text-white border border-white/20 shadow-xl backdrop-blur-md flex items-center justify-center transition-all duration-200 hover:scale-110 hover:bg-[#0f172a] cursor-pointer"
+                      className="absolute left-2 sm:-left-5 top-1/2 -translate-y-1/2 z-20 h-8 w-8 sm:h-11 sm:w-11 rounded-full bg-[#1e293b]/70 sm:bg-[#1e293b]/85 text-white border border-white/25 shadow-lg backdrop-blur-md flex items-center justify-center transition-all duration-200 hover:scale-110 hover:bg-[#0f172a] cursor-pointer"
                     >
-                      <ChevronLeft className="h-5 w-5" />
+                      <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
                     </button>
                   )}
 
@@ -210,9 +221,9 @@ export function HeroSection({
                       type="button"
                       onClick={nextSlide}
                       aria-label="Next slide"
-                      className="absolute right-2 sm:-right-5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-[#1e293b]/85 text-white border border-white/20 shadow-xl backdrop-blur-md flex items-center justify-center transition-all duration-200 hover:scale-110 hover:bg-[#0f172a] cursor-pointer"
+                      className="absolute right-2 sm:-right-5 top-1/2 -translate-y-1/2 z-20 h-8 w-8 sm:h-11 sm:w-11 rounded-full bg-[#1e293b]/70 sm:bg-[#1e293b]/85 text-white border border-white/25 shadow-lg backdrop-blur-md flex items-center justify-center transition-all duration-200 hover:scale-110 hover:bg-[#0f172a] cursor-pointer"
                     >
-                      <ChevronRight className="h-5 w-5" />
+                      <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
                     </button>
                   )}
                 </div>
