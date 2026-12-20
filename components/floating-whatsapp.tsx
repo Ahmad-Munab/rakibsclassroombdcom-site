@@ -29,7 +29,7 @@ export function FloatingWhatsapp({ whatsappNumber }: FloatingWhatsappProps) {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-16 md:bottom-5 right-4 md:right-5 z-50 flex flex-col items-end gap-3">
       {open && (
         <div className="rc-helpline-card w-72 sm:w-80 rounded-2xl border overflow-hidden">
           <div

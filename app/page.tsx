@@ -14,6 +14,12 @@ import {
   HomeFaqSection,
   TeacherPanelSection,
 } from "@/components/home-extras";
+import {
+  MobileAppBottomBar,
+  SmartCourseWizard,
+  VerifiedReviewsSection,
+  WhyPartnerComparison,
+} from "@/components/tenx-upgrades";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +41,11 @@ export default async function HomePage() {
     ...data.featuredCourses.filter((c) => !prioritySlugs.includes(c.slug)),
   ].slice(0, 6);
 
+  const categoryMap: Record<number, string> = {};
+  for (const cat of data.categories) {
+    categoryMap[cat.id] = cat.slug;
+  }
+
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar settings={data.settings} />
@@ -46,13 +57,23 @@ export default async function HomePage() {
           totalCourses={data.allCourses.length}
         />
 
+        <SmartCourseWizard
+          allCourses={data.allCourses}
+          categoryMap={categoryMap}
+          whatsappNumber={data.settings.whatsappNumber}
+        />
+
         <PremiumShowcaseSection categories={data.categories} />
+
+        <WhyPartnerComparison whatsappNumber={data.settings.whatsappNumber} />
 
         <CourseDiscountCalculatorSection categories={data.categories} />
 
         <BooksPreviewSection />
 
         <TeacherPanelSection />
+
+        <VerifiedReviewsSection />
 
         <TrustGridSection
           settings={data.settings}
@@ -70,6 +91,7 @@ export default async function HomePage() {
         featuredCourses={data.featuredCourses}
       />
       <FloatingWhatsapp whatsappNumber={data.settings.whatsappNumber} />
+      <MobileAppBottomBar whatsappNumber={data.settings.whatsappNumber} />
     </div>
   );
 }
