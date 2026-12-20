@@ -602,11 +602,64 @@ function ClassSliderPanel({
   );
 }
 
+const HOME_SUBJECT_FILTERS = [
+  { id: "all", label: "সব বিষয়" },
+  { id: "bundle", label: "ফুল বান্ডেল ও কম্বো" },
+  { id: "physics", label: "পদার্থবিজ্ঞান (Physics)" },
+  { id: "chemistry", label: "রসায়ন (Chemistry)" },
+  { id: "math", label: "গণিত (Math)" },
+  { id: "biology", label: "জীববিজ্ঞান (Biology)" },
+  { id: "ebi", label: "বাংলা · ইংরেজি · ICT" },
+] as const;
+
+function matchesHomeSubject(course: Course, subject: string): boolean {
+  if (subject === "all") return true;
+  const hay = `${course.title} ${course.slug} ${course.badge} ${course.shortDescription}`.toLowerCase();
+  if (subject === "bundle") {
+    return (
+      hay.includes("full") ||
+      hay.includes("combo") ||
+      hay.includes("bundle") ||
+      hay.includes("বান্ডেল") ||
+      hay.includes("মাস্টার") ||
+      hay.includes("master") ||
+      hay.includes("একাডেমিক কোর্স ২০২৭")
+    );
+  }
+  if (subject === "physics") {
+    return hay.includes("physics") || hay.includes("physic") || hay.includes("phy") || hay.includes("পদার্থ");
+  }
+  if (subject === "chemistry") {
+    return hay.includes("chem") || hay.includes("রসায়ন") || hay.includes("রসায়ন");
+  }
+  if (subject === "math") {
+    return hay.includes("math") || hay.includes("গণিত");
+  }
+  if (subject === "biology") {
+    return hay.includes("bio") || hay.includes("জীববিজ্ঞান") || hay.includes("botany") || hay.includes("zoology");
+  }
+  if (subject === "ebi") {
+    return (
+      hay.includes("ebi") ||
+      hay.includes("bangla") ||
+      hay.includes("english") ||
+      hay.includes("ict") ||
+      hay.includes("বাংলা") ||
+      hay.includes("ইংরেজি")
+    );
+  }
+  return true;
+}
+
 export function PremiumShowcaseSection({
   categories,
 }: PremiumShowcaseSectionProps) {
+  const [subjectFilter, setSubjectFilter] = useState<string>("all");
+
   const catBySlug = (slug: string) =>
-    categories.find((c) => c.slug === slug)?.courses ?? [];
+    (categories.find((c) => c.slug === slug)?.courses ?? []).filter((c) =>
+      matchesHomeSubject(c, subjectFilter)
+    );
 
   const class68 = catBySlug("class-6-8");
   const class9 = catBySlug("class-9");
@@ -622,6 +675,9 @@ export function PremiumShowcaseSection({
         ? class10
         : [...class9.slice(0, 8), ...class10.slice(0, 8)];
 
+  const totalMatched =
+    class68.length + class9.length + class10.length + ssc27.length + hsc28.length;
+
   return (
     <section id="premium-courses" className="py-10 px-3 sm:px-5 lg:px-6">
       <div className="mx-auto max-w-[1400px] space-y-5">
@@ -633,7 +689,7 @@ export function PremiumShowcaseSection({
               প্রিমিয়াম কোর্সসমূহ
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
-              ক্লাস অনুযায়ী আলাদা কোর্স ও বান্ডেল স্লাইডার
+              ক্লাস ও বিষয় অনুযায়ী আলাদা কোর্স স্লাইডার
             </h2>
           </div>
           <Link
@@ -643,6 +699,35 @@ export function PremiumShowcaseSection({
             <span>সকল ৯৬টি কোর্স দেখুন</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
+        </div>
+
+        {/* Homepage Subject-Wise Filter Bar */}
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-muted)] mr-1">
+            বিষয় ফিল্টার:
+          </span>
+          {HOME_SUBJECT_FILTERS.map((sub) => {
+            const active = subjectFilter === sub.id;
+            return (
+              <button
+                key={sub.id}
+                type="button"
+                onClick={() => setSubjectFilter(sub.id)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
+                  active
+                    ? "bg-[#1d4ed8] text-white shadow-md shadow-blue-600/20"
+                    : "border border-[var(--border-subtle)] bg-[var(--bg-soft)] text-[var(--text-secondary)] hover:border-[#1d4ed8] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {sub.label}
+              </button>
+            );
+          })}
+          {subjectFilter !== "all" && (
+            <span className="ml-auto text-xs font-bold text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">
+              {totalMatched}টি কোর্স পাওয়া গেছে
+            </span>
+          )}
         </div>
 
         {/* 01 Class 6 - 8 Slider Panel */}
