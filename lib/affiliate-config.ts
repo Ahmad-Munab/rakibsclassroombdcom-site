@@ -95,25 +95,60 @@ export function getStackedPriceBreakdown(
   let earlyBirdDiscount = 0;
   let exStudentDiscount = 0;
 
-  if (exEligible && official >= 9000) {
-    earlyBirdDiscount = 1000;
+  if (exEligible && official >= 14000) {
+    // Class 9 & 10 Science Full (৳14,000 -> ৳11,500, save ৳2,500)
+    earlyBirdDiscount = 1400;
     exStudentDiscount = 1000;
+  } else if (exEligible && official >= 12000) {
+    // Class 8 Full (৳12,000 -> ৳9,800, save ৳2,200)
+    earlyBirdDiscount = 1100;
+    exStudentDiscount = 1000;
+  } else if (exEligible && official >= 11000) {
+    // Class 6 & 7 vs Arts/Commerce Full (৳2,000 - ৳2,100 off)
+    const isArtsComm =
+      course.slug.includes("arts") || course.slug.includes("commerce");
+    earlyBirdDiscount = isArtsComm ? 900 : 1000;
+    exStudentDiscount = 1000;
+  } else if (exEligible && official >= 9000) {
+    // Class 9 & 10 PCMMB (৳9,000 -> ৳7,200, save ৳1,800)
+    earlyBirdDiscount = 700;
+    exStudentDiscount = 1000;
+  } else if (exEligible && official >= 6000) {
+    // Class 9 & 10 Compulsory / Group (৳1,300 - ৳1,500 off)
+    earlyBirdDiscount = official >= 7000 ? 600 : 500;
+    exStudentDiscount = official >= 7000 ? 800 : 700;
   } else if (exEligible && official >= 3000) {
+    // SSC 27 Master Course Science (৳3,500 -> ৳2,400, save ৳1,100)
     earlyBirdDiscount = 500;
     exStudentDiscount = 500;
   } else if (exEligible && official >= 1700) {
+    // SSC 27 Arts & Commerce (৳1,700 -> ৳1,150, save ৳550)
     earlyBirdDiscount = 200;
-    exStudentDiscount = 300;
+    exStudentDiscount = 250;
+  } else if (official >= 20000) {
+    // HSC 28 PCMB + EBI Full (save ৳3,100)
+    earlyBirdDiscount = 2000;
+    exStudentDiscount = 1000;
+  } else if (official >= 18000) {
+    // HSC 28 PCMB Full (save ৳2,600)
+    earlyBirdDiscount = 1500;
+    exStudentDiscount = 1000;
   } else if (official >= 9000) {
-    // High-ticket HSC 28 multi-subject bundles
+    // HSC 28 1st / 2nd Year Full (save ৳1,600)
     earlyBirdDiscount = 1000;
     exStudentDiscount = 500;
   } else if (official >= 4000) {
+    // HSC 28 Single Subject All Cycles (save ৳1,100)
     earlyBirdDiscount = 500;
     exStudentDiscount = 500;
   } else if (official >= 2000) {
+    // Combos & single subjects (save ৳600)
     earlyBirdDiscount = 300;
     exStudentDiscount = 200;
+  } else if (official >= 1000) {
+    // Individual HSC cycles (save ৳250)
+    earlyBirdDiscount = 100;
+    exStudentDiscount = 100;
   }
 
   const totalExtraSavings =

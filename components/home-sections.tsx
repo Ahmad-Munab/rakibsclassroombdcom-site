@@ -158,14 +158,14 @@ export function HeroSection({
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
-              <div className="flex items-center justify-center gap-3 sm:gap-5 px-2 sm:px-6">
+              <div className="flex items-center justify-center gap-2 sm:gap-5 px-1 sm:px-6">
                 {/* Left Flanking Peek Slide */}
                 {slides.length > 2 && prevItem && (
                   <button
                     type="button"
                     onClick={prevSlide}
                     aria-label={prevItem.title}
-                    className="relative w-[10%] sm:w-[17%] shrink-0 aspect-video rounded-2xl overflow-hidden border border-black/10 [html[data-theme='dark']_&]:border-white/10 opacity-45 scale-[0.88] transition-all duration-500 hover:opacity-75 hover:scale-[0.91] shadow-md cursor-pointer"
+                    className="relative w-[5%] sm:w-[17%] shrink-0 aspect-video rounded-xl sm:rounded-2xl overflow-hidden border border-black/10 [html[data-theme='dark']_&]:border-white/10 opacity-45 scale-[0.9] sm:scale-[0.88] transition-all duration-500 hover:opacity-75 hover:scale-[0.91] shadow-md cursor-pointer"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -176,8 +176,8 @@ export function HeroSection({
                   </button>
                 )}
 
-                {/* Center Clean Hero Banner with Edge Floating Glass Arrows */}
-                <div className="relative w-[78%] sm:w-[62%] shrink-0">
+                {/* Center Clean Hero Banner (Big 90% width on mobile, 62% on desktop) */}
+                <div className="relative w-[88%] sm:w-[62%] shrink-0">
                   <Link
                     href={`/courses/${activeSlide.slug}`}
                     className="group block relative aspect-video rounded-[1.5rem] sm:rounded-[1.75rem] overflow-hidden border border-black/10 [html[data-theme='dark']_&]:border-white/20 shadow-[0_24px_60px_rgba(15,23,42,0.22)] [html[data-theme='dark']_&]:shadow-[0_28px_70px_rgba(0,0,0,0.75)] transition-all duration-500 hover:scale-[1.01]"
@@ -221,7 +221,7 @@ export function HeroSection({
                     type="button"
                     onClick={nextSlide}
                     aria-label={nextItem.title}
-                    className="relative w-[10%] sm:w-[17%] shrink-0 aspect-video rounded-2xl overflow-hidden border border-black/10 [html[data-theme='dark']_&]:border-white/10 opacity-45 scale-[0.88] transition-all duration-500 hover:opacity-75 hover:scale-[0.91] shadow-md cursor-pointer"
+                    className="relative w-[5%] sm:w-[17%] shrink-0 aspect-video rounded-xl sm:rounded-2xl overflow-hidden border border-black/10 [html[data-theme='dark']_&]:border-white/10 opacity-45 scale-[0.9] sm:scale-[0.88] transition-all duration-500 hover:opacity-75 hover:scale-[0.91] shadow-md cursor-pointer"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
