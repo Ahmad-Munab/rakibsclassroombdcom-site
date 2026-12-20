@@ -262,23 +262,39 @@ export function CourseDiscountCalculatorSection({
             return (
               <div
                 key={course.id}
-                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-soft)] p-5 flex flex-col justify-between"
+                className="rc-course-card rounded-[1.5rem] overflow-hidden flex flex-col justify-between"
               >
                 <div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-500 mb-2">
-                    <Sparkles className="h-3 w-3" />
-                    {AFFILIATE_CODE}: -৳{partnerOff}
-                    {exOff > 0 ? ` + Ex-ACS: -৳${exOff}` : ""}
-                  </span>
                   <Link
                     href={`/courses/${course.slug}`}
-                    className="block text-base font-bold text-[var(--text-primary)] hover:text-[var(--rc-orange)] line-clamp-2"
+                    className="relative block aspect-video bg-[var(--bg-soft)] overflow-hidden group"
                   >
-                    {course.title}
+                    {course.thumbnailUrl && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={course.thumbnailUrl}
+                        alt={course.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                    )}
+                    <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-2.5 py-1 text-[11px] font-black text-white shadow-md">
+                      <Sparkles className="h-3 w-3" />
+                      {AFFILIATE_CODE}: -৳{partnerOff}
+                      {exOff > 0 ? ` + Ex-ACS: -৳${exOff}` : ""}
+                    </span>
                   </Link>
+                  <div className="p-5 pb-0">
+                    <Link
+                      href={`/courses/${course.slug}`}
+                      className="block text-base font-bold text-[var(--text-primary)] hover:text-[var(--rc-orange)] line-clamp-2"
+                    >
+                      {course.title}
+                    </Link>
+                  </div>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-[var(--border-subtle)]">
+                <div className="p-5 pt-4 mt-3 border-t border-[var(--border-subtle)]">
                   <div className="flex items-baseline justify-between mb-3">
                     <span className="text-xs text-[var(--text-muted)]">
                       সম্ভাব্য প্রাইস
