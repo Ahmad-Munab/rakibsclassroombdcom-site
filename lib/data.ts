@@ -9,9 +9,10 @@ import {
   type SiteSettings,
 } from "@/db/schema";
 import {
-  DEFAULT_CATEGORIES,
   DEFAULT_SITE_SETTINGS,
   ensureSeeded,
+  getFallbackCategories,
+  getFallbackCourses,
 } from "@/db/seed";
 
 export interface CategoryWithCourses extends Category {
@@ -26,12 +27,27 @@ export interface StorefrontData {
   dbConnected: boolean;
 }
 
-function getFallbackCategories(): Category[] {
-  return DEFAULT_CATEGORIES.map((c, idx) => ({
-    ...c,
-    id: idx + 1,
-    createdAt: new Date(),
-  }));
+function buildFallbackStorefront(dbConnected: boolean): StorefrontData {
+  const fallbackCats = getFallbackCategories();
+  const fallbackCourses = getFallbackCourses();
+
+  const coursesByCat = new Map<number, Course[]>();
+  for (const course of fallbackCourses) {
+    const list = coursesByCat.get(course.categoryId) ?? [];
+    list.push(course);
+    coursesByCat.set(course.categoryId, list);
+  }
+
+  return {
+    categories: fallbackCats.map((c) => ({
+      ...c,
+      courses: coursesByCat.get(c.id) ?? [],
+    })),
+    allCourses: fallbackCourses,
+    featuredCourses: fallbackCourses.filter((c) => c.isFeatured),
+    settings: DEFAULT_SITE_SETTINGS,
+    dbConnected,
+  };
 }
 
 export async function getStorefrontData(options?: {
@@ -40,32 +56,12 @@ export async function getStorefrontData(options?: {
   const includeUnpublished = options?.includeUnpublished ?? false;
 
   if (!isDatabaseConfigured()) {
-    const fallbackCats = getFallbackCategories().map((c) => ({
-      ...c,
-      courses: [],
-    }));
-    return {
-      categories: fallbackCats,
-      allCourses: [],
-      featuredCourses: [],
-      settings: DEFAULT_SITE_SETTINGS,
-      dbConnected: false,
-    };
+    return buildFallbackStorefront(false);
   }
 
   const db = getDb();
   if (!db) {
-    const fallbackCats = getFallbackCategories().map((c) => ({
-      ...c,
-      courses: [],
-    }));
-    return {
-      categories: fallbackCats,
-      allCourses: [],
-      featuredCourses: [],
-      settings: DEFAULT_SITE_SETTINGS,
-      dbConnected: false,
-    };
+    return buildFallbackStorefront(false);
   }
 
   try {
@@ -88,6 +84,10 @@ export async function getStorefrontData(options?: {
             .orderBy(asc(courses.sortOrder), asc(courses.id)),
       db.select().from(siteSettings).where(eq(siteSettings.id, 1)),
     ]);
+
+    if (catRows.length === 0) {
+      return buildFallbackStorefront(true);
+    }
 
     const activeCats = includeUnpublished
       ? catRows
@@ -113,16 +113,6 @@ export async function getStorefrontData(options?: {
       dbConnected: true,
     };
   } catch {
-    const fallbackCats = getFallbackCategories().map((c) => ({
-      ...c,
-      courses: [],
-    }));
-    return {
-      categories: fallbackCats,
-      allCourses: [],
-      featuredCourses: [],
-      settings: DEFAULT_SITE_SETTINGS,
-      dbConnected: false,
-    };
+    return buildFallbackStorefront(false);
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BookOpen, MessageCircle, Search } from "lucide-react";
+import { MessageCircle, Search } from "lucide-react";
 import { CourseCard } from "./course-card";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import type { CategoryWithCourses } from "@/lib/data";
@@ -12,12 +12,15 @@ interface CourseCatalogProps {
   initialCategorySlug?: string;
 }
 
+type KindFilter = "all" | "bundle" | "course";
+
 export function CourseCatalog({
   categories,
   whatsappNumber,
   initialCategorySlug = "all",
 }: CourseCatalogProps) {
   const [activeSlug, setActiveSlug] = useState<string>(initialCategorySlug);
+  const [kindFilter, setKindFilter] = useState<KindFilter>("all");
   const [query, setQuery] = useState<string>("");
 
   const filteredCategories = useMemo(() => {
@@ -27,15 +30,24 @@ export function CourseCatalog({
       .map((cat) => ({
         ...cat,
         courses: cat.courses.filter((course) => {
+          const isBundleItem =
+            course.affiliateLink.includes("/bundles/") ||
+            /bundle|combo/i.test(course.badge);
+
+          if (kindFilter === "bundle" && !isBundleItem) return false;
+          if (kindFilter === "course" && isBundleItem) return false;
+
           if (!q) return true;
           return (
             course.title.toLowerCase().includes(q) ||
             course.shortDescription.toLowerCase().includes(q) ||
-            course.instructorName.toLowerCase().includes(q)
+            course.instructorName.toLowerCase().includes(q) ||
+            course.badge.toLowerCase().includes(q)
           );
         }),
-      }));
-  }, [categories, activeSlug, query]);
+      }))
+      .filter((cat) => cat.courses.length > 0 || activeSlug === cat.slug);
+  }, [categories, activeSlug, kindFilter, query]);
 
   const totalMatchingCourses = filteredCategories.reduce(
     (sum, cat) => sum + cat.courses.length,
@@ -49,82 +61,122 @@ export function CourseCatalog({
 
   return (
     <div className="space-y-8">
-      {/* Filter Bar */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 sm:flex-row sm:items-center sm:justify-between">
-        {/* Category Pills */}
-        <div className="flex flex-wrap gap-2">
+      {/* Top Subheader matching rakibsclassroom.com/courses */}
+      <div className="border-b border-[var(--border-subtle)] pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-4 min-w-0">
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--text-muted)] leading-none mb-1">
+                সকল কোর্স · RCSAVE
+              </p>
+              <h1 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight leading-none truncate">
+                কোর্সসমূহ
+              </h1>
+            </div>
+            <span className="hidden sm:block text-[var(--border-strong)]">|</span>
+            <p className="hidden sm:block text-sm text-[var(--text-muted)] whitespace-nowrap">
+              তোমার জন্য সেরা কোর্সটি বেছে নাও ({totalMatchingCourses}টি)
+            </p>
+          </div>
+
+          <div className="relative w-full sm:w-72 shrink-0">
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="কোর্স খুঁজুন..."
+              className="w-full pl-9 pr-4 py-2 bg-[var(--bg-input)] border border-[var(--border-subtle)] rounded-xl text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--text-primary)] transition-colors"
+            />
+            <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          </div>
+        </div>
+      </div>
+
+      {/* Centered Pill Tabs matching rakibsclassroom.com/courses */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap justify-center gap-2">
           <button
             type="button"
+            aria-pressed={activeSlug === "all"}
             onClick={() => setActiveSlug("all")}
-            className={`rounded-full px-4 py-1.5 text-xs font-bold transition cursor-pointer ${
+            className={`px-4 py-2 rounded-full text-sm font-semibold transition-all border cursor-pointer ${
               activeSlug === "all"
-                ? "bg-[#0097fe] text-white shadow-md shadow-[#0097fe]/25"
-                : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#0097fe]/40"
+                ? "bg-[var(--text-primary)] text-[var(--bg-page)] border-[var(--text-primary)]"
+                : "bg-[var(--bg-card)] text-[var(--text-muted)] border-[var(--border-subtle)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
             }`}
           >
             সকল
           </button>
+
           {categories.map((cat) => (
             <button
               key={cat.id}
               type="button"
+              aria-pressed={activeSlug === cat.slug}
               onClick={() => setActiveSlug(cat.slug)}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold transition cursor-pointer ${
+              className={`px-4 py-2 rounded-full text-sm font-semibold transition-all border cursor-pointer ${
                 activeSlug === cat.slug
-                  ? "bg-[#0097fe] text-white shadow-md shadow-[#0097fe]/25"
-                  : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[#0097fe]/40"
+                  ? "bg-[var(--text-primary)] text-[var(--bg-page)] border-[var(--text-primary)]"
+                  : "bg-[var(--bg-card)] text-[var(--text-muted)] border-[var(--border-subtle)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
               }`}
             >
               {cat.nameBn}
               {cat.courses.length > 0 && (
-                <span className="ml-1.5 opacity-75">({cat.courses.length})</span>
+                <span className="ml-1.5 text-xs opacity-70">
+                  ({cat.courses.length})
+                </span>
               )}
             </button>
           ))}
         </div>
 
-        {/* Search Input */}
-        <div className="relative w-full sm:w-64">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="কোর্স খুঁজুন..."
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-2 pl-9 pr-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[#0097fe] focus:outline-none"
-          />
+        {/* Sub-filter: All vs Bundles/Combos vs Single Courses */}
+        <div className="flex justify-center gap-2">
+          {(
+            [
+              { key: "all", label: "সব ধরন" },
+              { key: "bundle", label: "বান্ডেল ও কম্বো" },
+              { key: "course", label: "একক কোর্স / সাইকেল" },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setKindFilter(tab.key)}
+              className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                kindFilter === tab.key
+                  ? "bg-[var(--rc-blue)]/15 text-[var(--rc-blue)] border border-[var(--rc-blue)]/30"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Category Sections */}
-      <div className="space-y-10">
+      {/* Sections */}
+      <div className="space-y-12">
         {filteredCategories.map((cat) => (
-          <section key={cat.id} className="space-y-5">
-            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0097fe]/15 text-sm font-extrabold text-[#0097fe] border border-[#0097fe]/25">
-                  {cat.sectionNumber}
-                </span>
-                <div>
-                  <h2 className="text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
-                    {cat.nameBn}
-                  </h2>
-                  {cat.subtitle && (
-                    <p className="text-xs text-[var(--text-muted)] sm:text-sm">
-                      {cat.subtitle}
-                    </p>
-                  )}
-                </div>
+          <section key={cat.id}>
+            <div className="mb-5 flex items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
+              <div>
+                <h2 className="text-xl font-black leading-none tracking-tight text-[var(--text-primary)] md:text-2xl">
+                  {cat.nameBn}
+                </h2>
+                {cat.subtitle && (
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                    {cat.subtitle}
+                  </p>
+                )}
               </div>
-              {cat.badge && (
-                <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]">
-                  {cat.badge}
-                </span>
-              )}
+              <span className="shrink-0 text-sm font-semibold text-[var(--text-muted)] tabular-nums">
+                {cat.courses.length}টি
+              </span>
             </div>
 
             {cat.courses.length > 0 ? (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {cat.courses.map((course) => (
                   <CourseCard
                     key={course.id}
@@ -135,30 +187,17 @@ export function CourseCatalog({
                 ))}
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)]/60 p-6 text-center sm:flex-row sm:text-left">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0097fe]/10 text-[#0097fe]">
-                    <BookOpen className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-[var(--text-primary)]">
-                      {cat.nameBn} সেকশনে নতুন কোর্স শীঘ্রই যুক্ত হচ্ছে
-                    </p>
-                    <p className="text-xs text-[var(--text-muted)]">
-                      এই ক্লাসের কোনো কোর্স ডিসকাউন্টে নিতে চাইলে এখনই আমাদের WhatsApp-এ মেসেজ করো!
-                    </p>
-                  </div>
-                </div>
+              <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)] p-6 text-center space-y-2">
+                <p className="text-sm font-bold text-[var(--text-primary)]">
+                  এই ফিল্টারে কোনো কোর্স পাওয়া যায়নি
+                </p>
                 <a
-                  href={buildWhatsAppUrl(
-                    whatsappNumber,
-                    `আসসালামু আলাইকুম! আমি "${cat.nameBn}"-এর কোর্স ডিসকাউন্টে নিতে চাই।`
-                  )}
+                  href={generalWaHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#25D366] px-4 py-2 text-xs font-bold text-[#052e16] transition hover:brightness-105"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-green-600 px-4 py-2 text-xs font-bold text-white"
                 >
-                  <MessageCircle className="h-4 w-4 fill-current" />
+                  <MessageCircle className="h-4 w-4" />
                   WhatsApp-এ জিজ্ঞাসা করো
                 </a>
               </div>
@@ -166,21 +205,21 @@ export function CourseCatalog({
           </section>
         ))}
 
-        {totalMatchingCourses === 0 && query.trim() !== "" && (
+        {totalMatchingCourses === 0 && (
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8 text-center space-y-3">
             <p className="text-base font-bold text-[var(--text-primary)]">
-              &ldquo;{query}&rdquo; নামে কোনো কোর্স পাওয়া যায়নি
+              কোনো কোর্স পাওয়া যায়নি
             </p>
             <p className="text-sm text-[var(--text-muted)]">
-              চিন্তার কিছু নেই — সরাসরি WhatsApp-এ মেসেজ করলে আমরা তোমাকে সঠিক কোর্স খুঁজে দেব!
+              অন্য ক্যাটাগরি বা সার্চ কীওয়ার্ড চেষ্টা করো, অথবা সরাসরি WhatsApp-এ মেসেজ করো!
             </p>
             <a
               href={generalWaHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-bold text-[#052e16]"
+              className="inline-flex items-center gap-2 rounded-xl bg-green-600 px-5 py-2.5 text-sm font-bold text-white"
             >
-              <MessageCircle className="h-4 w-4 fill-current" />
+              <MessageCircle className="h-4 w-4" />
               WhatsApp-এ মেসেজ করো
             </a>
           </div>

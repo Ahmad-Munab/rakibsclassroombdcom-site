@@ -28,6 +28,8 @@ export function ThemeToggle() {
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
+    document.documentElement.style.backgroundColor =
+      next === "light" ? "#ffffff" : "#0a0a0a";
     try {
       localStorage.setItem("rc-theme", next);
     } catch {
@@ -40,8 +42,8 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      title={theme === "dark" ? "লাইট মোড" : "ডার্ক মোড"}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] transition hover:border-[#0097fe]/50 hover:text-[#0097fe] cursor-pointer"
+      title={theme === "dark" ? "Switch to light mode" : "Switch to neon dark mode"}
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-strong)] text-[var(--text-muted)] transition-all hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] cursor-pointer"
     >
       {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>

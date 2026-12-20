@@ -17,9 +17,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Rakib's Classroom Partner | এক্সক্লুসিভ ডিসকাউন্ট ও স্টুডেন্ট সাপোর্ট",
+  title: "Rakib's Classroom | অফিশিয়াল অ্যাফিলিয়েট পার্টনার (RCSAVE)",
   description:
-    "Rakib's Classroom-এর অফিশিয়াল অ্যাফিলিয়েট পার্টনার। ক্লাস ৬–১০, SSC ও HSC কোর্সে বিশেষ ডিসকাউন্ট এবং সরাসরি WhatsApp গাইডলাইন।",
+    "Rakib's Classroom-এর অফিশিয়াল অ্যাফিলিয়েট পার্টনার। ক্লাস ৬–১০, SSC 27 ও HSC 28 কোর্স, বান্ডেল ও কম্বো সরাসরি ডিসকাউন্ট লিংকে এবং WhatsApp গাইডলাইনে।",
 };
 
 const themeInitScript = `
@@ -28,6 +28,7 @@ const themeInitScript = `
     var saved = localStorage.getItem('rc-theme');
     var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.backgroundColor = theme === 'light' ? '#ffffff' : '#0a0a0a';
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'dark');
   }
@@ -49,7 +50,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col selection:bg-[#0097fe]/30 selection:text-white">
+      <body className="rc-shell min-h-full flex flex-col selection:bg-[#0097fe]/30 selection:text-white">
         {children}
       </body>
     </html>

@@ -24,7 +24,7 @@ export default async function AdminPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar settings={data.settings} />
-      <main className="flex-1 py-8">
+      <main className="flex-1 pt-24 pb-12">
         {authenticated ? (
           <AdminDashboard
             categories={data.categories}

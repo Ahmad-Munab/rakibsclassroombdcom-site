@@ -1,6 +1,14 @@
 import { count } from "drizzle-orm";
 import { getDb } from "./index";
-import { categories, siteSettings, type Category, type SiteSettings } from "./schema";
+import {
+  categories,
+  courses,
+  siteSettings,
+  type Category,
+  type Course,
+  type SiteSettings,
+} from "./schema";
+import { DEFAULT_COURSES } from "./catalog-data";
 
 export const DEFAULT_CATEGORIES: Array<Omit<Category, "id" | "createdAt">> = [
   {
@@ -73,19 +81,55 @@ export const DEFAULT_CATEGORIES: Array<Omit<Category, "id" | "createdAt">> = [
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   id: 1,
-  brandName: process.env.NEXT_PUBLIC_BRAND_NAME || "Rakib's Classroom Partner",
+  brandName: process.env.NEXT_PUBLIC_BRAND_NAME || "Rakib's Classroom",
   brandTagline:
-    "অফিশিয়াল অ্যাফিলিয়েট পার্টনার — এক্সক্লুসিভ ডিসকাউন্ট ও স্টুডেন্ট সাপোর্ট",
+    "অফিশিয়াল অ্যাফিলিয়েট পার্টনার (Code: RCSAVE) — এক্সক্লুসিভ সাপোর্ট ও গাইডলাইন",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "8801700000000",
   whatsappDisplay: "+880 1700-000000",
   defaultDiscountPercent: 5,
   announcementText:
-    "অফিশিয়াল অ্যাফিলিয়েট ডিসকাউন্ট! যেকোনো কোর্সে বিশেষ ছাড় + সরাসরি WhatsApp গাইডলাইন",
-  facebookUrl: "",
-  youtubeUrl: "",
+    "অফিশিয়াল অ্যাফিলিয়েট পার্টনার (RCSAVE) • সরাসরি ডিসকাউন্ট লিংক ও WhatsApp গাইডলাইন",
+  facebookUrl: "https://www.facebook.com/share/14fBmbyxK6K/?mibextid=wwXIfr",
+  youtubeUrl: "https://www.youtube.com/@Rakibs_SSC",
   supportEmail: "",
   updatedAt: new Date(),
 };
+
+export function getFallbackCategories(): Category[] {
+  return DEFAULT_CATEGORIES.map((c, idx) => ({
+    ...c,
+    id: idx + 1,
+    createdAt: new Date(),
+  }));
+}
+
+export function getFallbackCourses(): Course[] {
+  const catIdBySlug = new Map(
+    DEFAULT_CATEGORIES.map((cat, idx) => [cat.slug, idx + 1])
+  );
+  const now = new Date();
+  return DEFAULT_COURSES.map((item, idx) => ({
+    id: idx + 1,
+    categoryId: catIdBySlug.get(item.categorySlug) ?? 1,
+    title: item.title,
+    slug: item.slug,
+    shortDescription: item.shortDescription,
+    highlights: item.highlights,
+    thumbnailUrl: item.thumbnailUrl,
+    instructorName: item.instructorName,
+    badge: item.badge,
+    originalPrice: item.originalPrice,
+    discountPercent: item.discountPercent,
+    discountedPrice: item.discountedPrice,
+    affiliateLink: item.affiliateLink,
+    whatsappMessage: item.whatsappMessage,
+    isFeatured: item.isFeatured,
+    isPublished: item.isPublished,
+    sortOrder: item.sortOrder,
+    createdAt: now,
+    updatedAt: now,
+  }));
+}
 
 let seededOnce = false;
 
@@ -100,7 +144,48 @@ export async function ensureSeeded(): Promise<void> {
       .from(categories);
 
     if (Number(catCount) === 0) {
-      await db.insert(categories).values(DEFAULT_CATEGORIES).onConflictDoNothing();
+      await db
+        .insert(categories)
+        .values(DEFAULT_CATEGORIES)
+        .onConflictDoNothing();
+    }
+
+    const [{ value: courseCount }] = await db
+      .select({ value: count() })
+      .from(courses);
+
+    if (Number(courseCount) === 0) {
+      const catRows = await db.select().from(categories);
+      const catIdBySlug = new Map(catRows.map((c) => [c.slug, c.id]));
+      const fallbackCatId = catRows[0]?.id;
+
+      if (fallbackCatId) {
+        const rows = DEFAULT_COURSES.map((item) => ({
+          categoryId: catIdBySlug.get(item.categorySlug) ?? fallbackCatId,
+          title: item.title,
+          slug: item.slug,
+          shortDescription: item.shortDescription,
+          highlights: item.highlights,
+          thumbnailUrl: item.thumbnailUrl,
+          instructorName: item.instructorName,
+          badge: item.badge,
+          originalPrice: item.originalPrice,
+          discountPercent: item.discountPercent,
+          discountedPrice: item.discountedPrice,
+          affiliateLink: item.affiliateLink,
+          whatsappMessage: item.whatsappMessage,
+          isFeatured: item.isFeatured,
+          isPublished: item.isPublished,
+          sortOrder: item.sortOrder,
+        }));
+
+        for (let i = 0; i < rows.length; i += 25) {
+          await db
+            .insert(courses)
+            .values(rows.slice(i, i + 25))
+            .onConflictDoNothing();
+        }
+      }
     }
 
     const [{ value: settingsCount }] = await db
