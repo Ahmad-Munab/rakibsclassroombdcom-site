@@ -2,13 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Lock, ArrowRight, ShieldAlert } from "lucide-react";
+import { Lock, ArrowRight } from "lucide-react";
 
-interface LoginFormProps {
-  usingDefaultPassword: boolean;
-}
-
-export function AdminLoginForm({ usingDefaultPassword }: LoginFormProps) {
+export function AdminLoginForm() {
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -50,17 +46,6 @@ export function AdminLoginForm({ usingDefaultPassword }: LoginFormProps) {
           কোর্স, ডিসকাউন্ট, ক্যাটাগরি এবং WhatsApp সেটিংস ম্যানেজ করুন
         </p>
       </div>
-
-      {usingDefaultPassword && (
-        <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#fbbf24]/30 bg-[#fbbf24]/10 p-3 text-xs text-[#fbbf24]">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
-          <div>
-            <strong>Dev Mode:</strong> <code>ADMIN_PASSWORD</code> সেট করা নেই।
-            ডিফল্ট পাসওয়ার্ড: <code>admin123</code> (প্রোডাকশনে <code>.env</code>-এ
-            পরিবর্তন করুন)।
-          </div>
-        </div>
-      )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>

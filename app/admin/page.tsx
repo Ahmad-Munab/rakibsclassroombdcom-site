@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { getStorefrontData } from "@/lib/data";
-import {
-  isAdminAuthenticated,
-  isUsingDefaultAdminPassword,
-} from "@/lib/auth";
+import { isAdminAuthenticated } from "@/lib/auth";
 import { Navbar } from "@/components/navbar";
 import { AdminLoginForm } from "@/components/admin/login-form";
 import { AdminDashboard } from "@/components/admin/admin-dashboard";
@@ -34,9 +31,7 @@ export default async function AdminPage() {
           />
         ) : (
           <div className="px-4 py-12">
-            <AdminLoginForm
-              usingDefaultPassword={isUsingDefaultAdminPassword()}
-            />
+            <AdminLoginForm />
           </div>
         )}
       </main>
