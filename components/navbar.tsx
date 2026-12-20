@@ -39,6 +39,18 @@ export function Navbar({ settings }: NavbarProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Ensure every new page navigation starts cleanly at the top (y=0),
+  // while Back/Forward browser history preserves previous scroll position.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "auto";
+    }
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, [pathname]);
+
   const whatsappHref = buildWhatsAppUrl(
     settings.whatsappNumber,
     "আসসালামু আলাইকুম! আমি Rakib's Classroom-এর কোর্স সম্পর্কে জানতে ও ডিসকাউন্টে ভর্তি হতে চাই।"
@@ -80,7 +92,7 @@ export function Navbar({ settings }: NavbarProps) {
                 height={40}
                 className="hidden h-8 sm:h-9 w-auto max-w-36 object-contain transition-transform duration-200 group-hover:scale-[1.02] [html[data-theme='dark']_&]:block"
               />
-              <span className="hidden lg:inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--rc-blue)]">
+              <span className="inline-flex items-center rounded-full border border-blue-500/25 bg-blue-500/10 px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[var(--rc-blue)] shrink-0">
                 Partner · RCSAVE
               </span>
             </Link>
