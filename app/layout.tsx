@@ -67,6 +67,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  verification: {
+    google: "lXDLim9Ev7-LLVF8EJoD-6dXo8EZzOicHDtV-naNYQo",
+  },
 };
 
 const themeInitScript = `
