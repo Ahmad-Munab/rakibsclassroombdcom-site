@@ -373,7 +373,7 @@ function CourseSliderCard({ course }: { course: Course }) {
   const pricing = getStackedPriceBreakdown(course);
 
   return (
-    <article className="rc-course-card group w-[260px] sm:w-[285px] shrink-0 snap-start rounded-[1.25rem] overflow-hidden flex flex-col">
+    <article className="rc-course-card group w-[78vw] max-w-[280px] sm:w-[285px] shrink-0 snap-start rounded-[1.35rem] overflow-hidden flex flex-col">
       <Link
         href={`/courses/${course.slug}`}
         className="relative aspect-video bg-[var(--bg-soft)] overflow-hidden block"
@@ -453,20 +453,47 @@ function ClassSliderPanel({
   compact?: boolean;
 }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
 
   const slide = (dir: -1 | 1) => {
-    if (!scrollerRef.current) return;
-    const distance = compact ? 300 : 620;
-    scrollerRef.current.scrollBy({
-      left: dir * distance,
-      behavior: "smooth",
-    });
+    const el = scrollerRef.current;
+    if (!el) return;
+    const step = el.clientWidth < 640 ? 280 : compact ? 310 : 600;
+    if (dir === 1 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 24) {
+      el.scrollTo({ left: 0, behavior: "smooth" });
+    } else if (dir === -1 && el.scrollLeft <= 10) {
+      el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+    } else {
+      el.scrollBy({ left: dir * step, behavior: "smooth" });
+    }
   };
+
+  useEffect(() => {
+    if (paused || courses.length <= 2) return;
+    const timer = setInterval(() => {
+      const el = scrollerRef.current;
+      if (!el) return;
+      if (el.scrollWidth <= el.clientWidth + 16) return;
+      const step = el.clientWidth < 640 ? 280 : 305;
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 24) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: step, behavior: "smooth" });
+      }
+    }, 3600);
+    return () => clearInterval(timer);
+  }, [paused, courses.length]);
 
   if (courses.length === 0) return null;
 
   return (
-    <div className="rounded-[1.75rem] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-6 shadow-sm flex flex-col">
+    <div
+      className="rounded-[1.75rem] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 sm:p-6 shadow-sm flex flex-col transition-shadow hover:shadow-md"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+      onTouchEnd={() => setTimeout(() => setPaused(false), 4000)}
+    >
       {/* Header Row matching rakibsclassroom.com classwise panel */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div className="space-y-1">

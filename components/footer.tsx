@@ -185,7 +185,7 @@ export function Footer({
           </div>
         </div>
 
-        <div className="border-t border-white/[0.06] py-5 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <div className="border-t border-white/[0.06] py-5 pb-20 sm:pb-6 flex flex-col sm:flex-row justify-between items-center gap-3">
           <p className="text-xs text-white/50">
             © {new Date().getFullYear()} {settings.brandName} · Official Affiliate
             Partner (RCSAVE).
