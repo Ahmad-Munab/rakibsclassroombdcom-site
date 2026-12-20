@@ -677,16 +677,27 @@ export default async function CourseDetailPage({
                   )}
                 </div>
 
-                {/* কিস্তি (Installment) সুবিধা — ৫০% + ৫০% */}
-                {!isFree && course.discountedPrice >= 5000 && (
-                  <div className="rounded-2xl border border-blue-500/25 bg-blue-500/8 p-4 space-y-1">
-                    <p className="text-xs font-extrabold text-[var(--rc-blue)]">
-                      কিস্তিতে ভর্তি সুবিধা (Installment Available)
+                {/* BOLD কিস্তি (Installment) সুবিধা — ৫০% এখন + ৫০% ৩০ দিনে */}
+                {!isFree && course.discountedPrice >= 3000 && (
+                  <div className="rounded-2xl border-2 border-[#1d4ed8]/40 bg-gradient-to-br from-blue-500/12 to-emerald-500/10 p-4 space-y-2 shadow-sm">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-full bg-[#1d4ed8] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+                        কিস্তি সুবিধা চালু আছে
+                      </span>
+                      <span className="text-xs font-black text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
+                        ৫০% + ৫০%
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm font-extrabold text-[var(--text-primary)] leading-snug">
+                      এখন মাত্র{" "}
+                      <span className="text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
+                        {formatBDT(Math.round(pricing.lowestEffectivePrice / 2))}
+                      </span>{" "}
+                      দিয়েই ভর্তি হোন!
                     </p>
-                    <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
-                      একসাথে পুরো ফি দিতে না পারলে প্রথমে <strong>৫০%</strong> এবং বাকি{" "}
-                      <strong>৫০% পরবর্তী ৩০ দিনের মধ্যে</strong> পরিশোধ করেও ভর্তি হওয়ার
-                      সুযোগ রয়েছে। কিস্তিতে ভর্তি হতে নিচের WhatsApp বাটনে নক দিন!
+                    <p className="text-[11px] font-semibold text-[var(--text-secondary)] leading-relaxed">
+                      বাকি <strong>৫০% পরবর্তী ৩০ দিনের মধ্যে</strong> পরিশোধ করতে পারবেন।
+                      কিস্তিতে ভর্তি হতে নিচের WhatsApp বাটনে নক দিন!
                     </p>
                   </div>
                 )}
