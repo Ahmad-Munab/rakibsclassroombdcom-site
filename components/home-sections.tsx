@@ -260,9 +260,9 @@ export function HeroSection({
                 <div className="mx-auto max-w-4xl rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 backdrop-blur-xl p-3 sm:p-4 shadow-sm flex flex-col md:flex-row items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0 w-full md:w-auto">
                     {slidePricing && slidePricing.totalExtraSavings > 0 && (
-                      <span className="shrink-0 rounded-xl bg-emerald-500/15 border border-emerald-500/30 px-3 py-1.5 text-xs font-extrabold text-emerald-700 [html[data-theme='dark']_&]:text-emerald-300">
-                        ৳{slidePricing.totalExtraSavings.toLocaleString("en-US")}{" "}
-                        পর্যন্ত ছাড়
+                      <span className="shrink-0 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-3.5 py-2 text-xs sm:text-sm font-black text-white shadow-md shadow-emerald-600/25 tracking-tight">
+                        🔥 ৳{slidePricing.totalExtraSavings.toLocaleString("en-US")}{" "}
+                        পর্যন্ত ছাড়!
                       </span>
                     )}
                     <div className="min-w-0">
@@ -361,35 +361,37 @@ export function HeroSection({
             </Link>
           ))}
         </div>
-        {/* BOLD Dedicated Installment Highlight Strip (50% Now + 50% in 30 Days) */}
-        <div className="rounded-[1.5rem] border-2 border-blue-500/35 bg-gradient-to-r from-[#eff6ff] via-[#ffffff] to-[#ecfdf5] p-4 sm:p-5 shadow-md [html[data-theme='dark']_&]:from-[#0f172a] [html[data-theme='dark']_&]:via-[#111827] [html[data-theme='dark']_&]:to-[#064e3b]/35 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-3.5">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1d4ed8] text-white font-black text-sm shadow-md shadow-blue-600/25">
-              ৫০%
-            </span>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#1d4ed8] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
-                  Installment Available
-                </span>
-                <h2 className="text-sm sm:text-base font-black text-[var(--text-primary)]">
-                  একসাথে পুরো টাকা নেই? সহজ কিস্তিতে ভর্তি হওয়ার সুবর্ণ সুযোগ!
-                </h2>
+        {/* BOLD Dedicated Installment Highlight Strip with Thin Rotating Light Border */}
+        <div className="rc-beam-wrap rounded-[1.6rem] shadow-lg shadow-blue-600/10">
+          <div className="relative z-10 rounded-[calc(1.6rem-2px)] bg-gradient-to-r from-[#eff6ff] via-[#ffffff] to-[#ecfdf5] p-4 sm:p-5 [html[data-theme='dark']_&]:from-[#0f172a] [html[data-theme='dark']_&]:via-[#111827] [html[data-theme='dark']_&]:to-[#064e3b]/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="flex items-start sm:items-center gap-3.5">
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1d4ed8] to-[#0ea5e9] text-white font-black text-base shadow-md shadow-blue-600/30">
+                ৫০%
+              </span>
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-[#1d4ed8] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+                    Installment Available
+                  </span>
+                  <h2 className="text-sm sm:text-base font-black text-[var(--text-primary)]">
+                    একসাথে পুরো টাকা নেই? সহজ কিস্তিতে ভর্তি হওয়ার সুবর্ণ সুযোগ!
+                  </h2>
+                </div>
+                <p className="mt-1 text-xs sm:text-sm font-semibold text-[var(--text-secondary)]">
+                  এখন মাত্র <strong className="text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">৫০% টাকা</strong> দিয়েই ক্লাস শুরু করুন — বাকি{" "}
+                  <strong className="text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">৫০% পরবর্তী ৩০ দিনের মধ্যে</strong> পরিশোধ করুন!
+                </p>
               </div>
-              <p className="mt-1 text-xs sm:text-sm font-semibold text-[var(--text-secondary)]">
-                এখন মাত্র <strong className="text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">৫০% টাকা</strong> দিয়েই ক্লাস শুরু করুন — বাকি{" "}
-                <strong className="text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">৫০% পরবর্তী ৩০ দিনের মধ্যে</strong> পরিশোধ করুন!
-              </p>
             </div>
-          </div>
 
-          <Link
-            href="/how-to-enroll"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1d4ed8] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md shadow-blue-600/20 transition hover:bg-[#1e40af] shrink-0"
-          >
-            <span>কিস্তির নিয়ম জানুন</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+            <Link
+              href="/how-to-enroll"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#1d4ed8] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md shadow-blue-600/20 transition hover:bg-[#1e40af] shrink-0"
+            >
+              <span>কিস্তির নিয়ম জানুন</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>
@@ -425,8 +427,8 @@ function CourseSliderCard({ course }: { course: Course }) {
           </span>
         )}
         {!isFree && pricing.totalExtraSavings > 0 && (
-          <span className="absolute bottom-2 left-2 rounded-lg bg-emerald-600/95 px-2.5 py-0.5 text-[10px] font-bold text-white shadow backdrop-blur-sm">
-            ৳{pricing.totalExtraSavings.toLocaleString("en-US")} পর্যন্ত ছাড়
+          <span className="absolute bottom-2 left-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-3 py-1 text-xs font-black text-white shadow-lg shadow-emerald-700/30">
+            ৳{pricing.totalExtraSavings.toLocaleString("en-US")} ছাড়!
           </span>
         )}
       </Link>

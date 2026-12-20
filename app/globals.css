@@ -198,6 +198,41 @@ html[data-theme="dark"] .rc-course-card:hover {
   box-shadow: 0 24px 48px -10px rgba(190, 18, 60, 0.28);
 }
 
+@keyframes rc-border-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.rc-beam-wrap {
+  position: relative;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.rc-beam-wrap::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 240deg,
+    #38bdf8 285deg,
+    #1d4ed8 320deg,
+    #10b981 350deg,
+    transparent 360deg
+  );
+  animation: rc-border-spin 3.8s linear infinite;
+  pointer-events: none;
+}
+
 .rc-dot-grid {
   position: absolute;
   inset: 0;

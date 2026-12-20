@@ -612,6 +612,11 @@ export default async function CourseDetailPage({
                     </p>
                   ) : (
                     <div className="mt-3 space-y-2.5">
+                      {pricing.totalExtraSavings > 0 && (
+                        <div className="rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 px-4 py-2.5 text-center text-sm font-black text-white shadow-md shadow-emerald-600/25">
+                          🔥 এই কোর্সে মোট ৳{pricing.totalExtraSavings.toLocaleString("en-US")} পর্যন্ত ছাড়!
+                        </div>
+                      )}
                       {/* Package Selector Visual: Course Only + Course + Books */}
                       <div className="rounded-2xl border-2 border-amber-400/60 bg-amber-400/5 p-3.5 flex items-center justify-between">
                         <div>
@@ -677,28 +682,30 @@ export default async function CourseDetailPage({
                   )}
                 </div>
 
-                {/* BOLD কিস্তি (Installment) সুবিধা — ৫০% এখন + ৫০% ৩০ দিনে */}
+                {/* BOLD কিস্তি (Installment) সুবিধা — Rotating Light Beam Border */}
                 {!isFree && course.discountedPrice >= 3000 && (
-                  <div className="rounded-2xl border-2 border-[#1d4ed8]/40 bg-gradient-to-br from-blue-500/12 to-emerald-500/10 p-4 space-y-2 shadow-sm">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-full bg-[#1d4ed8] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
-                        কিস্তি সুবিধা চালু আছে
-                      </span>
-                      <span className="text-xs font-black text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
-                        ৫০% + ৫০%
-                      </span>
+                  <div className="rc-beam-wrap rounded-2xl shadow-md">
+                    <div className="relative z-10 rounded-[calc(1rem-2px)] bg-gradient-to-br from-[#eff6ff] via-[var(--bg-card)] to-[#ecfdf5] [html[data-theme='dark']_&]:from-[#0f172a] [html[data-theme='dark']_&]:to-[#064e3b]/50 p-4 space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="rounded-full bg-[#1d4ed8] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+                          কিস্তি সুবিধা চালু আছে
+                        </span>
+                        <span className="text-xs font-black text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
+                          ৫০% + ৫০%
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm font-extrabold text-[var(--text-primary)] leading-snug">
+                        এখন মাত্র{" "}
+                        <span className="text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
+                          {formatBDT(Math.round(pricing.lowestEffectivePrice / 2))}
+                        </span>{" "}
+                        দিয়েই ভর্তি হোন!
+                      </p>
+                      <p className="text-[11px] font-semibold text-[var(--text-secondary)] leading-relaxed">
+                        বাকি <strong>৫০% পরবর্তী ৩০ দিনের মধ্যে</strong> পরিশোধ করতে পারবেন।
+                        কিস্তিতে ভর্তি হতে নিচের WhatsApp বাটনে নক দিন!
+                      </p>
                     </div>
-                    <p className="text-xs sm:text-sm font-extrabold text-[var(--text-primary)] leading-snug">
-                      এখন মাত্র{" "}
-                      <span className="text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
-                        {formatBDT(Math.round(pricing.lowestEffectivePrice / 2))}
-                      </span>{" "}
-                      দিয়েই ভর্তি হোন!
-                    </p>
-                    <p className="text-[11px] font-semibold text-[var(--text-secondary)] leading-relaxed">
-                      বাকি <strong>৫০% পরবর্তী ৩০ দিনের মধ্যে</strong> পরিশোধ করতে পারবেন।
-                      কিস্তিতে ভর্তি হতে নিচের WhatsApp বাটনে নক দিন!
-                    </p>
                   </div>
                 )}
 

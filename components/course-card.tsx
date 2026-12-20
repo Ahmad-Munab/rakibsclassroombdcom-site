@@ -71,9 +71,9 @@ export function CourseCard({
         )}
 
         {!isFree && pricing.totalExtraSavings > 0 && (
-          <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-lg bg-emerald-600/95 px-2.5 py-0.5 text-[10px] font-bold text-white shadow backdrop-blur-sm">
-            <Sparkles className="h-3 w-3" />
-            ৳{pricing.totalExtraSavings.toLocaleString("en-US")} পর্যন্ত ছাড়
+          <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-3 py-1 text-xs font-black text-white shadow-lg shadow-emerald-700/30">
+            <Sparkles className="h-3.5 w-3.5" />
+            ৳{pricing.totalExtraSavings.toLocaleString("en-US")} ছাড়!
           </span>
         )}
       </Link>
