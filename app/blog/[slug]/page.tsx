@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock } from "lucide-react";
 import { getStorefrontData } from "@/lib/data";
 import { BLOG_POSTS } from "@/lib/blog-data";
-import { HOME_REF_LINK } from "@/lib/affiliate-config";
+import { HOME_REF_LINK, SITE_URL } from "@/lib/affiliate-config";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsapp } from "@/components/floating-whatsapp";
@@ -23,11 +23,28 @@ export async function generateMetadata({
   const post = BLOG_POSTS.find((p) => p.slug === slug);
   if (!post) return { title: "পোস্ট পাওয়া যায়নি" };
 
+  const data = await getStorefrontData();
+  const coverUrl =
+    data.allCourses.find((c) => c.slug === post.coverSlug)?.thumbnailUrl ||
+    data.featuredCourses[0]?.thumbnailUrl;
+
   return {
     title: post.title,
     description: post.excerpt,
     keywords: post.keywords,
     alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.excerpt,
+      images: coverUrl ? [{ url: coverUrl, alt: post.title }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: coverUrl ? [coverUrl] : undefined,
+    },
   };
 }
 
@@ -37,9 +54,36 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   if (!post) notFound();
 
   const data = await getStorefrontData();
+  const coverUrl =
+    data.allCourses.find((c) => c.slug === post.coverSlug)?.thumbnailUrl ||
+    data.featuredCourses[0]?.thumbnailUrl;
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    ...(coverUrl ? { image: [coverUrl] } : {}),
+    author: {
+      "@type": "Person",
+      name: "Md. Salman",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Rakib's Classroom BD (RCSAVE)",
+      url: SITE_URL,
+    },
+    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+  };
 
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <Navbar settings={data.settings} />
 
       <main className="flex-1 pt-24 pb-20">
@@ -69,6 +113,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <p className="mt-4 text-base text-[var(--text-muted)] leading-relaxed">
             {post.excerpt}
           </p>
+
+          {coverUrl && (
+            <div className="mt-6 overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-soft)] shadow-md">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={coverUrl}
+                alt={post.title}
+                className="w-full aspect-video object-cover block"
+              />
+            </div>
+          )}
 
           <div className="mt-8 space-y-8">
             {post.sections.map((section) => (

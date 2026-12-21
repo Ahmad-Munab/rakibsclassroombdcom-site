@@ -40,46 +40,74 @@ export default async function BlogIndexPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {BLOG_POSTS.map((post) => (
-              <article
-                key={post.slug}
-                className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 sm:p-7 flex flex-col justify-between transition hover:border-[var(--border-strong)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-xs text-[var(--text-muted)] mb-3">
-                    <span className="rounded-full bg-[var(--rc-blue)]/15 px-2.5 py-0.5 font-bold text-[var(--rc-blue)]">
-                      {post.category}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5" />
-                      {post.readTime}
-                    </span>
+            {BLOG_POSTS.map((post) => {
+              const coverUrl =
+                data.allCourses.find((c) => c.slug === post.coverSlug)
+                  ?.thumbnailUrl ||
+                data.featuredCourses[0]?.thumbnailUrl ||
+                "";
+
+              return (
+                <article
+                  key={post.slug}
+                  className="group rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden flex flex-col justify-between transition hover:border-[var(--border-strong)] hover:shadow-lg"
+                >
+                  <div>
+                    {coverUrl && (
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="relative aspect-video block overflow-hidden bg-[var(--bg-soft)]"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={coverUrl}
+                          alt={post.title}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                        <span className="absolute top-3 left-3 rounded-full bg-slate-950/80 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-white border border-white/15">
+                          {post.category}
+                        </span>
+                      </Link>
+                    )}
+
+                    <div className="p-5 sm:p-6 pb-0">
+                      <div className="flex items-center justify-between gap-2 text-xs text-[var(--text-muted)] mb-2.5">
+                        <span className="rounded-full bg-[var(--rc-blue)]/15 px-2.5 py-0.5 font-bold text-[var(--rc-blue)]">
+                          {post.category}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="h-3.5 w-3.5" />
+                          {post.readTime}
+                        </span>
+                      </div>
+
+                      <Link href={`/blog/${post.slug}`}>
+                        <h2 className="text-lg sm:text-xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--rc-blue)] transition-colors leading-snug">
+                          {post.title}
+                        </h2>
+                      </Link>
+                      <p className="mt-2.5 text-sm text-[var(--text-muted)] leading-relaxed line-clamp-3">
+                        {post.excerpt}
+                      </p>
+                    </div>
                   </div>
 
-                  <Link href={`/blog/${post.slug}`}>
-                    <h2 className="text-lg sm:text-xl font-extrabold text-[var(--text-primary)] hover:text-[var(--rc-orange)] transition-colors leading-snug">
-                      {post.title}
-                    </h2>
-                  </Link>
-                  <p className="mt-2.5 text-sm text-[var(--text-muted)] leading-relaxed">
-                    {post.excerpt}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between">
-                  <span className="text-xs text-[var(--text-muted)]">
-                    আপডেট: {post.publishedAt}
-                  </span>
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[var(--rc-blue)] hover:underline"
-                  >
-                    <span>পুরো গাইড পড়ুন</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </article>
-            ))}
+                  <div className="mx-5 sm:mx-6 mt-5 mb-5 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between">
+                    <span className="text-xs text-[var(--text-muted)]">
+                      আপডেট: {post.publishedAt}
+                    </span>
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[var(--rc-blue)] hover:underline"
+                    >
+                      <span>পুরো গাইড পড়ুন</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </main>

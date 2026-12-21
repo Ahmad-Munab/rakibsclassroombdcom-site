@@ -1,5 +1,6 @@
 export interface BlogPost {
   slug: string;
+  coverSlug: string;
   title: string;
   excerpt: string;
   category: string;
@@ -18,6 +19,7 @@ export interface BlogPost {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "rakibs-classroom-promo-code-2027-guide",
+    coverSlug: "acs-class8",
     title:
       "Rakib's Classroom Promo Code 2027 (RCSAVE) — সঠিকভাবে ডিসকাউন্ট নেওয়ার সম্পূর্ণ গাইড",
     excerpt:
@@ -56,6 +58,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "ssc-27-master-course-review-syllabus-discount",
+    coverSlug: "smc27",
     title: "SSC 27 Master Course রিভিউ: সিলেবাস, টিচার প্যানেল, বই ও ডিসকাউন্ট",
     excerpt:
       "SSC 27 ব্যাচের বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা বিভাগের জন্য Rakib's Classroom × ACS-এর মাস্টার কোর্স কেন সবচেয়ে জনপ্রিয়? বিস্তারিত জানুন।",
@@ -87,6 +90,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "hsc-28-chemistry-sanjay-vs-pahlovi-hemel",
+    coverSlug: "hsc-28-pcmb-ebi-full",
     title:
       "HSC 28 Chemistry: সঞ্জয় দাদা নাকি পাহলভী ও হিমেল ভাইয়া — কোন বান্ডেল নেবে?",
     excerpt:
@@ -119,6 +123,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "class-6-to-10-academic-course-2027-guide",
+    coverSlug: "acs-class-9-science-full",
     title:
       "ক্লাস ৬ থেকে ১০ একাডেমিক কোর্স ২০২৭: রুটিন, খরচ ও Ex-ACS ডিসকাউন্ট গাইড",
     excerpt:
@@ -151,6 +156,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "rakibs-classroom-coupon-code-live-checkout-test-2027",
+    coverSlug: "smc27-artscommerce",
     title:
       "Rakib's Classroom Coupon Code 2027: কোন কোডে আসল ডিসকাউন্ট বেশি? (লাইভ চেকআউট গাইড)",
     excerpt:
@@ -189,6 +195,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "class-9-10-earlybird-ex-acs-rcsave-stacking-guide",
+    coverSlug: "acs-class-10-science-full",
     title:
       "ক্লাস ৯ ও ১০ একাডেমিক কোর্স ২০২৭: EARLYBIRD + Ex-ACS + RCSAVE একসাথে ৳২,২০০ ছাড় নেওয়ার নিয়ম",
     excerpt:
@@ -227,6 +234,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "hsc-28-promo-code-pcmb-ebi-bundle-discount-2027",
+    coverSlug: "hsc-28-pcmb-full",
     title:
       "HSC 28 Promo Code 2027 (RCSAVE): PCMB + EBI ফুল বান্ডেল ও কম্প্যাক্ট বইয়ে সর্বোচ্চ ডিসকাউন্ট",
     excerpt:

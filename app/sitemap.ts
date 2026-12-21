@@ -87,13 +87,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
-    url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.publishedAt),
-    changeFrequency: "monthly",
-    priority: 0.75,
-    ...(heroImages[0] ? { images: [heroImages[0]] } : {}),
-  }));
+  const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => {
+    const coverImg =
+      validImageUrl(
+        data.allCourses.find((c) => c.slug === post.coverSlug)?.thumbnailUrl
+      ) || heroImages[0];
+    return {
+      url: `${SITE_URL}/blog/${post.slug}`,
+      lastModified: new Date(post.publishedAt),
+      changeFrequency: "monthly",
+      priority: 0.75,
+      ...(coverImg ? { images: [coverImg] } : {}),
+    };
+  });
 
   return [...staticRoutes, ...courseRoutes, ...blogRoutes];
 }
