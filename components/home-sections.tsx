@@ -1006,94 +1006,78 @@ export function PremiumShowcaseSection({
           </Link>
         </div>
 
-        {/* Upgraded 2-Row Smart Control Dock (Class Filter + Live Search + Subject Pills w/ Live Counts) */}
-        <div className="rounded-[1.5rem] border border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur-md p-3.5 sm:p-4 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)] space-y-3">
-          {/* Row 1: Class Switcher + Live Instant Search */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {(
-                [
-                  { id: "all", label: "All Classes" },
-                  { id: "class-6-8", label: "Class 6–8" },
-                  { id: "class-9-10", label: "Class 9–10" },
-                  { id: "ssc-27", label: "SSC 27" },
-                  { id: "hsc-28", label: "HSC 28" },
-                ] as const
-              ).map((cls) => {
-                const active = classFilter === cls.id;
+        {/* Ultra-Clean Minimal Filter Bar (Zero Congestion — 100% Android Chrome Ready!) */}
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur-md p-2.5 sm:p-3.5 shadow-[0_6px_24px_-10px_rgba(15,23,42,0.08)] space-y-2.5">
+          {/* Row 1: Compact 5-Class Segmented Bar (Always fits in 1 neat row on 360px phones!) */}
+          <div className="grid grid-cols-5 gap-1 rounded-xl bg-[var(--bg-soft)] p-1">
+            {(
+              [
+                { id: "all", label: "All", fullLabel: "All Classes" },
+                { id: "class-6-8", label: "6–8", fullLabel: "Class 6–8" },
+                { id: "class-9-10", label: "9–10", fullLabel: "Class 9–10" },
+                { id: "ssc-27", label: "SSC 27", fullLabel: "SSC 27" },
+                { id: "hsc-28", label: "HSC 28", fullLabel: "HSC 28" },
+              ] as const
+            ).map((cls) => {
+              const active = classFilter === cls.id;
+              return (
+                <button
+                  key={cls.id}
+                  type="button"
+                  onClick={() => setClassFilter(cls.id)}
+                  className={`rounded-lg py-1.5 sm:py-2 px-1 text-center text-[11px] sm:text-xs font-extrabold transition cursor-pointer truncate ${
+                    active
+                      ? "bg-[var(--text-primary)] text-[var(--bg-page)] shadow-sm"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  <span className="sm:hidden">{cls.label}</span>
+                  <span className="hidden sm:inline">{cls.fullLabel}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Row 2: Compact Subject Dropdown + Live Search + Optional Reset */}
+          <div className="flex items-center gap-2">
+            <select
+              aria-label="Filter by subject"
+              value={subjectFilter}
+              onChange={(e) => setSubjectFilter(e.target.value)}
+              className="w-[46%] sm:w-56 shrink-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-soft)] px-2.5 sm:px-3 py-2 text-[11px] sm:text-xs font-extrabold text-[var(--text-primary)] focus:border-[#1d4ed8] focus:bg-[var(--bg-card)] focus:outline-none cursor-pointer"
+            >
+              {HOME_SUBJECT_FILTERS.map((sub) => {
+                const count = filterList(activeClassPool, sub.id).length;
+                if (sub.id !== "all" && count === 0 && subjectFilter !== sub.id) {
+                  return null;
+                }
                 return (
-                  <button
-                    key={cls.id}
-                    type="button"
-                    onClick={() => setClassFilter(cls.id)}
-                    className={`rounded-xl px-3 py-1.5 text-xs font-extrabold transition cursor-pointer ${
-                      active
-                        ? "bg-[var(--text-primary)] text-[var(--bg-page)] shadow-sm"
-                        : "border border-[var(--border-subtle)] bg-[var(--bg-soft)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
-                    }`}
-                  >
-                    {cls.label}
-                  </button>
+                  <option key={sub.id} value={sub.id}>
+                    {sub.label} ({count})
+                  </option>
                 );
               })}
-            </div>
+            </select>
 
-            <div className="relative w-full lg:w-72 shrink-0">
-              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-muted)]" />
+            <div className="relative flex-1 min-w-0">
+              <Search className="pointer-events-none absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--text-muted)]" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="সাবজেক্ট বা কোর্স খুঁজুন (e.g. Physics, PCMB)..."
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-soft)] py-2 pl-9 pr-3 text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[#1d4ed8] focus:bg-[var(--bg-card)] focus:outline-none transition"
+                placeholder="কোর্স খুঁজুন..."
+                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-soft)] py-2 pl-8 sm:pl-9 pr-2.5 text-[11px] sm:text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[#1d4ed8] focus:bg-[var(--bg-card)] focus:outline-none transition"
               />
             </div>
-          </div>
-
-          {/* Row 2: Subject / Stream Pills with Live Counts & Reset */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[var(--border-subtle)]/70">
-            {HOME_SUBJECT_FILTERS.map((sub) => {
-              const count = filterList(activeClassPool, sub.id).length;
-              const active = subjectFilter === sub.id;
-              if (sub.id !== "all" && count === 0 && !active) return null;
-              return (
-                <button
-                  key={sub.id}
-                  type="button"
-                  onClick={() => setSubjectFilter(sub.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-extrabold transition cursor-pointer ${
-                    active
-                      ? "bg-gradient-to-r from-[#1d4ed8] to-[#0ea5e9] text-white shadow-md shadow-blue-600/25"
-                      : "border border-[var(--border-subtle)] bg-[var(--bg-soft)] text-[var(--text-secondary)] hover:border-[#1d4ed8] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  <span>{sub.label}</span>
-                  <span
-                    className={`rounded-full px-1.5 py-0.2 text-[10px] font-black tabular-nums ${
-                      active
-                        ? "bg-white/20 text-white"
-                        : "bg-[var(--bg-card)] text-[var(--text-muted)]"
-                    }`}
-                  >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
 
             {hasActiveFilter && (
-              <div className="ml-auto flex items-center gap-2 pt-1 sm:pt-0">
-                <span className="rounded-full bg-emerald-500/12 px-2.5 py-1 text-[11px] font-extrabold text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">
-                  {totalMatched}টি পাওয়া গেছে
-                </span>
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-[11px] font-extrabold text-rose-600 [html[data-theme='dark']_&]:text-rose-400 hover:bg-rose-500/20 transition cursor-pointer"
-                >
-                  Reset ×
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="shrink-0 rounded-xl border border-rose-500/30 bg-rose-500/10 px-2.5 py-2 text-[11px] font-extrabold text-rose-600 [html[data-theme='dark']_&]:text-rose-400 hover:bg-rose-500/20 transition cursor-pointer"
+              >
+                Reset
+              </button>
             )}
           </div>
         </div>
