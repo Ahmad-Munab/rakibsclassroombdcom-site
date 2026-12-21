@@ -136,7 +136,7 @@ export default function RootLayout({
                   sameAs: ["https://rakibsclassroom.com/a/RCSAVE"],
                   contactPoint: {
                     "@type": "ContactPoint",
-                    telephone: "+8801746508695",
+                    url: "https://wa.me/md.salman7",
                     contactType: "customer support",
                     availableLanguage: ["Bengali", "English"],
                   },

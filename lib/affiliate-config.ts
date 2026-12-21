@@ -7,8 +7,8 @@ export const EARLY_BIRD_CODE = "EARLYBIRD";
 export const AFFILIATE_PUBLIC_PAGE = "https://rakibsclassroom.com/a/RCSAVE";
 export const HOME_REF_LINK = "https://rakibsclassroom.com/?ref=RCSAVE";
 export const STORE_REF_LINK = "https://rakibsclassroom.com/store?ref=RCSAVE";
-export const DEFAULT_WHATSAPP_NUMBER = "8801746508695";
-export const DEFAULT_WHATSAPP_DISPLAY = "+880 1746-508695";
+export const DEFAULT_WHATSAPP_NUMBER = "md.salman7";
+export const DEFAULT_WHATSAPP_DISPLAY = "@md.salman7";
 
 export const EX_STUDENT_DISCOUNT = 1000;
 
@@ -197,19 +197,29 @@ export function ensureRefLink(url?: string | null): string {
 }
 
 /**
- * Replaces the old dummy placeholder number (01700000000) if it's still stored in DB.
+ * Replaces dummy or personal phone numbers with privacy-safe WhatsApp username (@md.salman7).
  */
 export function resolveWhatsappNumber(raw?: string | null): string {
-  const digits = (raw || "").replace(/\D/g, "");
-  if (!digits || digits.includes("1700000000")) {
+  const text = (raw || "").trim();
+  const digits = text.replace(/\D/g, "");
+  if (
+    !text ||
+    digits.includes("1700000000") ||
+    digits.includes("1746508695")
+  ) {
     return DEFAULT_WHATSAPP_NUMBER;
   }
-  return raw!;
+  return text;
 }
 
 export function resolveWhatsappDisplay(raw?: string | null): string {
   const text = (raw || "").trim();
-  if (!text || text.includes("1700-000000") || text.includes("1700000000")) {
+  const digits = text.replace(/\D/g, "");
+  if (
+    !text ||
+    digits.includes("1700000000") ||
+    digits.includes("1746508695")
+  ) {
     return DEFAULT_WHATSAPP_DISPLAY;
   }
   return text;

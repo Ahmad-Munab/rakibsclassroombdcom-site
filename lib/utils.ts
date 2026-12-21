@@ -20,7 +20,12 @@ export function calculateDiscountedPrice(
 }
 
 export function normalizeWhatsappNumber(raw: string): string {
-  const digits = raw.replace(/\D/g, "");
+  const trimmed = (raw || "").trim();
+  // Support WhatsApp username handles like "@md.salman7" or "md.salman7"
+  if (/[a-zA-Z]/.test(trimmed)) {
+    return trimmed.replace(/^@+/, "");
+  }
+  const digits = trimmed.replace(/\D/g, "");
   if (digits.startsWith("01") && digits.length === 11) {
     return `88${digits}`;
   }
