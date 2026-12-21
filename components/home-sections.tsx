@@ -485,7 +485,7 @@ function CourseSliderCard({
   return (
     <article
       className={`rc-course-card group rounded-[1.35rem] overflow-hidden flex flex-col select-none ${
-        fluid ? "w-full" : "w-[258px] sm:w-[278px] shrink-0"
+        fluid ? "w-full" : "w-full sm:w-[278px] sm:shrink-0"
       }`}
     >
       <Link
@@ -504,7 +504,7 @@ function CourseSliderCard({
           />
         )}
         <span
-          className={`absolute top-2 left-2 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shadow-sm backdrop-blur-md ${
+          className={`absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shadow-sm backdrop-blur-md ${
             tier === "full"
               ? "bg-amber-400 text-slate-950"
               : tier === "combo"
@@ -514,35 +514,35 @@ function CourseSliderCard({
         >
           {badgeLabel}
         </span>
-        {!isFree && pricing.totalExtraSavings > 0 && (
-          <span className="absolute bottom-2 left-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 px-2.5 py-0.5 text-[11px] font-black text-white shadow-md shadow-emerald-700/30">
-            🔥 ৳{pricing.totalExtraSavings.toLocaleString("en-US")} ছাড়
-          </span>
-        )}
       </Link>
 
-      <div className="p-3.5 sm:p-4 flex flex-col flex-1">
+      <div className="p-4 flex flex-col flex-1">
         <Link
           href={`/courses/${course.slug}`}
           draggable={false}
-          className="text-[13px] sm:text-sm font-extrabold text-[var(--text-primary)] line-clamp-2 group-hover:text-[var(--rc-blue)] transition-colors leading-snug"
+          className="text-[15px] sm:text-sm font-extrabold text-[var(--text-primary)] line-clamp-2 group-hover:text-[var(--rc-blue)] transition-colors leading-snug"
         >
           {course.title}
         </Link>
         {course.shortDescription && (
-          <p className="mt-1 text-[11px] text-[var(--text-muted)] line-clamp-1">
+          <p className="mt-1 text-xs sm:text-[11px] text-[var(--text-muted)] line-clamp-1">
             {course.shortDescription}
           </p>
         )}
 
-        <div className="mt-auto pt-3 flex items-center justify-between gap-1.5 border-t border-[var(--border-subtle)]/70">
-          <div className="flex items-baseline gap-1 min-w-0">
-            <span className="inline-flex items-center rounded-lg bg-[var(--pr-price-bg)] px-2 py-1 text-xs sm:text-sm font-black text-[var(--pr-price-text)] tabular-nums shrink-0">
+        <div className="mt-auto pt-3.5 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)]/70">
+          <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+            <span className="text-base sm:text-sm font-black text-[var(--text-primary)] tabular-nums">
               {isFree ? "Free" : formatBDT(pricing.lowestEffectivePrice)}
             </span>
             {!isFree && pricing.officialPrice > pricing.lowestEffectivePrice && (
-              <span className="text-[10px] text-[var(--text-muted)] line-through tabular-nums truncate">
+              <span className="text-xs sm:text-[11px] text-[var(--text-muted)] line-through tabular-nums">
                 {formatBDT(pricing.officialPrice)}
+              </span>
+            )}
+            {!isFree && pricing.totalExtraSavings > 0 && (
+              <span className="rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-black text-emerald-700 [html[data-theme='dark']_&]:text-emerald-400">
+                -৳{pricing.totalExtraSavings.toLocaleString("en-US")}
               </span>
             )}
           </div>
@@ -550,10 +550,10 @@ function CourseSliderCard({
           <Link
             href={`/courses/${course.slug}`}
             draggable={false}
-            className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-700 transition shrink-0 shadow-sm shadow-emerald-600/20"
+            className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-extrabold text-white hover:bg-emerald-700 transition shrink-0 shadow-sm shadow-emerald-600/20"
           >
-            <span>অফার</span>
-            <ArrowRight className="h-3 w-3" />
+            <span>বিস্তারিত</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>
@@ -586,6 +586,7 @@ function ClassSliderPanel({
   const pausedRef = useRef(false);
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [tierTab, setTierTab] = useState<"all" | CourseTier>("all");
+  const [mobileShowAll, setMobileShowAll] = useState(false);
 
   const sortedCourses = sortCoursesBundleFirst(courses);
   const fullCount = sortedCourses.filter((c) => classifyCourseTier(c) === "full").length;
@@ -735,13 +736,13 @@ function ClassSliderPanel({
         <div className="relative z-10 flex flex-wrap items-center gap-1.5 sm:gap-2 pb-3 mb-1">
           {extraControls}
           {showTierTabs && (
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-soft)] p-0.5">
               {(
                 [
-                  { id: "all", label: `All (${sortedCourses.length})`, count: sortedCourses.length },
-                  { id: "full", label: `Full Bundle (${fullCount})`, count: fullCount },
-                  { id: "combo", label: `Combo / Cycle (${comboCount})`, count: comboCount },
-                  { id: "single", label: `Single (${singleCount})`, count: singleCount },
+                  { id: "all", label: "All", count: sortedCourses.length },
+                  { id: "full", label: "Bundles", count: fullCount },
+                  { id: "combo", label: "Cycles", count: comboCount },
+                  { id: "single", label: "Single", count: singleCount },
                 ] as const
               )
                 .filter((t) => t.id === "all" || t.count > 0)
@@ -751,11 +752,14 @@ function ClassSliderPanel({
                     <button
                       key={tab.id}
                       type="button"
-                      onClick={() => setTierTab(tab.id)}
-                      className={`rounded-full px-2.5 sm:px-3 py-1 text-[11px] font-extrabold transition cursor-pointer ${
+                      onClick={() => {
+                        setTierTab(tab.id);
+                        setMobileShowAll(false);
+                      }}
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-extrabold transition cursor-pointer ${
                         active
-                          ? "bg-[#1d4ed8] text-white shadow-sm shadow-blue-600/25"
-                          : "border border-[var(--border-subtle)] bg-[var(--bg-soft)] text-[var(--text-secondary)] hover:border-[#1d4ed8]"
+                          ? "bg-[#1d4ed8] text-white shadow-sm"
+                          : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                       }`}
                     >
                       {tab.label}
@@ -767,34 +771,54 @@ function ClassSliderPanel({
         </div>
       )}
 
-      {/* Clean Responsive Grid for <=4 cards (Zero duplicates!) OR Smooth Train Track for 5+ cards */}
-      {shouldLoop ? (
-        <div className="relative z-10 -mx-1 px-1">
-          <div className="pointer-events-none hidden sm:block absolute left-0 top-0 bottom-2 w-8 z-20 bg-gradient-to-r from-[var(--bg-card)] to-transparent" />
-          <div className="pointer-events-none hidden sm:block absolute right-0 top-0 bottom-2 w-10 z-20 bg-gradient-to-l from-[var(--bg-card)] to-transparent" />
-          <div
-            ref={scrollerRef}
-            className="flex gap-3 sm:gap-4 overflow-x-auto pb-2 rc-no-scrollbar"
+      {/* Mobile: Spacious Full-Width Vertical Cards (just like rakibsclassroom.com!) */}
+      <div className="relative z-10 sm:hidden space-y-3.5">
+        {(mobileShowAll ? visibleCourses : visibleCourses.slice(0, 4)).map((course) => (
+          <CourseSliderCard key={course.id} course={course} fluid />
+        ))}
+        {visibleCourses.length > 4 && (
+          <button
+            type="button"
+            onClick={() => setMobileShowAll((prev) => !prev)}
+            className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-soft)] py-2.5 text-xs font-extrabold text-[var(--text-primary)] hover:border-[#1d4ed8] transition cursor-pointer"
           >
-            {displayCourses.map((course, idx) => (
-              <CourseSliderCard
-                key={`${course.id}-${idx}`}
-                course={course}
-              />
+            {mobileShowAll
+              ? "কম দেখুন ↑"
+              : `আরও ${visibleCourses.length - 4}টি কোর্স দেখুন ↓`}
+          </button>
+        )}
+      </div>
+
+      {/* Desktop/Tablet: Clean Grid for <=4 cards OR Smooth Continuous Train Track for 5+ cards */}
+      <div className="hidden sm:block">
+        {shouldLoop ? (
+          <div className="relative z-10 -mx-1 px-1">
+            <div className="pointer-events-none absolute left-0 top-0 bottom-2 w-8 z-20 bg-gradient-to-r from-[var(--bg-card)] to-transparent" />
+            <div className="pointer-events-none absolute right-0 top-0 bottom-2 w-10 z-20 bg-gradient-to-l from-[var(--bg-card)] to-transparent" />
+            <div
+              ref={scrollerRef}
+              className="flex gap-4 overflow-x-auto pb-2 rc-no-scrollbar"
+            >
+              {displayCourses.map((course, idx) => (
+                <CourseSliderCard
+                  key={`${course.id}-${idx}`}
+                  course={course}
+                />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div
+            className={`relative z-10 grid sm:grid-cols-2 gap-4 ${
+              visibleCourses.length >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2 max-w-3xl"
+            }`}
+          >
+            {visibleCourses.map((course) => (
+              <CourseSliderCard key={course.id} course={course} fluid />
             ))}
           </div>
-        </div>
-      ) : (
-        <div
-          className={`relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 ${
-            visibleCourses.length >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2 max-w-3xl"
-          }`}
-        >
-          {visibleCourses.map((course) => (
-            <CourseSliderCard key={course.id} course={course} fluid />
-          ))}
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
