@@ -960,12 +960,14 @@ export function PremiumShowcaseSection({
   const raw10 = categories.find((c) => c.slug === "class-10")?.courses ?? [];
   const rawSsc = categories.find((c) => c.slug === "ssc-27")?.courses ?? [];
   const rawHsc = categories.find((c) => c.slug === "hsc-28")?.courses ?? [];
+  const rawFree = categories.find((c) => c.slug === "free-courses")?.courses ?? [];
 
   const class68 = filterList(raw68);
   const class9 = filterList(raw9);
   const class10 = filterList(raw10);
   const ssc27 = filterList(rawSsc);
   const hsc28 = filterList(rawHsc);
+  const freeCourses = filterList(rawFree);
 
   const [class910Filter, setClass910Filter] = useState<"all" | "9" | "10">("all");
   const class910Courses =
@@ -1204,6 +1206,19 @@ export function PremiumShowcaseSection({
             accentClass="from-amber-500/12 via-transparent to-rose-500/10"
             badgeTone="bg-amber-500/20 text-amber-700 [html[data-theme='dark']_&]:text-amber-300"
             showTierTabs
+          />
+        )}
+
+        {/* 05 Free Basic-to-Advance Lead-Magnet Panel (৳0 — High-Conversion Organic Traffic Funnel!) */}
+        {classFilter === "all" && freeCourses.length > 0 && (
+          <ClassSliderPanel
+            sectionNumber="05"
+            title="Free Courses (৳0 · Demo & Basic)"
+            subtitle="১০০% ফ্রি ক্লাস ও ডেমো কোর্স দিয়ে শুরু করো"
+            courses={freeCourses}
+            viewAllHref="/courses?category=free-courses"
+            accentClass="from-teal-500/12 via-transparent to-emerald-500/10"
+            badgeTone="bg-teal-500/15 text-teal-700 [html[data-theme='dark']_&]:text-teal-300"
           />
         )}
       </div>

@@ -383,7 +383,17 @@ export async function generateMetadata({
       description:
         course.shortDescription ||
         `${course.title} — Rakib's Classroom × ACS অফিশিয়াল পার্টনার (${AFFILIATE_CODE})।`,
-      images: course.thumbnailUrl ? [{ url: course.thumbnailUrl }] : undefined,
+      images: course.thumbnailUrl
+        ? [{ url: course.thumbnailUrl, alt: course.title }]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${course.title} | ${priceText}`,
+      description:
+        course.shortDescription ||
+        `${course.title} — অফিশিয়াল পার্টনার ডিসকাউন্ট (${AFFILIATE_CODE})।`,
+      images: course.thumbnailUrl ? [course.thumbnailUrl] : undefined,
     },
   };
 }
@@ -423,21 +433,49 @@ export default async function CourseDetailPage({
 
   const courseSchema = {
     "@context": "https://schema.org",
-    "@type": "Course",
-    name: course.title,
-    description: course.shortDescription || rich.intro,
-    provider: {
-      "@type": "Organization",
-      name: "Rakib's Classroom × ACS",
-      sameAs: "https://rakibsclassroom.com",
-    },
-    offers: {
-      "@type": "Offer",
-      price: pricing.lowestEffectivePrice,
-      priceCurrency: "BDT",
-      availability: "https://schema.org/InStock",
-      url: `${SITE_URL}/courses/${course.slug}`,
-    },
+    "@graph": [
+      {
+        "@type": "Course",
+        name: course.title,
+        description: course.shortDescription || rich.intro,
+        ...(course.thumbnailUrl ? { image: course.thumbnailUrl } : {}),
+        provider: {
+          "@type": "Organization",
+          name: "Rakib's Classroom × ACS",
+          sameAs: "https://rakibsclassroom.com",
+        },
+        offers: {
+          "@type": "Offer",
+          price: pricing.lowestEffectivePrice,
+          priceCurrency: "BDT",
+          availability: "https://schema.org/InStock",
+          url: `${SITE_URL}/courses/${course.slug}`,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Courses",
+            item: `${SITE_URL}/courses`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: course.title,
+            item: `${SITE_URL}/courses/${course.slug}`,
+          },
+        ],
+      },
+    ],
   };
 
   return (
@@ -577,6 +615,31 @@ export default async function CourseDetailPage({
                     <strong className="text-[var(--text-primary)]">কোর্স শেষ:</strong>{" "}
                     {rich.schedule.end}
                   </p>
+                </div>
+
+                {/* Exclusive RCSAVE Self-Serve Free Bonus Pack */}
+                <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/[0.08] via-[var(--bg-card)] to-sky-500/[0.06] p-5 space-y-2.5">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+                    <Sparkles className="h-3 w-3" />
+                    RCSAVE Partner Exclusive Bonus · Free
+                  </span>
+                  <h2 className="text-base font-extrabold text-[var(--text-primary)]">
+                    আমাদের লিংকে ভর্তি হলেই একদম ফ্রি বোনাস প্যাক!
+                  </h2>
+                  <ul className="space-y-1.5 text-xs sm:text-sm text-[var(--text-secondary)]">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />
+                      <span>বোর্ড পরীক্ষার শর্ট সাজেশন ও চ্যাপ্টার-ওয়াইজ ফর্মুলা শিট PDF</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />
+                      <span>ডেইলি ও উইকলি স্মার্ট স্টাডি রুটিন প্ল্যানার</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />
+                      <span>ভর্তি, এক্স-স্টুডেন্ট ভেরিফিকেশন ও ৫০% কিস্তি সাপোর্ট</span>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
