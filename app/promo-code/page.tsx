@@ -36,8 +36,8 @@ const PROMO_TABLE = [
     program: "SSC 27 Master Course (Science)",
     regular: "৳5,000",
     officialOffer: "৳3,500",
-    partnerDiscount: "-৳100 (RCSAVE)",
-    exStudentNote: "Ex-ACS হলে আরও -৳500 (সর্বনিম্ন ৳2,900)",
+    partnerDiscount: "-৳150 (RCSAVE)",
+    exStudentNote: "Ex-ACS হলে আরও -৳500 (সর্বনিম্ন ৳2,850)",
     slug: "smc27",
     link: `https://rakibsclassroom.com/courses/smc27?ref=${AFFILIATE_CODE}`,
   },
@@ -46,16 +46,16 @@ const PROMO_TABLE = [
     regular: "৳2,500",
     officialOffer: "৳1,700",
     partnerDiscount: "-৳100 (RCSAVE)",
-    exStudentNote: "Ex-ACS হলে আরও -৳500",
+    exStudentNote: "Ex-ACS হলে আরও -৳500 (সর্বনিম্ন ৳1,100)",
     slug: "smc27-artscommerce",
     link: `https://rakibsclassroom.com/courses/smc27-artscommerce?ref=${AFFILIATE_CODE}`,
   },
   {
     program: "ক্লাস ৯ ও ১০ Science ফুল একাডেমিক কোর্স ২০২৭",
-    regular: "৳16,000",
+    regular: "৳17,000",
     officialOffer: "৳14,000",
-    partnerDiscount: "-৳100 (RCSAVE)",
-    exStudentNote: "Ex-ACS ডিসকাউন্ট + পার্টনার ডিসকাউন্ট একসাথে কাজ করে!",
+    partnerDiscount: "-৳200 (RCSAVE)",
+    exStudentNote: "EARLYBIRD (-৳1,000) + Ex-ACS (-৳1,000) + RCSAVE (-৳200) = ৳2,200 ছাড়!",
     slug: "acs-class-10-science-full",
     link: `https://rakibsclassroom.com/bundles/acs-class-10-science-full?ref=${AFFILIATE_CODE}`,
   },
@@ -63,8 +63,8 @@ const PROMO_TABLE = [
     program: "ক্লাস ৬, ৭ ও ৮ একাডেমিক কোর্স ২০২৭",
     regular: "৳12,000–৳13,000",
     officialOffer: "৳11,000–৳12,000",
-    partnerDiscount: "-৳100 (RCSAVE)",
-    exStudentNote: "Ex-AFS / Ex-ACS ছাড়ের সাথে স্ট্যাক হয়",
+    partnerDiscount: "-৳200 (RCSAVE)",
+    exStudentNote: "EARLYBIRD (-৳1,000) + Ex-AFS (-৳1,000) + RCSAVE (-৳200) স্ট্যাক হয়!",
     slug: "acs-class8",
     link: `https://rakibsclassroom.com/courses/acs-class8?ref=${AFFILIATE_CODE}`,
   },
@@ -72,8 +72,8 @@ const PROMO_TABLE = [
     program: "HSC 28 — PCMB + EBI Full (2 Years)",
     regular: "৳27,750",
     officialOffer: "৳21,000",
-    partnerDiscount: "-৳100 (RCSAVE)",
-    exStudentNote: "সব ২৬+ একাডেমিক সাইকেল একসাথে",
+    partnerDiscount: "-৳200 (RCSAVE)",
+    exStudentNote: "অফিশিয়াল সর্বোচ্চ পার্টনার লিমিট ৳200 ছাড় + ২৬+ সাইকেল",
     slug: "hsc-28-pcmb-ebi-full",
     link: `https://rakibsclassroom.com/bundles/hsc-28-pcmb-ebi-full?ref=${AFFILIATE_CODE}`,
   },
@@ -81,7 +81,7 @@ const PROMO_TABLE = [
     program: "HSC 28 — একক সাবজেক্ট বান্ডেল (Physics / Math / Biology)",
     regular: "৳6,000",
     officialOffer: "৳5,000",
-    partnerDiscount: "-৳100 (RCSAVE)",
+    partnerDiscount: "-৳50 (RCSAVE)",
     exStudentNote: "১ম + ২য় পত্র সব ৬টি সাইকেল",
     slug: "physics-academic-all-cycles",
     link: `https://rakibsclassroom.com/bundles/physics-academic-all-cycles?ref=${AFFILIATE_CODE}`,
@@ -178,6 +178,52 @@ export default async function PromoCodePage() {
                   কীভাবে কোড অ্যাপ্লাই করবেন? (৩ ধাপের গাইড) →
                 </Link>
               </div>
+            </div>
+          </section>
+
+          {/* Direct Self-Serve Comparison: Main Site vs RCSAVE Partner Link */}
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-6">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                সরাসরি মেইন ওয়েবসাইটে ভর্তি হলে
+              </span>
+              <h2 className="mt-1 text-lg font-extrabold text-[var(--text-primary)]">
+                সাধারণ অফার (পার্টনার বোনাস ছাড়া)
+              </h2>
+              <ul className="mt-3 space-y-2 text-xs sm:text-sm text-[var(--text-muted)]">
+                <li>• শুধু অফিশিয়াল EARLYBIRD / Ex-ACS ছাড় পাবেন</li>
+                <li>• অতিরিক্ত ৳১৫০–৳২০০ ইনস্ট্যান্ট পার্টনার ছাড় মিস করবেন</li>
+                <li>• SSC 27 মাস্টার কোর্সে কোনো অটো-ডিসকাউন্ট নেই (৳৩,৫০০ পুরোটা দিতে হবে)</li>
+                <li>• পেমেন্ট বা কিস্তি সমস্যায় আলাদা পার্টনার হেল্পলাইন নেই</li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border-2 border-emerald-500/40 bg-emerald-500/[0.06] p-5 sm:p-6">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <Sparkles className="h-3.5 w-3.5" />
+                আমাদের ভেরিফায়েড লিংকে ({AFFILIATE_CODE}) ভর্তি হলে
+              </span>
+              <h2 className="mt-1 text-lg font-extrabold text-[var(--text-primary)]">
+                অফিশিয়াল ছাড় + অতিরিক্ত ৳১৫০–৳২০০ ইনস্ট্যান্ট বোনাস!
+              </h2>
+              <ul className="mt-3 space-y-2 text-xs sm:text-sm text-[var(--text-primary)] font-medium">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />
+                  <span>লিংকে ক্লিক করলেই <strong className="font-mono">{AFFILIATE_CODE}</strong> অটো-অ্যাপ্লাই হয়—কোনো ঝামেলা নেই</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />
+                  <span>SSC 27-এ সরাসরি <strong>-৳১৫০</strong> এবং ক্লাস ৬–১০ / HSC 28 ফুল বান্ডেলে <strong>-৳২০০</strong> অতিরিক্ত ছাড়</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />
+                  <span>EARLYBIRD + Ex-ACS ডিসকাউন্ট অটুট রেখেই স্ট্যাক হয়</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />
+                  <span>৫০%+৫০% কিস্তি ও বুক বান্ডেল গাইড + সরাসরি ভেরিফায়েড সাপোর্ট</span>
+                </li>
+              </ul>
             </div>
           </section>
 

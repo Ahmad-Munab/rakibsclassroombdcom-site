@@ -149,4 +149,113 @@ export const BLOG_POSTS: BlogPost[] = [
     ctaText: "ক্লাস ৬–১০ কোর্সসমূহ দেখুন",
     ctaHref: "/courses?category=class-9",
   },
+  {
+    slug: "rakibs-classroom-coupon-code-live-checkout-test-2027",
+    title:
+      "Rakib's Classroom Coupon Code 2027: কোন কোডে আসল ডিসকাউন্ট বেশি? (লাইভ চেকআউট গাইড)",
+    excerpt:
+      "ইন্টারনেটে অনেক ফেক কুপন কোড বা ৳১,০০০ ছাড়ের ভুয়া দাবি দেখা যায়। লাইভ চেকআউটে কোন কোডটি সত্যি কাজ করে এবং কীভাবে RCSAVE দিয়ে সর্বোচ্চ ৳২০০ অতিরিক্ত ছাড় পাবেন জানুন।",
+    category: "Promo & Discount Guide",
+    readTime: "৩ মিনিট পড়া",
+    publishedAt: "2026-12-21",
+    keywords: [
+      "rakibs classroom coupon code",
+      "rakibs classroom promo code 2027",
+      "ssc 27 master course coupon code",
+      "RCSAVE promo code",
+    ],
+    sections: [
+      {
+        heading: "অন্যান্য সাইটের ফেক প্রাইস বনাম আসল চেকআউট ডিসকাউন্ট",
+        paragraphs: [
+          "গুগলে সার্চ করলে অনেক ওয়েবসাইটে দেখা যায় SSC 27 মাস্টার কোর্সে ৳১,০০০ ডিসকাউন্ট বা ক্লাস ১০ কোর্স ৳১২,০০০ টাকায় পাওয়া যাবে বলে দাবি করা হয়। কিন্তু চেকআউটে গেলে দেখা যায় বেশিরভাগ কোডেই ৳০ বা সর্বোচ্চ ৳১০০ ছাড় আসে।",
+          "আমাদের ভেরিফায়েড অফিশিয়াল পার্টনার কোড RCSAVE ব্যবহার করলে SSC 27 মাস্টার কোর্সে সরাসরি ৳১৫০ এবং ক্লাস ৬–১০ ও HSC 28 ফুল বান্ডেলে ৳২০০ পর্যন্ত ইনস্ট্যান্ট ডিসকাউন্ট অটো-অ্যাপ্লাই হয়—কোনো ফেক প্রতিশ্রুতি ছাড়াই।",
+        ],
+      },
+      {
+        heading: "১ ক্লিকে কীভাবে সর্বোচ্চ ছাড়ে ভর্তি হবেন?",
+        paragraphs: [
+          "ম্যানুয়ালি কোড টাইপ করতে গিয়ে অনেক সময় ব্রাউজারে কোড কাজ করে না। তাই নিচের বাটনে ক্লিক করে সরাসরি Chrome বা Safari ব্রাউজারে rakibsclassroom.com ওপেন করুন—চেকআউট পেজেই RCSAVE ডিসকাউন্ট দেখতে পাবেন।",
+        ],
+        bullets: [
+          "SSC 27 Master Course (Science): ৳৩,৫০০ → RCSAVE কোডে ৳৩,৩৫০ (Ex-ACS হলে আরও -৳৫০০)",
+          "ক্লাস ৯ ও ১০ Science Full: EARLYBIRD (-৳১,০০০) + Ex-ACS (-৳১,০০০) + RCSAVE (-৳২০০)",
+          "HSC 28 PCMB + EBI Full: অফিশিয়াল ম্যাক্সিমাম ৳২০০ ইনস্ট্যান্ট পার্টনার ছাড়",
+        ],
+      },
+    ],
+    ctaText: "ভেরিফায়েড RCSAVE কুপন ও ডিসকাউন্ট দেখুন",
+    ctaHref: "/promo-code",
+  },
+  {
+    slug: "class-9-10-earlybird-ex-acs-rcsave-stacking-guide",
+    title:
+      "ক্লাস ৯ ও ১০ একাডেমিক কোর্স ২০২৭: EARLYBIRD + Ex-ACS + RCSAVE একসাথে ৳২,২০০ ছাড় নেওয়ার নিয়ম",
+    excerpt:
+      "ক্লাস ৯ ও ১০-এর একাডেমিক কোর্সে মেইন ওয়েবসাইটের EARLYBIRD ৳১,০০০ ছাড়ের সাথে কীভাবে Ex-ACS ৳১,০০০ এবং RCSAVE ৳২০০ বোনাস একসাথে স্ট্যাক করবেন? সম্পূর্ণ ধাপ দেখুন।",
+    category: "Class 6–10",
+    readTime: "৩ মিনিট পড়া",
+    publishedAt: "2026-12-21",
+    keywords: [
+      "class 10 academic course 2027 discount",
+      "class 9 academic course 2027 coupon",
+      "rakibs classroom earlybird coupon",
+      "acs future school discount code",
+    ],
+    sections: [
+      {
+        heading: "৩টি ডিসকাউন্ট কি সত্যি একসাথে কাজ করে?",
+        paragraphs: [
+          "হ্যাঁ! ক্লাস ৬, ৭, ৮, ৯ এবং ১০-এর ফুল ইয়ার একাডেমিক প্রোগ্রামে অফিশিয়াল EARLYBIRD কুপন (৳১,০০০) এবং Ex-ACS/AFS স্টুডেন্ট ভেরিফিকেশন ছাড় (৳১,০০০)-এর পাশাপাশি আমাদের অফিশিয়াল পার্টনার লিংক (?ref=RCSAVE) ব্যবহার করলে আরও ৳১৫০–৳২০০ ইনস্ট্যান্ট ছাড় যোগ হয়।",
+          "এছাড়া একসাথে পুরো ফি দিতে না পারলে ৫০% + ৫০% কিস্তি (Installment) সুবিধাও রয়েছে।",
+        ],
+      },
+      {
+        heading: "সঠিক নিয়মে স্ট্যাকিং করার ৩টি ধাপ",
+        paragraphs: [
+          "সঠিক নিয়মে ব্রাউজারে ভর্তি হলে কোনো ডিসকাউন্ট মিস হবে না:",
+        ],
+        bullets: [
+          "ধাপ ১: আমাদের সাইট থেকে আপনার ক্লাস ও বিভাগের কোর্স পেজে যান এবং 'ভর্তি হোন' বাটনে ক্লিক করুন",
+          "ধাপ ২: Chrome/Safari ব্রাউজারে আপনার ফোন নম্বর দিয়ে লগইন করে Ex-ACS/AFS অপশন থাকলে ভেরিফাই করুন",
+          "ধাপ ৩: চেকআউটে EARLYBIRD ও RCSAVE ছাড় একসাথে চেক করে bKash/Nagad দিয়ে পেমেন্ট করুন",
+        ],
+      },
+    ],
+    ctaText: "ক্লাস ১০ Science ফুল কোর্স ও অফার দেখুন",
+    ctaHref: "/courses/acs-class-10-science-full",
+  },
+  {
+    slug: "hsc-28-promo-code-pcmb-ebi-bundle-discount-2027",
+    title:
+      "HSC 28 Promo Code 2027 (RCSAVE): PCMB + EBI ফুল বান্ডেল ও কম্প্যাক্ট বইয়ে সর্বোচ্চ ডিসকাউন্ট",
+    excerpt:
+      "ACS HSC 28 PCMB + EBI ফুল বান্ডেল, একক সাবজেক্ট সাইকেল এবং ১২টি বইয়ের বান্ডেলে ভেরিফায়েড প্রোমো কোড RCSAVE ব্যবহার করে কীভাবে সর্বোচ্চ ৳২০০ পর্যন্ত ইনস্ট্যান্ট ছাড় পাবেন।",
+    category: "HSC 28",
+    readTime: "৩ মিনিট পড়া",
+    publishedAt: "2026-12-21",
+    keywords: [
+      "hsc 28 promo code",
+      "acs hsc 28 coupon code",
+      "rakibs classroom hsc 28 discount",
+      "hsc 28 pcmb ebi full coupon",
+    ],
+    sections: [
+      {
+        heading: "HSC 28-এ কোন বান্ডেলে কত টাকা পার্টনার ডিসকাউন্ট?",
+        paragraphs: [
+          "Rakib's Classroom × ACS-এর HSC 28 প্রোগ্রামে ২ বছরের ফুল বান্ডেল (PCMB + EBI Full এবং PCMB Full)-এ অফিশিয়াল পার্টনার ডিসকাউন্টের সর্বোচ্চ সীমা হলো ৳২০০—যা আমাদের RCSAVE কোডে পুরোপুরি চালু আছে।",
+          "আর ১ম বর্ষ বা ২য় বর্ষ মাল্টি-সাবজেক্ট বান্ডেলে ৳১০০ এবং একক সাবজেক্ট (Physics, Chemistry, Math, Biology All Cycles)-এ ৳৫০ ইনস্ট্যান্ট ছাড় পাওয়া যায়।",
+        ],
+      },
+      {
+        heading: "HSC 28 বইয়ের বান্ডেল অর্ডার করার নিয়ম",
+        paragraphs: [
+          "আপনি চাইলে কোর্সের সাথে বই (Course + Books) নিতে পারেন অথবা আমাদের বুক স্টোর পেজ থেকে আলাদাভাবে HSC 28-এর ১ম পত্র ১২টি বইয়ের বান্ডেল কিংবা সাইকেলভিত্তিক বই অর্ডার করতে পারেন।",
+        ],
+      },
+    ],
+    ctaText: "HSC 28 PCMB + EBI ফুল বান্ডেল দেখুন",
+    ctaHref: "/courses/hsc-28-pcmb-ebi-full",
+  },
 ];

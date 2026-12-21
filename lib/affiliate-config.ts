@@ -13,13 +13,32 @@ export const DEFAULT_WHATSAPP_DISPLAY = "+880 1746-508695";
 export const EX_STUDENT_DISCOUNT = 1000;
 
 /**
- * Profit-protected affiliate instant discount (৳50 - ৳100 from affiliate commission).
+ * Profit-protected affiliate instant discount (৳50 - ৳200 max from affiliate commission).
+ * Beats #1 competitor RCOFF (৳100 on smc27, ৳0 on Class 10 Science) while protecting 85%+ margin.
  */
 export function getAffiliateInstantDiscount(
-  course: Pick<Course, "discountedPrice">
+  course: Pick<Course, "discountedPrice"> & Partial<Pick<Course, "slug" | "title">>
 ): number {
-  if (course.discountedPrice <= 0) return 0;
-  if (course.discountedPrice >= 1700) return 100;
+  const price = course.discountedPrice;
+  if (price <= 0) return 0;
+
+  const hay = `${course.slug || ""} ${course.title || ""}`.toLowerCase();
+
+  if (hay.includes("smc27-artscommerce") || (hay.includes("ssc") && (hay.includes("arts") || hay.includes("commerce")))) {
+    return 100;
+  }
+  if (hay.includes("smc27") || hay.includes("ssc master")) {
+    return 150;
+  }
+  if (hay.includes("arts") || hay.includes("commerce") || hay.includes("pcmmb")) {
+    if (price >= 9000) return 150;
+    if (price >= 1700) return 100;
+    return 50;
+  }
+  if (price >= 11000) return 200;
+  if (price >= 9000) return 100;
+  if (price >= 3000) return 150;
+  if (price >= 1700) return 100;
   return 50;
 }
 

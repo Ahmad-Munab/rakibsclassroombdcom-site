@@ -50,7 +50,17 @@ export function CopyCodeGo({
         : "px-5 py-3 text-sm";
 
   return (
-    <div className={`space-y-2.5 ${className}`}>
+    <div className={`space-y-3 ${className}`}>
+      {/* Self-serve direct-conversion advantage strip */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-[11px] sm:text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+        <span className="inline-flex items-center gap-1">
+          <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+          লিংকে ক্লিক করলেই <strong className="font-mono">{AFFILIATE_CODE}</strong> অটো-অ্যাপ্লাই হবে
+        </span>
+        <span className="opacity-40 hidden sm:inline">•</span>
+        <span>EARLYBIRD + Ex-ACS ছাড়ের সাথে অতিরিক্ত ৳১৫০–৳২০০ ইনস্ট্যান্ট বোনাস</span>
+      </div>
+
       <div className="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
