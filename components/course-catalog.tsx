@@ -15,6 +15,54 @@ interface CourseCatalogProps {
 
 type KindFilter = "all" | "bundle" | "course";
 type DeptFilter = "all" | "science" | "commerce" | "arts";
+type SubjectFilter = "all" | "physics" | "chemistry" | "math" | "biology" | "ebi";
+type SortOption = "recommended" | "price-asc" | "price-desc";
+
+const SUBJECT_PILLS: Array<{ id: SubjectFilter; label: string }> = [
+  { id: "all", label: "All Subjects" },
+  { id: "physics", label: "Physics" },
+  { id: "chemistry", label: "Chemistry" },
+  { id: "math", label: "Math" },
+  { id: "biology", label: "Biology" },
+  { id: "ebi", label: "Bangla · Eng · ICT" },
+];
+
+function matchesSubject(
+  course: { title: string; slug: string; shortDescription: string },
+  subject: SubjectFilter
+): boolean {
+  if (subject === "all") return true;
+  const hay = `${course.title} ${course.slug} ${course.shortDescription}`.toLowerCase();
+  const isAllSub =
+    hay.includes("science-full") ||
+    hay.includes("pcmb") ||
+    hay.includes("pcmmb") ||
+    (hay.includes("smc27") && !hay.includes("arts"));
+  if (subject === "physics") {
+    return isAllSub || hay.includes("phy") || hay.includes("পদার্থ");
+  }
+  if (subject === "chemistry") {
+    return isAllSub || hay.includes("chem") || hay.includes("রসায়ন") || hay.includes("রসায়ন");
+  }
+  if (subject === "math") {
+    return isAllSub || hay.includes("math") || hay.includes("গণিত");
+  }
+  if (subject === "biology") {
+    return isAllSub || hay.includes("bio") || hay.includes("জীববিজ্ঞান");
+  }
+  if (subject === "ebi") {
+    return (
+      hay.includes("ebi") ||
+      hay.includes("bangla") ||
+      hay.includes("english") ||
+      hay.includes("ict") ||
+      hay.includes("বাংলা") ||
+      hay.includes("ইংরেজি") ||
+      hay.includes("compulsory")
+    );
+  }
+  return true;
+}
 
 const CATEGORY_ENGLISH_LABELS: Record<string, string> = {
   "class-6-8": "Class 6–8",
@@ -69,8 +117,27 @@ export function CourseCatalog({
 }: CourseCatalogProps) {
   const [activeSlug, setActiveSlug] = useState<string>(initialCategorySlug);
   const [deptFilter, setDeptFilter] = useState<DeptFilter>("all");
+  const [subjectFilter, setSubjectFilter] = useState<SubjectFilter>("all");
   const [kindFilter, setKindFilter] = useState<KindFilter>("all");
+  const [sortBy, setSortBy] = useState<SortOption>("recommended");
   const [query, setQuery] = useState<string>(initialQuery);
+
+  const hasAnyFilter =
+    activeSlug !== "all" ||
+    deptFilter !== "all" ||
+    subjectFilter !== "all" ||
+    kindFilter !== "all" ||
+    sortBy !== "recommended" ||
+    query.trim().length > 0;
+
+  const resetAll = () => {
+    setActiveSlug("all");
+    setDeptFilter("all");
+    setSubjectFilter("all");
+    setKindFilter("all");
+    setSortBy("recommended");
+    setQuery("");
+  };
 
   const filteredCategories = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -83,6 +150,7 @@ export function CourseCatalog({
             if (kindFilter === "bundle" && !isBundle) return false;
             if (kindFilter === "course" && isBundle) return false;
             if (!matchesDept(course, deptFilter)) return false;
+            if (!matchesSubject(course, subjectFilter)) return false;
 
             if (!q) return true;
             return (
@@ -93,6 +161,12 @@ export function CourseCatalog({
             );
           })
           .sort((a, b) => {
+            if (sortBy === "price-asc") {
+              return (a.discountedPrice || 0) - (b.discountedPrice || 0);
+            }
+            if (sortBy === "price-desc") {
+              return (b.discountedPrice || 0) - (a.discountedPrice || 0);
+            }
             const ba = isBundleCourse(a) ? 0 : 1;
             const bb = isBundleCourse(b) ? 0 : 1;
             if (ba !== bb) return ba - bb;
@@ -107,7 +181,7 @@ export function CourseCatalog({
         };
       })
       .filter((cat) => cat.courses.length > 0 || activeSlug === cat.slug);
-  }, [categories, activeSlug, deptFilter, kindFilter, query]);
+  }, [categories, activeSlug, deptFilter, subjectFilter, kindFilter, sortBy, query]);
 
   const totalMatchingCourses = filteredCategories.reduce(
     (sum, cat) => sum + cat.courses.length,
@@ -238,6 +312,47 @@ export function CourseCatalog({
               </button>
             ))}
           </div>
+
+          <select
+            aria-label="Sort courses"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as SortOption)}
+            className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-bold text-[var(--text-primary)] focus:border-[#1d4ed8] focus:outline-none cursor-pointer"
+          >
+            <option value="recommended">Sort: Bundles First</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+          </select>
+        </div>
+
+        {/* Subject Quick-Filter Pills + Clear All */}
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
+          {SUBJECT_PILLS.map((sub) => {
+            const active = subjectFilter === sub.id;
+            return (
+              <button
+                key={sub.id}
+                type="button"
+                onClick={() => setSubjectFilter(sub.id)}
+                className={`rounded-full px-3 py-1 text-[11px] font-extrabold transition cursor-pointer ${
+                  active
+                    ? "bg-emerald-600 text-white shadow-sm"
+                    : "border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-emerald-600"
+                }`}
+              >
+                {sub.label}
+              </button>
+            );
+          })}
+          {hasAnyFilter && (
+            <button
+              type="button"
+              onClick={resetAll}
+              className="rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-[11px] font-extrabold text-rose-600 [html[data-theme='dark']_&]:text-rose-400 hover:bg-rose-500/20 transition cursor-pointer"
+            >
+              Reset All ×
+            </button>
+          )}
         </div>
       </div>
 

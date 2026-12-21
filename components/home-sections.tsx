@@ -914,18 +914,34 @@ function matchesHomeSubject(course: Course, subject: string): boolean {
 export function PremiumShowcaseSection({
   categories,
 }: PremiumShowcaseSectionProps) {
+  const [classFilter, setClassFilter] = useState<
+    "all" | "class-6-8" | "class-9-10" | "ssc-27" | "hsc-28"
+  >("all");
   const [subjectFilter, setSubjectFilter] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
 
-  const catBySlug = (slug: string) =>
-    (categories.find((c) => c.slug === slug)?.courses ?? []).filter((c) =>
-      matchesHomeSubject(c, subjectFilter)
-    );
+  const q = searchQuery.trim().toLowerCase();
 
-  const class68 = catBySlug("class-6-8");
-  const class9 = catBySlug("class-9");
-  const class10 = catBySlug("class-10");
-  const ssc27 = catBySlug("ssc-27");
-  const hsc28 = catBySlug("hsc-28");
+  const filterList = (list: Course[], subject = subjectFilter) =>
+    list.filter((c) => {
+      if (!matchesHomeSubject(c, subject)) return false;
+      if (!q) return true;
+      const hay =
+        `${c.title} ${c.slug} ${c.shortDescription} ${c.badge} ${c.instructorName}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+  const raw68 = categories.find((c) => c.slug === "class-6-8")?.courses ?? [];
+  const raw9 = categories.find((c) => c.slug === "class-9")?.courses ?? [];
+  const raw10 = categories.find((c) => c.slug === "class-10")?.courses ?? [];
+  const rawSsc = categories.find((c) => c.slug === "ssc-27")?.courses ?? [];
+  const rawHsc = categories.find((c) => c.slug === "hsc-28")?.courses ?? [];
+
+  const class68 = filterList(raw68);
+  const class9 = filterList(raw9);
+  const class10 = filterList(raw10);
+  const ssc27 = filterList(rawSsc);
+  const hsc28 = filterList(rawHsc);
 
   const [class910Filter, setClass910Filter] = useState<"all" | "9" | "10">("all");
   const class910Courses =
@@ -935,8 +951,37 @@ export function PremiumShowcaseSection({
         ? class10
         : [...class10, ...class9];
 
+  // Pool of courses inside currently selected class (for live subject counts!)
+  const activeClassPool =
+    classFilter === "class-6-8"
+      ? raw68
+      : classFilter === "class-9-10"
+        ? [...raw10, ...raw9]
+        : classFilter === "ssc-27"
+          ? rawSsc
+          : classFilter === "hsc-28"
+            ? rawHsc
+            : [...raw68, ...raw9, ...raw10, ...rawSsc, ...rawHsc];
+
+  const show68 = classFilter === "all" || classFilter === "class-6-8";
+  const show910 = classFilter === "all" || classFilter === "class-9-10";
+  const showSsc = classFilter === "all" || classFilter === "ssc-27";
+  const showHsc = classFilter === "all" || classFilter === "hsc-28";
+
   const totalMatched =
-    class68.length + class9.length + class10.length + ssc27.length + hsc28.length;
+    (show68 ? class68.length : 0) +
+    (show910 ? class910Courses.length : 0) +
+    (showSsc ? ssc27.length : 0) +
+    (showHsc ? hsc28.length : 0);
+
+  const hasActiveFilter =
+    classFilter !== "all" || subjectFilter !== "all" || q.length > 0;
+
+  const resetFilters = () => {
+    setClassFilter("all");
+    setSubjectFilter("all");
+    setSearchQuery("");
+  };
 
   return (
     <section id="premium-courses" className="py-8 sm:py-10 px-2.5 sm:px-5 lg:px-6">
@@ -949,7 +994,7 @@ export function PremiumShowcaseSection({
               প্রিমিয়াম কোর্সসমূহ
             </span>
             <h2 className="text-xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight">
-              ক্লাস ও বিষয় অনুযায়ী আলাদা কোর্স স্লাইডার
+              ক্লাস ও বিষয় অনুযায়ী স্মার্ট কোর্স ফিল্টার
             </h2>
           </div>
           <Link
@@ -961,110 +1006,198 @@ export function PremiumShowcaseSection({
           </Link>
         </div>
 
-        {/* Clean Responsive Subject Filter Bar (No clipping on 360px phones!) */}
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur-md p-3 sm:p-3.5 shadow-sm">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <span className="text-[11px] font-black uppercase tracking-wider text-[var(--text-muted)] mr-1">
-              Filter:
-            </span>
+        {/* Upgraded 2-Row Smart Control Dock (Class Filter + Live Search + Subject Pills w/ Live Counts) */}
+        <div className="rounded-[1.5rem] border border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur-md p-3.5 sm:p-4 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)] space-y-3">
+          {/* Row 1: Class Switcher + Live Instant Search */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(
+                [
+                  { id: "all", label: "All Classes" },
+                  { id: "class-6-8", label: "Class 6–8" },
+                  { id: "class-9-10", label: "Class 9–10" },
+                  { id: "ssc-27", label: "SSC 27" },
+                  { id: "hsc-28", label: "HSC 28" },
+                ] as const
+              ).map((cls) => {
+                const active = classFilter === cls.id;
+                return (
+                  <button
+                    key={cls.id}
+                    type="button"
+                    onClick={() => setClassFilter(cls.id)}
+                    className={`rounded-xl px-3 py-1.5 text-xs font-extrabold transition cursor-pointer ${
+                      active
+                        ? "bg-[var(--text-primary)] text-[var(--bg-page)] shadow-sm"
+                        : "border border-[var(--border-subtle)] bg-[var(--bg-soft)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {cls.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative w-full lg:w-72 shrink-0">
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-muted)]" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="সাবজেক্ট বা কোর্স খুঁজুন (e.g. Physics, PCMB)..."
+                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-soft)] py-2 pl-9 pr-3 text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[#1d4ed8] focus:bg-[var(--bg-card)] focus:outline-none transition"
+              />
+            </div>
+          </div>
+
+          {/* Row 2: Subject / Stream Pills with Live Counts & Reset */}
+          <div className="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[var(--border-subtle)]/70">
             {HOME_SUBJECT_FILTERS.map((sub) => {
+              const count = filterList(activeClassPool, sub.id).length;
               const active = subjectFilter === sub.id;
+              if (sub.id !== "all" && count === 0 && !active) return null;
               return (
                 <button
                   key={sub.id}
                   type="button"
                   onClick={() => setSubjectFilter(sub.id)}
-                  className={`rounded-full px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-extrabold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-extrabold transition cursor-pointer ${
                     active
                       ? "bg-gradient-to-r from-[#1d4ed8] to-[#0ea5e9] text-white shadow-md shadow-blue-600/25"
                       : "border border-[var(--border-subtle)] bg-[var(--bg-soft)] text-[var(--text-secondary)] hover:border-[#1d4ed8] hover:text-[var(--text-primary)]"
                   }`}
                 >
-                  {sub.label}
+                  <span>{sub.label}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.2 text-[10px] font-black tabular-nums ${
+                      active
+                        ? "bg-white/20 text-white"
+                        : "bg-[var(--bg-card)] text-[var(--text-muted)]"
+                    }`}
+                  >
+                    {count}
+                  </span>
                 </button>
               );
             })}
-            {subjectFilter !== "all" && (
-              <span className="ml-auto rounded-full bg-emerald-500/12 px-2.5 py-1 text-[11px] font-extrabold text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">
-                {totalMatched} courses
-              </span>
+
+            {hasActiveFilter && (
+              <div className="ml-auto flex items-center gap-2 pt-1 sm:pt-0">
+                <span className="rounded-full bg-emerald-500/12 px-2.5 py-1 text-[11px] font-extrabold text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">
+                  {totalMatched}টি পাওয়া গেছে
+                </span>
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-[11px] font-extrabold text-rose-600 [html[data-theme='dark']_&]:text-rose-400 hover:bg-rose-500/20 transition cursor-pointer"
+                >
+                  Reset ×
+                </button>
+              </div>
             )}
           </div>
         </div>
 
+        {/* Empty State if Search/Filter returns 0 courses */}
+        {totalMatched === 0 && (
+          <div className="rounded-[1.5rem] border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)] p-8 text-center space-y-3">
+            <p className="text-base font-extrabold text-[var(--text-primary)]">
+              এই ফিল্টারে কোনো কোর্স পাওয়া যায়নি
+            </p>
+            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+              অন্য ক্লাস বা বিষয় সিলেক্ট করুন অথবা ফিল্টার রিসেট করে সব কোর্স দেখুন।
+            </p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#1d4ed8] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#1e40af] transition cursor-pointer"
+            >
+              সব কোর্স দেখুন
+            </button>
+          </div>
+        )}
+
         {/* 01 Class 6 - 8 Panel (Clean 3-card Grid, Zero Duplication!) */}
-        <ClassSliderPanel
-          sectionNumber="01"
-          title="Class 6 – Class 8"
-          subtitle="Full Year Academic Courses 2027"
-          courses={class68}
-          viewAllHref="/courses?category=class-6-8"
-          accentClass="from-sky-500/10 via-transparent to-indigo-500/10"
-          badgeTone="bg-sky-500/15 text-sky-700 [html[data-theme='dark']_&]:text-sky-300"
-        />
+        {show68 && (
+          <ClassSliderPanel
+            sectionNumber="01"
+            title="Class 6 – Class 8"
+            subtitle="Full Year Academic Courses 2027"
+            courses={class68}
+            viewAllHref="/courses?category=class-6-8"
+            accentClass="from-sky-500/10 via-transparent to-indigo-500/10"
+            badgeTone="bg-sky-500/15 text-sky-700 [html[data-theme='dark']_&]:text-sky-300"
+          />
+        )}
 
         {/* 02 Class 9 - 10 Slider Panel with integrated Class 9/10 & Tier tabs */}
-        <ClassSliderPanel
-          sectionNumber="02"
-          title="Class 9 – Class 10"
-          subtitle="Full Bundles first · then Combos & Individual Subjects"
-          courses={class910Courses}
-          viewAllHref={
-            class910Filter === "10"
-              ? "/courses?category=class-10"
-              : "/courses?category=class-9"
-          }
-          accentClass="from-indigo-500/10 via-transparent to-emerald-500/10"
-          badgeTone="bg-indigo-500/15 text-indigo-700 [html[data-theme='dark']_&]:text-indigo-300"
-          showTierTabs
-          extraControls={
-            <div className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-soft)] p-0.5">
-              {(
-                [
-                  { id: "all", label: "Class 9–10" },
-                  { id: "10", label: `Class 10 (${class10.length})` },
-                  { id: "9", label: `Class 9 (${class9.length})` },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setClass910Filter(tab.id)}
-                  className={`rounded-full px-2.5 py-1 text-[11px] font-extrabold transition cursor-pointer ${
-                    class910Filter === tab.id
-                      ? "bg-[var(--text-primary)] text-[var(--bg-page)] shadow-sm"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          }
-        />
+        {show910 && (
+          <ClassSliderPanel
+            sectionNumber="02"
+            title="Class 9 – Class 10"
+            subtitle="Full Bundles first · then Combos & Individual Subjects"
+            courses={class910Courses}
+            viewAllHref={
+              class910Filter === "10"
+                ? "/courses?category=class-10"
+                : "/courses?category=class-9"
+            }
+            accentClass="from-indigo-500/10 via-transparent to-emerald-500/10"
+            badgeTone="bg-indigo-500/15 text-indigo-700 [html[data-theme='dark']_&]:text-indigo-300"
+            showTierTabs
+            extraControls={
+              <div className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-soft)] p-0.5">
+                {(
+                  [
+                    { id: "all", label: "Class 9–10" },
+                    { id: "10", label: `Class 10 (${class10.length})` },
+                    { id: "9", label: `Class 9 (${class9.length})` },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setClass910Filter(tab.id)}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-extrabold transition cursor-pointer ${
+                      class910Filter === tab.id
+                        ? "bg-[var(--text-primary)] text-[var(--bg-page)] shadow-sm"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            }
+          />
+        )}
 
         {/* 03 SSC 27 Full-Width Separate Panel */}
-        <ClassSliderPanel
-          sectionNumber="03"
-          title="SSC 27 Master Course"
-          subtitle="Science, Arts & Commerce Full Syllabus"
-          courses={ssc27}
-          viewAllHref="/courses?category=ssc-27"
-          accentClass="from-emerald-500/12 via-transparent to-teal-500/10"
-          badgeTone="bg-emerald-500/15 text-emerald-700 [html[data-theme='dark']_&]:text-emerald-300"
-        />
+        {showSsc && (
+          <ClassSliderPanel
+            sectionNumber="03"
+            title="SSC 27 Master Course"
+            subtitle="Science, Arts & Commerce Full Syllabus"
+            courses={ssc27}
+            viewAllHref="/courses?category=ssc-27"
+            accentClass="from-emerald-500/12 via-transparent to-teal-500/10"
+            badgeTone="bg-emerald-500/15 text-emerald-700 [html[data-theme='dark']_&]:text-emerald-300"
+          />
+        )}
 
         {/* 04 HSC 28 Full-Width Separate Panel with Bundle / Cycle / Single Subject Tabs */}
-        <ClassSliderPanel
-          sectionNumber="04"
-          title="HSC 28 Academic"
-          subtitle="PCMB + EBI Full Bundles first · then Cycles & Single Subjects"
-          courses={hsc28}
-          viewAllHref="/courses?category=hsc-28"
-          accentClass="from-amber-500/12 via-transparent to-rose-500/10"
-          badgeTone="bg-amber-500/20 text-amber-700 [html[data-theme='dark']_&]:text-amber-300"
-          showTierTabs
-        />
+        {showHsc && (
+          <ClassSliderPanel
+            sectionNumber="04"
+            title="HSC 28 Academic"
+            subtitle="PCMB + EBI Full Bundles first · then Cycles & Single Subjects"
+            courses={hsc28}
+            viewAllHref="/courses?category=hsc-28"
+            accentClass="from-amber-500/12 via-transparent to-rose-500/10"
+            badgeTone="bg-amber-500/20 text-amber-700 [html[data-theme='dark']_&]:text-amber-300"
+            showTierTabs
+          />
+        )}
       </div>
     </section>
   );
