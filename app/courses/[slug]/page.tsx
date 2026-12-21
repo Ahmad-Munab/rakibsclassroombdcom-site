@@ -613,23 +613,27 @@ export default async function CourseDetailPage({
                   ) : (
                     <div className="mt-3 space-y-2.5">
                       {pricing.totalExtraSavings > 0 && (
-                        <div className="rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 px-4 py-2.5 text-center text-sm font-black text-white shadow-md shadow-emerald-600/25">
-                          🔥 এই কোর্সে মোট ৳{pricing.totalExtraSavings.toLocaleString("en-US")} পর্যন্ত ছাড়!
+                        <div className="rc-beam-wrap-gold rounded-2xl shadow-lg shadow-emerald-600/20">
+                          <div className="relative z-10 rounded-[calc(1rem-2px)] bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 px-4 py-2.5 text-center text-sm font-black text-white">
+                            🔥 এই কোর্সে মোট ৳{pricing.totalExtraSavings.toLocaleString("en-US")} পর্যন্ত ছাড়!
+                          </div>
                         </div>
                       )}
-                      {/* Package Selector Visual: Course Only + Course + Books */}
-                      <div className="rounded-2xl border-2 border-amber-400/60 bg-amber-400/5 p-3.5 flex items-center justify-between">
-                        <div>
-                          <p className="text-xs font-bold text-[var(--text-primary)]">
-                            Course Only (সর্বোচ্চ ছাড়সহ)
-                          </p>
-                          <p className="text-[11px] text-[var(--text-muted)]">
-                            অফিশিয়াল {formatBDT(pricing.officialPrice)} →
-                          </p>
+                      {/* Package Selector Visual: Course Only + Course + Books with Rotating Gold Beam */}
+                      <div className="rc-beam-wrap-gold rounded-2xl shadow-md shadow-amber-500/15">
+                        <div className="relative z-10 rounded-[calc(1rem-2px)] bg-gradient-to-r from-amber-50 via-[var(--bg-card)] to-emerald-50/70 [html[data-theme='dark']_&]:from-[#1a1608] [html[data-theme='dark']_&]:via-[#141414] [html[data-theme='dark']_&]:to-[#071f17] p-3.5 flex items-center justify-between">
+                          <div>
+                            <p className="text-xs font-black text-[var(--text-primary)]">
+                              Course Only (সর্বোচ্চ ছাড়সহ)
+                            </p>
+                            <p className="text-[11px] font-semibold text-[var(--text-muted)]">
+                              অফিশিয়াল <span className="line-through">{formatBDT(pricing.officialPrice)}</span> →
+                            </p>
+                          </div>
+                          <span className="text-2xl font-black text-emerald-700 [html[data-theme='dark']_&]:text-emerald-400 tabular-nums">
+                            {formatBDT(pricing.lowestEffectivePrice)}
+                          </span>
                         </div>
-                        <span className="text-2xl font-black text-[var(--text-primary)] tabular-nums">
-                          {formatBDT(pricing.lowestEffectivePrice)}
-                        </span>
                       </div>
 
                       {rich.booksAddonPrice > 0 && (
