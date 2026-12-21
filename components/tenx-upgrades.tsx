@@ -25,18 +25,18 @@ import {
 import { buildWhatsAppUrl, formatBDT } from "@/lib/utils";
 
 const CLASS_OPTIONS = [
-  { id: "class-6-8", label: "ক্লাস ৬–৮" },
-  { id: "class-9", label: "ক্লাস ৯" },
-  { id: "class-10", label: "ক্লাস ১০" },
+  { id: "class-6-8", label: "Class 6–8" },
+  { id: "class-9", label: "Class 9" },
+  { id: "class-10", label: "Class 10" },
   { id: "ssc-27", label: "SSC 27" },
   { id: "hsc-28", label: "HSC 28" },
 ] as const;
 
 const GOAL_OPTIONS = [
-  { id: "all", label: "সব সেরা বান্ডেল" },
-  { id: "science", label: "বিজ্ঞান (Science)" },
-  { id: "arts", label: "মানবিক (Arts)" },
-  { id: "commerce", label: "ব্যবসায় শিক্ষা" },
+  { id: "all", label: "All Bundles" },
+  { id: "science", label: "Science" },
+  { id: "arts", label: "Arts" },
+  { id: "commerce", label: "Commerce" },
 ] as const;
 
 export function SmartCourseWizard({
@@ -112,13 +112,13 @@ export function SmartCourseWizard({
             <p className="text-[11px] font-black uppercase tracking-wider text-[var(--text-muted)] mb-2.5">
               ধাপ ১ — তোমার ক্লাস / ব্যাচ
             </p>
-            <div className="flex overflow-x-auto rc-no-scrollbar sm:flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5 sm:gap-2">
               {CLASS_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => setSelectedClass(opt.id)}
-                  className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-extrabold transition cursor-pointer ${
+                  className={`rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-extrabold transition cursor-pointer ${
                     selectedClass === opt.id
                       ? "bg-[#1d4ed8] text-white shadow-md shadow-blue-600/20"
                       : "bg-[var(--bg-soft)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -134,13 +134,13 @@ export function SmartCourseWizard({
             <p className="text-[11px] font-black uppercase tracking-wider text-[var(--text-muted)] mb-2.5">
               ধাপ ২ — বিভাগ / পছন্দ
             </p>
-            <div className="flex overflow-x-auto rc-no-scrollbar sm:flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5 sm:gap-2">
               {GOAL_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => setSelectedGoal(opt.id)}
-                  className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-extrabold transition cursor-pointer ${
+                  className={`rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-extrabold transition cursor-pointer ${
                     selectedGoal === opt.id
                       ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
                       : "bg-[var(--bg-soft)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"

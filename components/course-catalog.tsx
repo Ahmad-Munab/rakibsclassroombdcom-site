@@ -14,6 +14,52 @@ interface CourseCatalogProps {
 }
 
 type KindFilter = "all" | "bundle" | "course";
+type DeptFilter = "all" | "science" | "commerce" | "arts";
+
+const CATEGORY_ENGLISH_LABELS: Record<string, string> = {
+  "class-6-8": "Class 6–8",
+  "class-9": "Class 9",
+  "class-10": "Class 10",
+  "ssc-27": "SSC 27",
+  "hsc-28": "HSC 28",
+  "free-courses": "Free",
+};
+
+function isBundleCourse(course: { affiliateLink: string; badge: string; slug: string; title: string }): boolean {
+  const hay = `${course.affiliateLink} ${course.badge} ${course.slug} ${course.title}`.toLowerCase();
+  return (
+    hay.includes("/bundles/") ||
+    hay.includes("bundle") ||
+    hay.includes("combo") ||
+    hay.includes("full") ||
+    hay.includes("বান্ডেল") ||
+    hay.includes("all-cycles")
+  );
+}
+
+function matchesDept(course: { title: string; slug: string; shortDescription: string }, dept: DeptFilter): boolean {
+  if (dept === "all") return true;
+  const hay = `${course.title} ${course.slug} ${course.shortDescription}`.toLowerCase();
+  if (dept === "science") {
+    return (
+      hay.includes("science") ||
+      hay.includes("বিজ্ঞান") ||
+      hay.includes("pcm") ||
+      hay.includes("phy") ||
+      hay.includes("chem") ||
+      hay.includes("bio") ||
+      hay.includes("math") ||
+      (hay.includes("smc27") && !hay.includes("arts"))
+    );
+  }
+  if (dept === "commerce") {
+    return hay.includes("commerce") || hay.includes("ব্যবসায়") || hay.includes("ব্যবসায়") || hay.includes("artscommerce");
+  }
+  if (dept === "arts") {
+    return hay.includes("arts") || hay.includes("মানবিক") || hay.includes("artscommerce");
+  }
+  return true;
+}
 
 export function CourseCatalog({
   categories,
@@ -22,6 +68,7 @@ export function CourseCatalog({
   initialQuery = "",
 }: CourseCatalogProps) {
   const [activeSlug, setActiveSlug] = useState<string>(initialCategorySlug);
+  const [deptFilter, setDeptFilter] = useState<DeptFilter>("all");
   const [kindFilter, setKindFilter] = useState<KindFilter>("all");
   const [query, setQuery] = useState<string>(initialQuery);
 
@@ -29,27 +76,38 @@ export function CourseCatalog({
     const q = query.trim().toLowerCase();
     return categories
       .filter((cat) => activeSlug === "all" || cat.slug === activeSlug)
-      .map((cat) => ({
-        ...cat,
-        courses: cat.courses.filter((course) => {
-          const isBundleItem =
-            course.affiliateLink.includes("/bundles/") ||
-            /bundle|combo/i.test(course.badge);
+      .map((cat) => {
+        const matched = cat.courses
+          .filter((course) => {
+            const isBundle = isBundleCourse(course);
+            if (kindFilter === "bundle" && !isBundle) return false;
+            if (kindFilter === "course" && isBundle) return false;
+            if (!matchesDept(course, deptFilter)) return false;
 
-          if (kindFilter === "bundle" && !isBundleItem) return false;
-          if (kindFilter === "course" && isBundleItem) return false;
+            if (!q) return true;
+            return (
+              course.title.toLowerCase().includes(q) ||
+              course.shortDescription.toLowerCase().includes(q) ||
+              course.instructorName.toLowerCase().includes(q) ||
+              course.badge.toLowerCase().includes(q)
+            );
+          })
+          .sort((a, b) => {
+            const ba = isBundleCourse(a) ? 0 : 1;
+            const bb = isBundleCourse(b) ? 0 : 1;
+            if (ba !== bb) return ba - bb;
+            return (b.discountedPrice || 0) - (a.discountedPrice || 0);
+          });
 
-          if (!q) return true;
-          return (
-            course.title.toLowerCase().includes(q) ||
-            course.shortDescription.toLowerCase().includes(q) ||
-            course.instructorName.toLowerCase().includes(q) ||
-            course.badge.toLowerCase().includes(q)
-          );
-        }),
-      }))
+        return {
+          ...cat,
+          courses: matched,
+          bundles: matched.filter((c) => isBundleCourse(c)),
+          singles: matched.filter((c) => !isBundleCourse(c)),
+        };
+      })
       .filter((cat) => cat.courses.length > 0 || activeSlug === cat.slug);
-  }, [categories, activeSlug, kindFilter, query]);
+  }, [categories, activeSlug, deptFilter, kindFilter, query]);
 
   const totalMatchingCourses = filteredCategories.reduce(
     (sum, cat) => sum + cat.courses.length,
@@ -69,7 +127,7 @@ export function CourseCatalog({
           <div className="flex items-center gap-4 min-w-0">
             <div className="min-w-0">
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--text-muted)] leading-none mb-1">
-                সকল কোর্স · RCSAVE
+                ALL COURSES · RCSAVE
               </p>
               <h1 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight leading-none truncate">
                 কোর্সসমূহ
@@ -94,20 +152,20 @@ export function CourseCatalog({
         </div>
       </div>
 
-      {/* Centered Pill Tabs matching rakibsclassroom.com/courses */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap justify-center gap-2">
+      {/* Centered Clean English Batch Pills + Department Segmented Bar */}
+      <div className="space-y-3.5">
+        <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
           <button
             type="button"
             aria-pressed={activeSlug === "all"}
             onClick={() => setActiveSlug("all")}
-            className={`px-4 py-2 rounded-full text-sm font-semibold transition-all border cursor-pointer ${
+            className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold transition-all border cursor-pointer ${
               activeSlug === "all"
-                ? "bg-[var(--text-primary)] text-[var(--bg-page)] border-[var(--text-primary)]"
+                ? "bg-[#1d4ed8]/12 text-[#1d4ed8] border-[#1d4ed8]/40 [html[data-theme='dark']_&]:text-sky-300"
                 : "bg-[var(--bg-card)] text-[var(--text-muted)] border-[var(--border-subtle)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
             }`}
           >
-            সকল
+            All
           </button>
 
           {categories.map((cat) => (
@@ -116,15 +174,15 @@ export function CourseCatalog({
               type="button"
               aria-pressed={activeSlug === cat.slug}
               onClick={() => setActiveSlug(cat.slug)}
-              className={`px-4 py-2 rounded-full text-sm font-semibold transition-all border cursor-pointer ${
+              className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold transition-all border cursor-pointer ${
                 activeSlug === cat.slug
-                  ? "bg-[var(--text-primary)] text-[var(--bg-page)] border-[var(--text-primary)]"
+                  ? "bg-[#1d4ed8]/12 text-[#1d4ed8] border-[#1d4ed8]/40 [html[data-theme='dark']_&]:text-sky-300"
                   : "bg-[var(--bg-card)] text-[var(--text-muted)] border-[var(--border-subtle)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
               }`}
             >
-              {cat.nameBn}
+              {CATEGORY_ENGLISH_LABELS[cat.slug] || cat.nameBn}
               {cat.courses.length > 0 && (
-                <span className="ml-1.5 text-xs opacity-70">
+                <span className="ml-1 text-[11px] opacity-65">
                   ({cat.courses.length})
                 </span>
               )}
@@ -132,39 +190,65 @@ export function CourseCatalog({
           ))}
         </div>
 
-        {/* Sub-filter: All vs Bundles/Combos vs Single Courses */}
-        <div className="flex justify-center gap-2">
-          {(
-            [
-              { key: "all", label: "সব ধরন" },
-              { key: "bundle", label: "বান্ডেল ও কম্বো" },
-              { key: "course", label: "একক কোর্স / সাইকেল" },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => setKindFilter(tab.key)}
-              className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                kindFilter === tab.key
-                  ? "bg-[var(--rc-blue)]/15 text-[var(--rc-blue)] border border-[var(--rc-blue)]/30"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+        {/* Department Segmented Pill Bar (Science / Commerce / Arts) like rakibsclassroom.com */}
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1 shadow-sm">
+            {(
+              [
+                { key: "all", label: "All Groups" },
+                { key: "science", label: "Science (বিজ্ঞান)" },
+                { key: "commerce", label: "Commerce" },
+                { key: "arts", label: "Arts (মানবিক)" },
+              ] as const
+            ).map((dept) => (
+              <button
+                key={dept.key}
+                type="button"
+                onClick={() => setDeptFilter(dept.key)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+                  deptFilter === dept.key
+                    ? "bg-[var(--text-primary)] text-[var(--bg-page)] shadow-sm"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {dept.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-soft)] p-1">
+            {(
+              [
+                { key: "all", label: "All Types" },
+                { key: "bundle", label: "Bundles" },
+                { key: "course", label: "Courses & Cycles" },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setKindFilter(tab.key)}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
+                  kindFilter === tab.key
+                    ? "bg-[#1d4ed8] text-white"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Sections */}
+      {/* Sections: Bundles FIRST, then Courses/Cycles cleanly separated */}
       <div className="space-y-12">
         {filteredCategories.map((cat) => (
-          <section key={cat.id}>
-            <div className="mb-5 flex items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
+          <section key={cat.id} className="space-y-6">
+            <div className="flex items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
               <div>
                 <h2 className="text-xl font-black leading-none tracking-tight text-[var(--text-primary)] md:text-2xl">
-                  {cat.nameBn}
+                  {CATEGORY_ENGLISH_LABELS[cat.slug] || cat.nameBn}
                 </h2>
                 {cat.subtitle && (
                   <p className="mt-1 text-xs text-[var(--text-muted)]">
@@ -178,15 +262,52 @@ export function CourseCatalog({
             </div>
 
             {cat.courses.length > 0 ? (
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {cat.courses.map((course) => (
-                  <CourseCard
-                    key={course.id}
-                    course={course}
-                    whatsappNumber={whatsappNumber}
-                    categoryName={cat.nameBn}
-                  />
-                ))}
+              <div className="space-y-8">
+                {cat.bundles.length > 0 && (
+                  <div className="space-y-3.5">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-sm sm:text-base font-black text-[var(--text-primary)]">
+                        বান্ডেল ও কম্বো (Bundles)
+                      </h3>
+                      <span className="text-xs font-bold text-[var(--text-muted)]">
+                        {cat.bundles.length}টি
+                      </span>
+                    </div>
+                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                      {cat.bundles.map((course) => (
+                        <CourseCard
+                          key={course.id}
+                          course={course}
+                          whatsappNumber={whatsappNumber}
+                          categoryName={CATEGORY_ENGLISH_LABELS[cat.slug] || cat.nameBn}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {cat.singles.length > 0 && (
+                  <div className="space-y-3.5">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-sm sm:text-base font-black text-[var(--text-primary)]">
+                        একক কোর্স ও সাইকেল (Courses &amp; Cycles)
+                      </h3>
+                      <span className="text-xs font-bold text-[var(--text-muted)]">
+                        {cat.singles.length}টি
+                      </span>
+                    </div>
+                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                      {cat.singles.map((course) => (
+                        <CourseCard
+                          key={course.id}
+                          course={course}
+                          whatsappNumber={whatsappNumber}
+                          categoryName={CATEGORY_ENGLISH_LABELS[cat.slug] || cat.nameBn}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)] p-6 text-center space-y-2">

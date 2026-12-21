@@ -468,7 +468,13 @@ function sortCoursesBundleFirst(courses: Course[]): Course[] {
   });
 }
 
-function CourseSliderCard({ course }: { course: Course }) {
+function CourseSliderCard({
+  course,
+  fluid = false,
+}: {
+  course: Course;
+  fluid?: boolean;
+}) {
   const isFree = course.discountedPrice <= 0;
   const pricing = getStackedPriceBreakdown(course);
   const tier = classifyCourseTier(course);
@@ -477,7 +483,11 @@ function CourseSliderCard({ course }: { course: Course }) {
     (tier === "full" ? "★ FULL BUNDLE" : tier === "combo" ? "COMBO / CYCLE" : "SUBJECT");
 
   return (
-    <article className="rc-course-card group w-[72vw] max-w-[268px] sm:w-[278px] shrink-0 rounded-[1.35rem] overflow-hidden flex flex-col select-none">
+    <article
+      className={`rc-course-card group rounded-[1.35rem] overflow-hidden flex flex-col select-none ${
+        fluid ? "w-full" : "w-[258px] sm:w-[278px] shrink-0"
+      }`}
+    >
       <Link
         href={`/courses/${course.slug}`}
         draggable={false}
@@ -525,13 +535,13 @@ function CourseSliderCard({ course }: { course: Course }) {
           </p>
         )}
 
-        <div className="mt-auto pt-3 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)]/70">
-          <div className="flex items-baseline gap-1.5 min-w-0">
-            <span className="inline-flex items-center rounded-lg bg-[var(--pr-price-bg)] px-2.5 py-1 text-xs sm:text-sm font-black text-[var(--pr-price-text)] tabular-nums">
-              {isFree ? "ফ্রি" : formatBDT(pricing.lowestEffectivePrice)}
+        <div className="mt-auto pt-3 flex items-center justify-between gap-1.5 border-t border-[var(--border-subtle)]/70">
+          <div className="flex items-baseline gap-1 min-w-0">
+            <span className="inline-flex items-center rounded-lg bg-[var(--pr-price-bg)] px-2 py-1 text-xs sm:text-sm font-black text-[var(--pr-price-text)] tabular-nums shrink-0">
+              {isFree ? "Free" : formatBDT(pricing.lowestEffectivePrice)}
             </span>
             {!isFree && pricing.officialPrice > pricing.lowestEffectivePrice && (
-              <span className="text-[10px] sm:text-[11px] text-[var(--text-muted)] line-through tabular-nums truncate">
+              <span className="text-[10px] text-[var(--text-muted)] line-through tabular-nums truncate">
                 {formatBDT(pricing.officialPrice)}
               </span>
             )}
@@ -540,7 +550,7 @@ function CourseSliderCard({ course }: { course: Course }) {
           <Link
             href={`/courses/${course.slug}`}
             draggable={false}
-            className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-2.5 sm:px-3 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-700 transition shrink-0 shadow-sm shadow-emerald-600/20"
+            className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-700 transition shrink-0 shadow-sm shadow-emerald-600/20"
           >
             <span>অফার</span>
             <ArrowRight className="h-3 w-3" />
@@ -587,8 +597,8 @@ function ClassSliderPanel({
       ? sortedCourses
       : sortedCourses.filter((c) => classifyCourseTier(c) === tierTab);
 
-  // Seamless continuous train-like marquee when 3+ cards exist
-  const shouldLoop = visibleCourses.length >= 3;
+  // Only run seamless infinite train-loop when 5+ cards exist (prevents Class 6-8 / SSC 27 duplication!)
+  const shouldLoop = visibleCourses.length >= 5;
   const displayCourses = shouldLoop
     ? [...visibleCourses, ...visibleCourses]
     : visibleCourses;
@@ -720,18 +730,18 @@ function ClassSliderPanel({
         )}
       </div>
 
-      {/* Optional Integrated Sub-Controls (Class 9/10 toggle + Bundle/Cycle/Single tabs) */}
+      {/* Optional Integrated Sub-Controls (Clean flex-wrap so NOTHING clips on 360px phones) */}
       {(extraControls || (showTierTabs && (fullCount > 0 || comboCount > 0) && singleCount + comboCount > 0)) && (
-        <div className="relative z-10 flex items-center gap-2 overflow-x-auto rc-no-scrollbar pb-3 mb-1">
+        <div className="relative z-10 flex flex-wrap items-center gap-1.5 sm:gap-2 pb-3 mb-1">
           {extraControls}
           {showTierTabs && (
-            <div className="inline-flex items-center gap-1.5 shrink-0">
+            <div className="flex flex-wrap items-center gap-1.5">
               {(
                 [
-                  { id: "all", label: `সব (${sortedCourses.length})`, count: sortedCourses.length },
-                  { id: "full", label: `ফুল বান্ডেল (${fullCount})`, count: fullCount },
-                  { id: "combo", label: `কম্বো ও সাইকেল (${comboCount})`, count: comboCount },
-                  { id: "single", label: `একক সাবজেক্ট (${singleCount})`, count: singleCount },
+                  { id: "all", label: `All (${sortedCourses.length})`, count: sortedCourses.length },
+                  { id: "full", label: `Full Bundle (${fullCount})`, count: fullCount },
+                  { id: "combo", label: `Combo / Cycle (${comboCount})`, count: comboCount },
+                  { id: "single", label: `Single (${singleCount})`, count: singleCount },
                 ] as const
               )
                 .filter((t) => t.id === "all" || t.count > 0)
@@ -742,7 +752,7 @@ function ClassSliderPanel({
                       key={tab.id}
                       type="button"
                       onClick={() => setTierTab(tab.id)}
-                      className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-extrabold transition cursor-pointer ${
+                      className={`rounded-full px-2.5 sm:px-3 py-1 text-[11px] font-extrabold transition cursor-pointer ${
                         active
                           ? "bg-[#1d4ed8] text-white shadow-sm shadow-blue-600/25"
                           : "border border-[var(--border-subtle)] bg-[var(--bg-soft)] text-[var(--text-secondary)] hover:border-[#1d4ed8]"
@@ -757,41 +767,48 @@ function ClassSliderPanel({
         </div>
       )}
 
-      {/* Continuous Smooth Train-Like Horizontal Track */}
-      <div className="relative z-10 -mx-1 px-1">
-        {/* Subtle left/right fade masks on desktop */}
-        {shouldLoop && (
-          <>
-            <div className="pointer-events-none hidden sm:block absolute left-0 top-0 bottom-2 w-8 z-20 bg-gradient-to-r from-[var(--bg-card)] to-transparent" />
-            <div className="pointer-events-none hidden sm:block absolute right-0 top-0 bottom-2 w-10 z-20 bg-gradient-to-l from-[var(--bg-card)] to-transparent" />
-          </>
-        )}
+      {/* Clean Responsive Grid for <=4 cards (Zero duplicates!) OR Smooth Train Track for 5+ cards */}
+      {shouldLoop ? (
+        <div className="relative z-10 -mx-1 px-1">
+          <div className="pointer-events-none hidden sm:block absolute left-0 top-0 bottom-2 w-8 z-20 bg-gradient-to-r from-[var(--bg-card)] to-transparent" />
+          <div className="pointer-events-none hidden sm:block absolute right-0 top-0 bottom-2 w-10 z-20 bg-gradient-to-l from-[var(--bg-card)] to-transparent" />
+          <div
+            ref={scrollerRef}
+            className="flex gap-3 sm:gap-4 overflow-x-auto pb-2 rc-no-scrollbar"
+          >
+            {displayCourses.map((course, idx) => (
+              <CourseSliderCard
+                key={`${course.id}-${idx}`}
+                course={course}
+              />
+            ))}
+          </div>
+        </div>
+      ) : (
         <div
-          ref={scrollerRef}
-          className="flex gap-3.5 sm:gap-4 overflow-x-auto pb-2 rc-no-scrollbar"
+          className={`relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 ${
+            visibleCourses.length >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2 max-w-3xl"
+          }`}
         >
-          {displayCourses.map((course, idx) => (
-            <CourseSliderCard
-              key={`${course.id}-${idx}`}
-              course={course}
-            />
+          {visibleCourses.map((course) => (
+            <CourseSliderCard key={course.id} course={course} fluid />
           ))}
         </div>
-      </div>
+      )}
     </div>
   );
 }
 
 const HOME_SUBJECT_FILTERS = [
-  { id: "all", label: "সব বিষয়" },
-  { id: "bundle", label: "ফুল বান্ডেল ও কম্বো" },
-  { id: "physics", label: "পদার্থবিজ্ঞান (Physics)" },
-  { id: "chemistry", label: "রসায়ন (Chemistry)" },
-  { id: "math", label: "গণিত (Math)" },
-  { id: "biology", label: "জীববিজ্ঞান (Biology)" },
-  { id: "ebi", label: "বাংলা · ইংরেজি · ICT" },
-  { id: "arts", label: "মানবিক (Arts)" },
-  { id: "commerce", label: "ব্যবসায় শিক্ষা (Commerce)" },
+  { id: "all", label: "All Subjects" },
+  { id: "bundle", label: "Full Bundles" },
+  { id: "physics", label: "Physics" },
+  { id: "chemistry", label: "Chemistry" },
+  { id: "math", label: "Math" },
+  { id: "biology", label: "Biology" },
+  { id: "ebi", label: "Bangla · Eng · ICT" },
+  { id: "arts", label: "Arts" },
+  { id: "commerce", label: "Commerce" },
 ] as const;
 
 function matchesHomeSubject(course: Course, subject: string): boolean {
@@ -944,11 +961,11 @@ export function PremiumShowcaseSection({
           </Link>
         </div>
 
-        {/* Sleek Mobile-First Horizontal Scrollable Subject Filter Bar */}
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur-md p-2.5 sm:p-3.5 shadow-sm">
-          <div className="flex items-center gap-2 overflow-x-auto rc-no-scrollbar sm:flex-wrap">
-            <span className="shrink-0 text-[11px] font-black uppercase tracking-wider text-[var(--text-muted)] pl-1 pr-0.5">
-              বিষয়:
+        {/* Clean Responsive Subject Filter Bar (No clipping on 360px phones!) */}
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur-md p-3 sm:p-3.5 shadow-sm">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span className="text-[11px] font-black uppercase tracking-wider text-[var(--text-muted)] mr-1">
+              Filter:
             </span>
             {HOME_SUBJECT_FILTERS.map((sub) => {
               const active = subjectFilter === sub.id;
@@ -957,7 +974,7 @@ export function PremiumShowcaseSection({
                   key={sub.id}
                   type="button"
                   onClick={() => setSubjectFilter(sub.id)}
-                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
+                  className={`rounded-full px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-extrabold transition cursor-pointer ${
                     active
                       ? "bg-gradient-to-r from-[#1d4ed8] to-[#0ea5e9] text-white shadow-md shadow-blue-600/25"
                       : "border border-[var(--border-subtle)] bg-[var(--bg-soft)] text-[var(--text-secondary)] hover:border-[#1d4ed8] hover:text-[var(--text-primary)]"
@@ -968,18 +985,18 @@ export function PremiumShowcaseSection({
               );
             })}
             {subjectFilter !== "all" && (
-              <span className="shrink-0 sm:ml-auto rounded-full bg-emerald-500/12 px-2.5 py-1 text-[11px] font-extrabold text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">
-                {totalMatched}টি কোর্স
+              <span className="ml-auto rounded-full bg-emerald-500/12 px-2.5 py-1 text-[11px] font-extrabold text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">
+                {totalMatched} courses
               </span>
             )}
           </div>
         </div>
 
-        {/* 01 Class 6 - 8 Slider Panel */}
+        {/* 01 Class 6 - 8 Panel (Clean 3-card Grid, Zero Duplication!) */}
         <ClassSliderPanel
           sectionNumber="01"
-          title="ক্লাস ৬ - ক্লাস ৮"
-          subtitle="ফুল ইয়ার একাডেমিক কোর্স ২০২৭"
+          title="Class 6 – Class 8"
+          subtitle="Full Year Academic Courses 2027"
           courses={class68}
           viewAllHref="/courses?category=class-6-8"
           accentClass="from-sky-500/10 via-transparent to-indigo-500/10"
@@ -989,8 +1006,8 @@ export function PremiumShowcaseSection({
         {/* 02 Class 9 - 10 Slider Panel with integrated Class 9/10 & Tier tabs */}
         <ClassSliderPanel
           sectionNumber="02"
-          title="ক্লাস ৯ - ক্লাস ১০"
-          subtitle="ফুল বান্ডেল আগে · তারপর কম্বো ও একক সাবজেক্ট"
+          title="Class 9 – Class 10"
+          subtitle="Full Bundles first · then Combos & Individual Subjects"
           courses={class910Courses}
           viewAllHref={
             class910Filter === "10"
@@ -1001,19 +1018,19 @@ export function PremiumShowcaseSection({
           badgeTone="bg-indigo-500/15 text-indigo-700 [html[data-theme='dark']_&]:text-indigo-300"
           showTierTabs
           extraControls={
-            <div className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-soft)] p-0.5 shrink-0">
+            <div className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-soft)] p-0.5">
               {(
                 [
-                  { id: "all", label: "৯ ও ১০" },
-                  { id: "10", label: `ক্লাস ১০ (${class10.length})` },
-                  { id: "9", label: `ক্লাস ৯ (${class9.length})` },
+                  { id: "all", label: "Class 9–10" },
+                  { id: "10", label: `Class 10 (${class10.length})` },
+                  { id: "9", label: `Class 9 (${class9.length})` },
                 ] as const
               ).map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => setClass910Filter(tab.id)}
-                  className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-extrabold transition cursor-pointer ${
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-extrabold transition cursor-pointer ${
                     class910Filter === tab.id
                       ? "bg-[var(--text-primary)] text-[var(--bg-page)] shadow-sm"
                       : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -1029,8 +1046,8 @@ export function PremiumShowcaseSection({
         {/* 03 SSC 27 Full-Width Separate Panel */}
         <ClassSliderPanel
           sectionNumber="03"
-          title="এসএসসি প্রিমিয়াম কোর্স (SSC 27)"
-          subtitle="সায়েন্স, আর্টস ও কমার্স মাস্টার কোর্স"
+          title="SSC 27 Master Course"
+          subtitle="Science, Arts & Commerce Full Syllabus"
           courses={ssc27}
           viewAllHref="/courses?category=ssc-27"
           accentClass="from-emerald-500/12 via-transparent to-teal-500/10"
@@ -1040,8 +1057,8 @@ export function PremiumShowcaseSection({
         {/* 04 HSC 28 Full-Width Separate Panel with Bundle / Cycle / Single Subject Tabs */}
         <ClassSliderPanel
           sectionNumber="04"
-          title="এইচ এস সি প্রিমিয়াম কোর্স (HSC 28)"
-          subtitle="PCMB + EBI ফুল বান্ডেল আগে · তারপর সাইকেল ও একক সাবজেক্ট"
+          title="HSC 28 Academic"
+          subtitle="PCMB + EBI Full Bundles first · then Cycles & Single Subjects"
           courses={hsc28}
           viewAllHref="/courses?category=hsc-28"
           accentClass="from-amber-500/12 via-transparent to-rose-500/10"
