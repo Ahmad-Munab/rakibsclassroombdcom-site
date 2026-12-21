@@ -49,13 +49,24 @@ export const metadata: Metadata = {
     title:
       "Rakib's Classroom Promo Code (RCSAVE) | ক্লাস ৬–১০, SSC 27 ও HSC 28 কোর্স ও ডিসকাউন্ট",
     description:
-      "সরাসরি ব্রাউজার ডিসকাউন্ট লিংক (Code: RCSAVE), Ex-ACS ৳৫০০ ছাড়ের গাইড, বুক স্টোর এবং ২৪/৭ WhatsApp ভর্তি সাপোর্ট।",
+      "সরাসরি ব্রাউজার ডিসকাউন্ট লিংক (Code: RCSAVE), EARLYBIRD + Ex-ACS ছাড়ের গাইড, ৫০%+৫০% কিস্তি, বুক স্টোর এবং ২৪/৭ WhatsApp ভর্তি সাপোর্ট।",
+    images: [
+      {
+        url: "https://cdn.rakibsclassroom.com/media/1779645739472-cropped-image.webp",
+        width: 1200,
+        height: 630,
+        alt: "Rakib's Classroom × ACS Official Partner Portal (Promo Code: RCSAVE)",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Rakib's Classroom Promo Code (RCSAVE) | অফিশিয়াল পার্টনার",
     description:
       "ক্লাস ৬–১০, SSC 27 ও HSC 28 কোর্স ও বইয়ে ইনস্ট্যান্ট পার্টনার ডিসকাউন্ট ও গাইডলাইন।",
+    images: [
+      "https://cdn.rakibsclassroom.com/media/1779645739472-cropped-image.webp",
+    ],
   },
   robots: {
     index: true,
@@ -65,6 +76,7 @@ export const metadata: Metadata = {
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
   verification: {
@@ -98,6 +110,50 @@ export default function RootLayout({
       className={`${hindSiliguri.variable} ${plusJakarta.variable} h-full antialiased`}
     >
       <head>
+        <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLMs.txt AI Index" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://www.rakibsclassroombd.com/#organization",
+                  name: "Rakib's Classroom BD (Official Partner — RCSAVE)",
+                  url: "https://www.rakibsclassroombd.com",
+                  logo: {
+                    "@type": "ImageObject",
+                    url: "https://cdn.rakibsclassroom.com/media/1779645739472-cropped-image.webp",
+                  },
+                  sameAs: ["https://rakibsclassroom.com/a/RCSAVE"],
+                  contactPoint: {
+                    "@type": "ContactPoint",
+                    telephone: "+8801746508695",
+                    contactType: "customer support",
+                    availableLanguage: ["Bengali", "English"],
+                  },
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://www.rakibsclassroombd.com/#website",
+                  url: "https://www.rakibsclassroombd.com",
+                  name: "Rakib's Classroom BD (RCSAVE)",
+                  inLanguage: "bn-BD",
+                  publisher: {
+                    "@id": "https://www.rakibsclassroombd.com/#organization",
+                  },
+                  potentialAction: {
+                    "@type": "SearchAction",
+                    target:
+                      "https://www.rakibsclassroombd.com/courses?q={search_term_string}",
+                    "query-input": "required name=search_term_string",
+                  },
+                },
+              ],
+            }),
+          }}
+        />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="rc-shell min-h-full flex flex-col selection:bg-[#0097fe]/30 selection:text-white">
