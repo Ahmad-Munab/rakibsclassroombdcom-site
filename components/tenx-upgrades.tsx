@@ -81,7 +81,9 @@ export function SmartCourseWizard({
             return true;
           });
 
-    const pool = filtered.length > 0 ? filtered : byClass;
+    const pool = [...(filtered.length > 0 ? filtered : byClass)].sort(
+      (a, b) => (b.discountedPrice || 0) - (a.discountedPrice || 0)
+    );
     return pool.slice(0, 3);
   }, [allCourses, categoryMap, selectedClass, selectedGoal]);
 
@@ -110,13 +112,13 @@ export function SmartCourseWizard({
             <p className="text-[11px] font-black uppercase tracking-wider text-[var(--text-muted)] mb-2.5">
               ধাপ ১ — তোমার ক্লাস / ব্যাচ
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex overflow-x-auto rc-no-scrollbar sm:flex-wrap gap-2">
               {CLASS_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => setSelectedClass(opt.id)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-extrabold transition cursor-pointer ${
+                  className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-extrabold transition cursor-pointer ${
                     selectedClass === opt.id
                       ? "bg-[#1d4ed8] text-white shadow-md shadow-blue-600/20"
                       : "bg-[var(--bg-soft)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -132,13 +134,13 @@ export function SmartCourseWizard({
             <p className="text-[11px] font-black uppercase tracking-wider text-[var(--text-muted)] mb-2.5">
               ধাপ ২ — বিভাগ / পছন্দ
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex overflow-x-auto rc-no-scrollbar sm:flex-wrap gap-2">
               {GOAL_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => setSelectedGoal(opt.id)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-extrabold transition cursor-pointer ${
+                  className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-extrabold transition cursor-pointer ${
                     selectedGoal === opt.id
                       ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
                       : "bg-[var(--bg-soft)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"

@@ -172,15 +172,25 @@ html[data-theme="light"] .rc-navbar--scrolled {
 .rc-course-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.06);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.28s ease;
 }
 
 .rc-course-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(9, 68, 223, 0.28);
-  box-shadow: 0 20px 44px -12px rgba(9, 68, 223, 0.16);
+  transform: translateY(-5px);
+  border-color: rgba(9, 68, 223, 0.32);
+  box-shadow: 0 20px 44px -12px rgba(9, 68, 223, 0.18);
+}
+
+.rc-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.rc-no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 html[data-theme="dark"] .rc-course-card:hover {

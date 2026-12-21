@@ -415,14 +415,72 @@ interface PremiumShowcaseSectionProps {
   categories: CategoryWithCourses[];
 }
 
+type CourseTier = "full" | "combo" | "single";
+
+function classifyCourseTier(course: Course): CourseTier {
+  const hay = `${course.slug} ${course.title} ${course.badge || ""}`.toLowerCase();
+  if (
+    hay.includes("full") ||
+    hay.includes("pcmb-ebi") ||
+    hay.includes("pcmb-full") ||
+    hay.includes("all-cycles") ||
+    hay.includes("smc27") ||
+    hay.includes("master") ||
+    hay.includes("মাস্টার") ||
+    hay.includes("class6") ||
+    hay.includes("class-6") ||
+    hay.includes("class7") ||
+    hay.includes("class-7") ||
+    hay.includes("class8") ||
+    hay.includes("class-8") ||
+    hay.includes("৬ষ্ঠ") ||
+    hay.includes("৭ম") ||
+    hay.includes("৮ম")
+  ) {
+    return "full";
+  }
+  if (
+    hay.includes("combo") ||
+    hay.includes("bundle") ||
+    hay.includes("বান্ডেল") ||
+    hay.includes("pcmmb") ||
+    hay.includes("compulsory") ||
+    hay.includes("1st-year") ||
+    hay.includes("2nd-year") ||
+    hay.includes("group") ||
+    hay.includes("গ্রুপ") ||
+    hay.includes("paper") ||
+    hay.includes("cycle") ||
+    hay.includes("সাইকেল")
+  ) {
+    return "combo";
+  }
+  return "single";
+}
+
+function sortCoursesBundleFirst(courses: Course[]): Course[] {
+  const rank: Record<CourseTier, number> = { full: 0, combo: 1, single: 2 };
+  return [...courses].sort((a, b) => {
+    const ta = rank[classifyCourseTier(a)];
+    const tb = rank[classifyCourseTier(b)];
+    if (ta !== tb) return ta - tb;
+    return (b.discountedPrice || 0) - (a.discountedPrice || 0);
+  });
+}
+
 function CourseSliderCard({ course }: { course: Course }) {
   const isFree = course.discountedPrice <= 0;
   const pricing = getStackedPriceBreakdown(course);
+  const tier = classifyCourseTier(course);
+  const badgeLabel =
+    course.badge ||
+    (tier === "full" ? "★ FULL BUNDLE" : tier === "combo" ? "COMBO / CYCLE" : "SUBJECT");
 
   return (
-    <article className="rc-course-card group w-[78vw] max-w-[280px] sm:w-[285px] shrink-0 snap-start rounded-[1.35rem] overflow-hidden flex flex-col">
+    <article className="rc-course-card group w-[72vw] max-w-[268px] sm:w-[278px] shrink-0 rounded-[1.35rem] overflow-hidden flex flex-col select-none">
       <Link
         href={`/courses/${course.slug}`}
+        draggable={false}
         className="relative aspect-video bg-[var(--bg-soft)] overflow-hidden block"
       >
         {course.thumbnailUrl && (
@@ -431,25 +489,33 @@ function CourseSliderCard({ course }: { course: Course }) {
             src={course.thumbnailUrl}
             alt={course.title}
             loading="lazy"
+            draggable={false}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           />
         )}
-        {course.badge && (
-          <span className="absolute top-2.5 left-2.5 rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-black shadow">
-            {course.badge}
-          </span>
-        )}
+        <span
+          className={`absolute top-2 left-2 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shadow-sm backdrop-blur-md ${
+            tier === "full"
+              ? "bg-amber-400 text-slate-950"
+              : tier === "combo"
+                ? "bg-slate-950/80 text-sky-300 border border-sky-400/30"
+                : "bg-slate-950/75 text-white/90 border border-white/15"
+          }`}
+        >
+          {badgeLabel}
+        </span>
         {!isFree && pricing.totalExtraSavings > 0 && (
-          <span className="absolute bottom-2 left-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-3 py-1 text-xs font-black text-white shadow-lg shadow-emerald-700/30">
-            ৳{pricing.totalExtraSavings.toLocaleString("en-US")} ছাড়!
+          <span className="absolute bottom-2 left-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 px-2.5 py-0.5 text-[11px] font-black text-white shadow-md shadow-emerald-700/30">
+            🔥 ৳{pricing.totalExtraSavings.toLocaleString("en-US")} ছাড়
           </span>
         )}
       </Link>
 
-      <div className="p-4 flex flex-col flex-1">
+      <div className="p-3.5 sm:p-4 flex flex-col flex-1">
         <Link
           href={`/courses/${course.slug}`}
-          className="text-sm font-bold text-[var(--text-primary)] line-clamp-2 group-hover:text-[var(--rc-blue)] transition-colors leading-snug"
+          draggable={false}
+          className="text-[13px] sm:text-sm font-extrabold text-[var(--text-primary)] line-clamp-2 group-hover:text-[var(--rc-blue)] transition-colors leading-snug"
         >
           {course.title}
         </Link>
@@ -459,13 +525,13 @@ function CourseSliderCard({ course }: { course: Course }) {
           </p>
         )}
 
-        <div className="mt-auto pt-4 flex items-center justify-between gap-2">
-          <div>
-            <span className="inline-flex items-center rounded-xl bg-[var(--pr-price-bg)] px-3 py-1 text-sm font-black text-[var(--pr-price-text)] tabular-nums">
+        <div className="mt-auto pt-3 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)]/70">
+          <div className="flex items-baseline gap-1.5 min-w-0">
+            <span className="inline-flex items-center rounded-lg bg-[var(--pr-price-bg)] px-2.5 py-1 text-xs sm:text-sm font-black text-[var(--pr-price-text)] tabular-nums">
               {isFree ? "ফ্রি" : formatBDT(pricing.lowestEffectivePrice)}
             </span>
             {!isFree && pricing.officialPrice > pricing.lowestEffectivePrice && (
-              <span className="ml-1.5 text-[11px] text-[var(--text-muted)] line-through tabular-nums">
+              <span className="text-[10px] sm:text-[11px] text-[var(--text-muted)] line-through tabular-nums truncate">
                 {formatBDT(pricing.officialPrice)}
               </span>
             )}
@@ -473,9 +539,10 @@ function CourseSliderCard({ course }: { course: Course }) {
 
           <Link
             href={`/courses/${course.slug}`}
-            className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-700 transition"
+            draggable={false}
+            className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-2.5 sm:px-3 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-700 transition shrink-0 shadow-sm shadow-emerald-600/20"
           >
-            <span>অফার দেখুন</span>
+            <span>অফার</span>
             <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
@@ -490,90 +557,154 @@ function ClassSliderPanel({
   subtitle,
   courses,
   viewAllHref,
-  compact = false,
+  accentClass = "from-blue-500/10 via-transparent to-emerald-500/10",
+  badgeTone = "bg-amber-400/20 text-amber-700 [html[data-theme='dark']_&]:text-amber-300",
+  extraControls,
+  showTierTabs = false,
 }: {
   sectionNumber: string;
   title: string;
   subtitle: string;
   courses: Course[];
   viewAllHref: string;
-  compact?: boolean;
+  accentClass?: string;
+  badgeTone?: string;
+  extraControls?: React.ReactNode;
+  showTierTabs?: boolean;
 }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [tierTab, setTierTab] = useState<"all" | CourseTier>("all");
+
+  const sortedCourses = sortCoursesBundleFirst(courses);
+  const fullCount = sortedCourses.filter((c) => classifyCourseTier(c) === "full").length;
+  const comboCount = sortedCourses.filter((c) => classifyCourseTier(c) === "combo").length;
+  const singleCount = sortedCourses.filter((c) => classifyCourseTier(c) === "single").length;
+
+  const visibleCourses =
+    tierTab === "all"
+      ? sortedCourses
+      : sortedCourses.filter((c) => classifyCourseTier(c) === tierTab);
+
+  // Seamless continuous train-like marquee when 3+ cards exist
+  const shouldLoop = visibleCourses.length >= 3;
+  const displayCourses = shouldLoop
+    ? [...visibleCourses, ...visibleCourses]
+    : visibleCourses;
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (el) el.scrollLeft = 0;
+  }, [tierTab, courses.length]);
+
+  useEffect(() => {
+    if (!shouldLoop) return;
+    let rafId = 0;
+    let carry = 0;
+    const speedPxPerFrame = 0.55; // Silky slow train-like continuous glide
+
+    const step = () => {
+      const el = scrollerRef.current;
+      if (el && !pausedRef.current) {
+        const halfWidth = el.scrollWidth / 2;
+        if (halfWidth > el.clientWidth) {
+          carry += speedPxPerFrame;
+          if (carry >= 1) {
+            const move = Math.floor(carry);
+            carry -= move;
+            el.scrollLeft += move;
+            if (el.scrollLeft >= halfWidth) {
+              el.scrollLeft -= halfWidth;
+            }
+          }
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [shouldLoop, tierTab, visibleCourses.length]);
+
+  const pauseTemporarily = (ms = 2600) => {
+    pausedRef.current = true;
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => {
+      pausedRef.current = false;
+    }, ms);
+  };
 
   const slide = (dir: -1 | 1) => {
     const el = scrollerRef.current;
     if (!el) return;
-    const step = el.clientWidth < 640 ? 280 : compact ? 310 : 600;
-    if (dir === 1 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 24) {
-      el.scrollTo({ left: 0, behavior: "smooth" });
-    } else if (dir === -1 && el.scrollLeft <= 10) {
-      el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+    pauseTemporarily(3200);
+    const step = el.clientWidth < 640 ? 270 : 560;
+    const halfWidth = shouldLoop ? el.scrollWidth / 2 : el.scrollWidth;
+    if (dir === -1 && el.scrollLeft <= 12 && shouldLoop) {
+      el.scrollLeft = halfWidth - step;
     } else {
       el.scrollBy({ left: dir * step, behavior: "smooth" });
     }
   };
 
-  useEffect(() => {
-    if (paused || courses.length <= 2) return;
-    const timer = setInterval(() => {
-      const el = scrollerRef.current;
-      if (!el) return;
-      if (el.scrollWidth <= el.clientWidth + 16) return;
-      const step = el.clientWidth < 640 ? 280 : 305;
-      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 24) {
-        el.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        el.scrollBy({ left: step, behavior: "smooth" });
-      }
-    }, 3600);
-    return () => clearInterval(timer);
-  }, [paused, courses.length]);
-
   if (courses.length === 0) return null;
 
   return (
     <div
-      className="rounded-[1.75rem] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 sm:p-6 shadow-sm flex flex-col transition-shadow hover:shadow-md"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onTouchStart={() => setPaused(true)}
-      onTouchEnd={() => setTimeout(() => setPaused(false), 4000)}
+      className="relative overflow-hidden rounded-[1.5rem] sm:rounded-[1.85rem] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 sm:p-6 shadow-[0_8px_32px_-12px_rgba(15,23,42,0.08)] flex flex-col"
+      onMouseEnter={() => {
+        pausedRef.current = true;
+      }}
+      onMouseLeave={() => {
+        pausedRef.current = false;
+      }}
+      onTouchStart={() => {
+        pausedRef.current = true;
+        if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+      }}
+      onTouchEnd={() => pauseTemporarily(2800)}
     >
-      {/* Header Row matching rakibsclassroom.com classwise panel */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-6 min-w-7 items-center justify-center rounded-lg bg-amber-400/20 px-1.5 text-[11px] font-black text-amber-600 [html[data-theme='dark']_&]:text-amber-300">
+      {/* Subtle top-edge ambient tint */}
+      <div
+        className={`pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-r ${accentClass} opacity-75`}
+      />
+
+      {/* Header Row */}
+      <div className="relative z-10 flex flex-wrap items-start sm:items-center justify-between gap-2.5 mb-3.5">
+        <div className="space-y-1 min-w-0">
+          <div className="flex items-center gap-2">
+            <span
+              className={`inline-flex h-6 min-w-7 items-center justify-center rounded-lg px-1.5 text-[11px] font-black ${badgeTone}`}
+            >
               {sectionNumber}
             </span>
-            <h3 className="text-base sm:text-lg font-extrabold text-[var(--text-primary)]">
+            <h3 className="text-base sm:text-xl font-black text-[var(--text-primary)] tracking-tight truncate">
               {title}
             </h3>
-          </div>
-          <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-            <span>{subtitle}</span>
-            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--bg-soft)] px-1.5 text-[10px] font-bold text-[var(--text-primary)]">
-              {courses.length}
+            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--bg-soft)] border border-[var(--border-subtle)] px-2 text-[10px] font-extrabold text-[var(--text-primary)]">
+              {visibleCourses.length}
             </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+            <span>{subtitle}</span>
             <Link
               href={viewAllHref}
-              className="rounded-full bg-[var(--pr-price-bg)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--pr-price-text)] hover:opacity-80 transition"
+              className="rounded-full bg-[var(--pr-price-bg)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--pr-price-text)] hover:opacity-80 transition"
             >
               সব দেখো →
             </Link>
           </div>
         </div>
 
-        {/* Horizontal Slider Prev / Next Arrows */}
-        {courses.length > (compact ? 2 : 3) && (
-          <div className="flex items-center gap-1.5">
+        {/* Manual Prev / Next Arrows */}
+        {visibleCourses.length > 2 && (
+          <div className="hidden sm:flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => slide(-1)}
               aria-label={`Previous ${title}`}
-              className="h-8 w-8 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-soft)] flex items-center justify-center text-[var(--text-primary)] transition hover:border-[var(--rc-blue)] cursor-pointer"
+              className="h-8 w-8 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 flex items-center justify-center text-[var(--text-primary)] shadow-sm transition hover:border-[var(--rc-blue)] hover:text-[var(--rc-blue)] cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -581,7 +712,7 @@ function ClassSliderPanel({
               type="button"
               onClick={() => slide(1)}
               aria-label={`Next ${title}`}
-              className="h-8 w-8 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-soft)] flex items-center justify-center text-[var(--text-primary)] transition hover:border-[var(--rc-blue)] cursor-pointer"
+              className="h-8 w-8 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 flex items-center justify-center text-[var(--text-primary)] shadow-sm transition hover:border-[var(--rc-blue)] hover:text-[var(--rc-blue)] cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -589,14 +720,63 @@ function ClassSliderPanel({
         )}
       </div>
 
-      {/* Horizontal Snap Slider */}
-      <div
-        ref={scrollerRef}
-        className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {courses.map((course) => (
-          <CourseSliderCard key={course.id} course={course} />
-        ))}
+      {/* Optional Integrated Sub-Controls (Class 9/10 toggle + Bundle/Cycle/Single tabs) */}
+      {(extraControls || (showTierTabs && (fullCount > 0 || comboCount > 0) && singleCount + comboCount > 0)) && (
+        <div className="relative z-10 flex items-center gap-2 overflow-x-auto rc-no-scrollbar pb-3 mb-1">
+          {extraControls}
+          {showTierTabs && (
+            <div className="inline-flex items-center gap-1.5 shrink-0">
+              {(
+                [
+                  { id: "all", label: `সব (${sortedCourses.length})`, count: sortedCourses.length },
+                  { id: "full", label: `ফুল বান্ডেল (${fullCount})`, count: fullCount },
+                  { id: "combo", label: `কম্বো ও সাইকেল (${comboCount})`, count: comboCount },
+                  { id: "single", label: `একক সাবজেক্ট (${singleCount})`, count: singleCount },
+                ] as const
+              )
+                .filter((t) => t.id === "all" || t.count > 0)
+                .map((tab) => {
+                  const active = tierTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setTierTab(tab.id)}
+                      className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-extrabold transition cursor-pointer ${
+                        active
+                          ? "bg-[#1d4ed8] text-white shadow-sm shadow-blue-600/25"
+                          : "border border-[var(--border-subtle)] bg-[var(--bg-soft)] text-[var(--text-secondary)] hover:border-[#1d4ed8]"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Continuous Smooth Train-Like Horizontal Track */}
+      <div className="relative z-10 -mx-1 px-1">
+        {/* Subtle left/right fade masks on desktop */}
+        {shouldLoop && (
+          <>
+            <div className="pointer-events-none hidden sm:block absolute left-0 top-0 bottom-2 w-8 z-20 bg-gradient-to-r from-[var(--bg-card)] to-transparent" />
+            <div className="pointer-events-none hidden sm:block absolute right-0 top-0 bottom-2 w-10 z-20 bg-gradient-to-l from-[var(--bg-card)] to-transparent" />
+          </>
+        )}
+        <div
+          ref={scrollerRef}
+          className="flex gap-3.5 sm:gap-4 overflow-x-auto pb-2 rc-no-scrollbar"
+        >
+          {displayCourses.map((course, idx) => (
+            <CourseSliderCard
+              key={`${course.id}-${idx}`}
+              course={course}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -736,61 +916,63 @@ export function PremiumShowcaseSection({
       ? class9
       : class910Filter === "10"
         ? class10
-        : [...class9.slice(0, 8), ...class10.slice(0, 8)];
+        : [...class10, ...class9];
 
   const totalMatched =
     class68.length + class9.length + class10.length + ssc27.length + hsc28.length;
 
   return (
-    <section id="premium-courses" className="py-10 px-3 sm:px-5 lg:px-6">
+    <section id="premium-courses" className="py-8 sm:py-10 px-2.5 sm:px-5 lg:px-6">
       <div className="mx-auto max-w-[1400px] space-y-5">
         {/* Section Heading */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-1">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 px-1">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/12 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-600 [html[data-theme='dark']_&]:text-amber-300 mb-2">
               <Sparkles className="h-3 w-3" />
               প্রিমিয়াম কোর্সসমূহ
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
+            <h2 className="text-xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight">
               ক্লাস ও বিষয় অনুযায়ী আলাদা কোর্স স্লাইডার
             </h2>
           </div>
           <Link
             href="/courses"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--rc-blue)] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--rc-blue)] hover:underline"
           >
             <span>সকল ৯৬টি কোর্স দেখুন</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        {/* Homepage Subject-Wise Filter Bar */}
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-muted)] mr-1">
-            বিষয় ফিল্টার:
-          </span>
-          {HOME_SUBJECT_FILTERS.map((sub) => {
-            const active = subjectFilter === sub.id;
-            return (
-              <button
-                key={sub.id}
-                type="button"
-                onClick={() => setSubjectFilter(sub.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
-                  active
-                    ? "bg-[#1d4ed8] text-white shadow-md shadow-blue-600/20"
-                    : "border border-[var(--border-subtle)] bg-[var(--bg-soft)] text-[var(--text-secondary)] hover:border-[#1d4ed8] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                {sub.label}
-              </button>
-            );
-          })}
-          {subjectFilter !== "all" && (
-            <span className="ml-auto text-xs font-bold text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">
-              {totalMatched}টি কোর্স পাওয়া গেছে
+        {/* Sleek Mobile-First Horizontal Scrollable Subject Filter Bar */}
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur-md p-2.5 sm:p-3.5 shadow-sm">
+          <div className="flex items-center gap-2 overflow-x-auto rc-no-scrollbar sm:flex-wrap">
+            <span className="shrink-0 text-[11px] font-black uppercase tracking-wider text-[var(--text-muted)] pl-1 pr-0.5">
+              বিষয়:
             </span>
-          )}
+            {HOME_SUBJECT_FILTERS.map((sub) => {
+              const active = subjectFilter === sub.id;
+              return (
+                <button
+                  key={sub.id}
+                  type="button"
+                  onClick={() => setSubjectFilter(sub.id)}
+                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
+                    active
+                      ? "bg-gradient-to-r from-[#1d4ed8] to-[#0ea5e9] text-white shadow-md shadow-blue-600/25"
+                      : "border border-[var(--border-subtle)] bg-[var(--bg-soft)] text-[var(--text-secondary)] hover:border-[#1d4ed8] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {sub.label}
+                </button>
+              );
+            })}
+            {subjectFilter !== "all" && (
+              <span className="shrink-0 sm:ml-auto rounded-full bg-emerald-500/12 px-2.5 py-1 text-[11px] font-extrabold text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">
+                {totalMatched}টি কোর্স
+              </span>
+            )}
+          </div>
         </div>
 
         {/* 01 Class 6 - 8 Slider Panel */}
@@ -800,61 +982,71 @@ export function PremiumShowcaseSection({
           subtitle="ফুল ইয়ার একাডেমিক কোর্স ২০২৭"
           courses={class68}
           viewAllHref="/courses?category=class-6-8"
+          accentClass="from-sky-500/10 via-transparent to-indigo-500/10"
+          badgeTone="bg-sky-500/15 text-sky-700 [html[data-theme='dark']_&]:text-sky-300"
         />
 
-        {/* 02 Class 9 - 10 Slider Panel with quick Class 9 / Class 10 toggle */}
-        <div className="space-y-2.5">
-          <div className="flex items-center gap-2 px-1">
-            {(
-              [
-                { id: "all", label: "ক্লাস ৯ ও ১০ (সব)" },
-                { id: "9", label: `শুধু ক্লাস ৯ (${class9.length})` },
-                { id: "10", label: `শুধু ক্লাস ১০ (${class10.length})` },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setClass910Filter(tab.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
-                  class910Filter === tab.id
-                    ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
-                    : "border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-          <ClassSliderPanel
-            sectionNumber="02"
-            title="ক্লাস ৯ - ক্লাস ১০"
-            subtitle="পুরো বছরের প্রস্তুতি এক কোর্সে"
-            courses={class910Courses}
-            viewAllHref={
-              class910Filter === "10"
-                ? "/courses?category=class-10"
-                : "/courses?category=class-9"
-            }
-          />
-        </div>
+        {/* 02 Class 9 - 10 Slider Panel with integrated Class 9/10 & Tier tabs */}
+        <ClassSliderPanel
+          sectionNumber="02"
+          title="ক্লাস ৯ - ক্লাস ১০"
+          subtitle="ফুল বান্ডেল আগে · তারপর কম্বো ও একক সাবজেক্ট"
+          courses={class910Courses}
+          viewAllHref={
+            class910Filter === "10"
+              ? "/courses?category=class-10"
+              : "/courses?category=class-9"
+          }
+          accentClass="from-indigo-500/10 via-transparent to-emerald-500/10"
+          badgeTone="bg-indigo-500/15 text-indigo-700 [html[data-theme='dark']_&]:text-indigo-300"
+          showTierTabs
+          extraControls={
+            <div className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-soft)] p-0.5 shrink-0">
+              {(
+                [
+                  { id: "all", label: "৯ ও ১০" },
+                  { id: "10", label: `ক্লাস ১০ (${class10.length})` },
+                  { id: "9", label: `ক্লাস ৯ (${class9.length})` },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setClass910Filter(tab.id)}
+                  className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-extrabold transition cursor-pointer ${
+                    class910Filter === tab.id
+                      ? "bg-[var(--text-primary)] text-[var(--bg-page)] shadow-sm"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          }
+        />
 
         {/* 03 SSC 27 Full-Width Separate Panel */}
         <ClassSliderPanel
           sectionNumber="03"
           title="এসএসসি প্রিমিয়াম কোর্স (SSC 27)"
-          subtitle="এসএসসি ২৭ · সায়েন্স, আর্টস ও কমার্স"
+          subtitle="সায়েন্স, আর্টস ও কমার্স মাস্টার কোর্স"
           courses={ssc27}
           viewAllHref="/courses?category=ssc-27"
+          accentClass="from-emerald-500/12 via-transparent to-teal-500/10"
+          badgeTone="bg-emerald-500/15 text-emerald-700 [html[data-theme='dark']_&]:text-emerald-300"
         />
 
-        {/* 04 HSC 28 Full-Width Separate Panel */}
+        {/* 04 HSC 28 Full-Width Separate Panel with Bundle / Cycle / Single Subject Tabs */}
         <ClassSliderPanel
           sectionNumber="04"
           title="এইচ এস সি প্রিমিয়াম কোর্স (HSC 28)"
-          subtitle="এইচ এস সি ২৮ · PCMB + EBI বান্ডেল ও সাইকেলসমূহ"
+          subtitle="PCMB + EBI ফুল বান্ডেল আগে · তারপর সাইকেল ও একক সাবজেক্ট"
           courses={hsc28}
           viewAllHref="/courses?category=hsc-28"
+          accentClass="from-amber-500/12 via-transparent to-rose-500/10"
+          badgeTone="bg-amber-500/20 text-amber-700 [html[data-theme='dark']_&]:text-amber-300"
+          showTierTabs
         />
       </div>
     </section>
