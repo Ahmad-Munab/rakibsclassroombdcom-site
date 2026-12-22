@@ -34,6 +34,11 @@ export function CopyCodeGo({
 
   const handleCopyAndGo = async () => {
     try {
+      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+      w.gtag?.("event", "enroll_click", {
+        code: AFFILIATE_CODE,
+        target_url: targetUrl,
+      });
       await navigator.clipboard.writeText(AFFILIATE_CODE);
       setCopied(true);
     } catch {

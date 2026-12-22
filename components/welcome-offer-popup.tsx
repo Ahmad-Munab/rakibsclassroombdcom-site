@@ -44,7 +44,17 @@ export function WelcomeOfferPopup() {
 
   const handleClose = () => setOpen(false);
 
+  const trackEvent = (eventName: string, params?: Record<string, string>) => {
+    try {
+      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+      w.gtag?.("event", eventName, params);
+    } catch {
+      // ignore
+    }
+  };
+
   const handleCopyAndEnroll = async () => {
+    trackEvent("popup_copy_enroll", { batch: selectedBatch, code: AFFILIATE_CODE });
     try {
       await navigator.clipboard.writeText(AFFILIATE_CODE);
       setCopied(true);
@@ -56,6 +66,7 @@ export function WelcomeOfferPopup() {
 
   const handleWhatsAppConnect = (e: React.FormEvent) => {
     e.preventDefault();
+    trackEvent("popup_whatsapp_lead", { batch: selectedBatch });
     const namePart = studentName.trim() ? `আমার নাম ${studentName.trim()}। ` : "";
     const msg = `আসসালামু আলাইকুম! ${namePart}আমি ${selectedBatch} ব্যাচের স্টুডেন্ট। Rakib's Classroom-এর কোর্সে ${AFFILIATE_CODE} কোড দিয়ে সর্বোচ্চ ডিসকাউন্ট (৳২০০ পর্যন্ত অতিরিক্ত ছাড় + ফ্রি ফর্মুলা শিট PDF) ও ভর্তির গাইডলাইন নিতে চাই।`;
     const url = buildWhatsAppUrl(DEFAULT_WHATSAPP_NUMBER, msg);
