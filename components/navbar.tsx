@@ -139,16 +139,6 @@ export function Navbar({ settings }: NavbarProps) {
                 <span>WhatsApp</span>
               </a>
 
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp Helpline"
-                className="sm:hidden inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366] border border-[#25D366]/30"
-              >
-                <MessageCircle className="h-4 w-4" />
-              </a>
-
               <button
                 type="button"
                 onClick={() => setMobileOpen((prev) => !prev)}

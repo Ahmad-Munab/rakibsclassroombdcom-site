@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { BookOpen, Check, Copy, MessageCircle, X } from "lucide-react";
+import { BookOpen, Check, Copy, Headphones, MessageCircle, X } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/utils";
+
+const TYPING_PHRASE = "হেল্পলাইন";
 
 interface FloatingWhatsappProps {
   whatsappNumber: string;
@@ -12,6 +14,46 @@ interface FloatingWhatsappProps {
 export function FloatingWhatsapp({ whatsappNumber }: FloatingWhatsappProps) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [typedLen, setTypedLen] = useState(TYPING_PHRASE.length);
+  const [phase, setPhase] = useState<"hold-open" | "deleting" | "hold-closed" | "typing">("hold-open");
+
+  useEffect(() => {
+    if (open) {
+      setTypedLen(TYPING_PHRASE.length);
+      return;
+    }
+
+    let delay = 90;
+    if (phase === "hold-open") delay = 2600;
+    else if (phase === "hold-closed") delay = 2000;
+    else if (phase === "deleting") delay = 65;
+    else if (phase === "typing") delay = 95;
+
+    const timer = setTimeout(() => {
+      if (phase === "hold-open") {
+        setPhase("deleting");
+      } else if (phase === "deleting") {
+        if (typedLen > 0) {
+          setTypedLen((n) => n - 1);
+        } else {
+          setPhase("hold-closed");
+        }
+      } else if (phase === "hold-closed") {
+        setPhase("typing");
+      } else if (phase === "typing") {
+        if (typedLen < TYPING_PHRASE.length) {
+          setTypedLen((n) => n + 1);
+        } else {
+          setPhase("hold-open");
+        }
+      }
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [open, phase, typedLen]);
+
+  const typedText = TYPING_PHRASE.slice(0, typedLen);
+  const isExpanded = open || typedLen > 0;
 
   const href = buildWhatsAppUrl(
     whatsappNumber,
@@ -29,7 +71,7 @@ export function FloatingWhatsapp({ whatsappNumber }: FloatingWhatsappProps) {
   };
 
   return (
-    <div className="hidden md:flex fixed bottom-5 right-5 z-50 flex-col items-end gap-3">
+    <div className="flex fixed bottom-[4.5rem] md:bottom-5 right-3.5 md:right-5 z-50 flex-col items-end gap-3">
       {open && (
         <div className="rc-helpline-card w-72 sm:w-80 rounded-2xl border overflow-hidden">
           <div
@@ -125,14 +167,23 @@ export function FloatingWhatsapp({ whatsappNumber }: FloatingWhatsappProps) {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label="WhatsApp Helpline"
-        className="relative rc-hl-pill inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-white transition hover:scale-105 cursor-pointer"
+        className={`relative rc-hl-pill inline-flex items-center justify-center rounded-full text-sm font-extrabold text-white transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer ${
+          isExpanded ? "gap-2 px-4 py-2.5" : "h-12 w-12 p-0"
+        }`}
       >
         <span
           className="rc-hl-ring absolute inset-0 rounded-full pointer-events-none"
           aria-hidden="true"
         />
-        <MessageCircle className="h-5 w-5 relative z-10" />
-        <span className="relative z-10">হেল্পলাইন</span>
+        {isExpanded && (
+          <span className="relative z-10 whitespace-nowrap leading-none inline-flex items-center">
+            {typedText}
+            {!open && (phase === "typing" || phase === "deleting") && (
+              <span className="ml-0.5 inline-block h-3.5 w-[2px] bg-white/90 animate-pulse" />
+            )}
+          </span>
+        )}
+        <Headphones className="h-5 w-5 relative z-10 shrink-0" />
       </button>
     </div>
   );
