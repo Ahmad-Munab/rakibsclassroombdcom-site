@@ -56,6 +56,18 @@ const POPUP_TEACHERS = [
       "https://assets.codervai.com/cdn-cgi/image/width=400,quality=75,fit=scale-down,format=auto,onerror=redirect/teachers/1785781227510-cropped-image.webp",
   },
   {
+    name: "আবিদা পারভীন আপু",
+    meta: "ঢাবি · বাংলা ব্যঞ্জন ৫.০",
+    imageUrl:
+      "https://assets.codervai.com/courses/1794843637610-Abida_Course_thum-02.webp",
+  },
+  {
+    name: "টিনা আপু ও BGS প্যানেল",
+    meta: "ঢাকা বিশ্ববিদ্যালয় · BGS",
+    imageUrl:
+      "https://assets.codervai.com/cdn-cgi/image/width=400,quality=75,fit=scale-down,format=auto,onerror=redirect/site/1787904923112-cropped-image.webp",
+  },
+  {
     name: "নাজমুস সাকিব",
     meta: "DU · Science Panel",
     imageUrl:
@@ -128,7 +140,7 @@ export function WelcomeOfferPopup() {
 
   const handleWhatsAppConnect = () => {
     trackEvent("popup_whatsapp_lead", { batch: selectedBatch.label });
-    const msg = `আসসালামু আলাইকুম! আমি ${selectedBatch.label} ব্যাচের স্টুডেন্ট। Rakib's Classroom-এর কোর্সে ${AFFILIATE_CODE} কোড দিয়ে সর্বোচ্চ ডিসকাউন্ট (৳২০০ পর্যন্ত অতিরিক্ত ছাড় + ফ্রি ফর্মুলা শিট PDF) ও ভর্তির গাইডলাইন নিতে চাই।`;
+    const msg = `আসসালামু আলাইকুম! আমি ${selectedBatch.label} ব্যাচের স্টুডেন্ট। Rakib's Classroom-এর কোর্স ভর্তি ও ${AFFILIATE_CODE} ডিসকাউন্ট নিয়ে সাহায্য প্রয়োজন।`;
     const url = buildWhatsAppUrl(DEFAULT_WHATSAPP_NUMBER, msg);
     window.open(url, "_blank", "noopener,noreferrer");
     setOpen(false);
@@ -191,7 +203,7 @@ export function WelcomeOfferPopup() {
                 {teacher.meta}
               </p>
               <p className="hidden sm:block mt-2 text-[10px] text-emerald-200 font-semibold leading-snug">
-                ৫০%+৫০% কিস্তি ও ফ্রি ফর্মুলা শিট PDF বোনাস!
+                ৫০%+৫০% সহজ কিস্তি ও সরাসরি ভর্তি সাপোর্ট!
               </p>
             </div>
           </div>
@@ -270,8 +282,8 @@ export function WelcomeOfferPopup() {
               onClick={handleWhatsAppConnect}
               className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#25D366]/15 border border-[#25D366]/40 px-3.5 py-2 text-xs font-extrabold text-emerald-800 [html[data-theme='dark']_&]:text-emerald-300 hover:bg-[#25D366]/25 transition cursor-pointer"
             >
-              <MessageCircle className="h-4 w-4" />
-              <span>WhatsApp-এ ফ্রি গাইড ও PDF নিন</span>
+              <MessageCircle className="h-4 w-4 shrink-0" />
+              <span>কোনো সমস্যা হলে WhatsApp-এ মেসেজ দাও</span>
             </button>
           </div>
         </div>
