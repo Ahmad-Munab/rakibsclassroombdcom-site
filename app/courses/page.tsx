@@ -8,9 +8,10 @@ import { CourseCatalog } from "@/components/course-catalog";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "সকল কোর্স | Rakib's Classroom Partner",
+  title: "Rakib's Classroom Courses — ক্লাস ৬–১০, SSC 27/28, HSC 28 ও ফ্রি কোর্স (RCSAVE)",
   description:
-    "ক্লাস ৬–১০, SSC 27, HSC 28 ও ফ্রি কোর্সসমূহ — সরাসরি অ্যাফিলিয়েট ডিসকাউন্ট লিংকে ভর্তি হোন।",
+    "Rakib's Classroom × ACS-এর ৯৬+ পেইড ও ফ্রি কোর্স (Class 6–10, SSC 27/28, HSC 28 PCMB, EBI, ChemShifu) — সরাসরি অফিশিয়াল ডিসকাউন্ট লিংকে (RCSAVE) ৳২০০ পর্যন্ত অতিরিক্ত ছাড়ে ভর্তি হোন।",
+  alternates: { canonical: "/courses" },
 };
 
 interface CoursesPageProps {

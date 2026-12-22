@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Hind_Siliguri, Plus_Jakarta_Sans } from "next/font/google";
+import { WelcomeOfferPopup } from "@/components/welcome-offer-popup";
 import "./globals.css";
 
 const hindSiliguri = Hind_Siliguri({
@@ -25,16 +27,31 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.rakibsclassroombd.com"),
+  applicationName: "Rakib's Classroom × ACS",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/icon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "192x192", type: "image/png" }],
+  },
   title: {
     default:
-      "Rakib's Classroom Promo Code (RCSAVE) | ক্লাস ৬–১০, SSC 27 ও HSC 28 কোর্স ও ডিসকাউন্ট",
-    template: "%s | Rakib's Classroom BD (RCSAVE)",
+      "Rakib's Classroom × ACS | ক্লাস ৬–১০, SSC 27/28 ও HSC 28 কোর্স, বই ও ডিসকাউন্ট (RCSAVE)",
+    template: "%s | Rakib's Classroom × ACS",
   },
   description:
-    "Rakib's Classroom × ACS-এর অফিশিয়াল অ্যাফিলিয়েট পার্টনার (Code: RCSAVE)। ক্লাস ৬–১০, SSC 27 মাস্টার কোর্স, HSC 28 PCMB+EBI ও বুক স্টোরে সরাসরি ডিসকাউন্ট লিংক, ভর্তি গাইড ও WhatsApp সাপোর্ট।",
+    "Rakib's Classroom × ACS অফিশিয়াল পার্টনার পোর্টাল (Code: RCSAVE)। ক্লাস ৬–১০, SSC 27/28, HSC 28 (PCMB, EBI, ChemShifu) কোর্স ও বইয়ে ৳২০০ পর্যন্ত অতিরিক্ত ডিসকাউন্ট, ৫০% কিস্তি ও ফ্রি বোনাস PDF।",
   keywords: [
     "rakibs classroom",
     "rakib's classroom",
+    "rakib's classroom hsc",
+    "rakib's classroom ssc 2028",
+    "chemshifu hsc 28",
     "rakibs classroom promo code",
     "rakibs classroom coupon code",
     "rakibs classroom discount code",
@@ -165,6 +182,18 @@ export default function RootLayout({
       </head>
       <body className="rc-shell min-h-full flex flex-col selection:bg-[#0097fe]/30 selection:text-white">
         {children}
+        <WelcomeOfferPopup />
+        {process.env.NEXT_PUBLIC_GA_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

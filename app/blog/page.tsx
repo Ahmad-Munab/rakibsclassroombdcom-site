@@ -10,9 +10,9 @@ import { FloatingWhatsapp } from "@/components/floating-whatsapp";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "স্টাডি ব্লগ ও কোর্স গাইড | Rakib's Classroom × ACS",
+  title: "Rakib's Classroom × ACS — কোর্স রিভিউ, প্রোমো কোড (RCSAVE) ও ভর্তি গাইড",
   description:
-    "Rakib's Classroom প্রোমো কোড গাইড, SSC 27 মাস্টার কোর্স রিভিউ, HSC 28 কেমিস্ট্রি টিচার তুলনা এবং ক্লাস ৬–১০ ভর্তি টিপস।",
+    "Rakib's Classroom × ACS প্রোমো কোড (RCSAVE), ক্লাস ৬–১০, SSC 27/28 মাস্টার কোর্স, HSC 28 (PCMB + ChemShifu) রিভিউ এবং ৳২০০ পর্যন্ত অতিরিক্ত ডিসকাউন্টের সম্পূর্ণ গাইড।",
   alternates: { canonical: "/blog" },
 };
 
