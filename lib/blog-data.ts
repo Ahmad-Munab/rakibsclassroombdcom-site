@@ -266,4 +266,79 @@ export const BLOG_POSTS: BlogPost[] = [
     ctaText: "HSC 28 PCMB + EBI ফুল বান্ডেল দেখুন",
     ctaHref: "/courses/hsc-28-pcmb-ebi-full",
   },
+  {
+    slug: "rakibs-classroom-ssc-2028-academic-course-discount-guide",
+    coverSlug: "acs-class-9-science-full",
+    title:
+      "Rakib's Classroom SSC 2028 (Class 9) Academic Course: ফি, সিলেবাস ও ৳২,২০০ ছাড়ের নিয়ম",
+    excerpt:
+      "SSC 2028 ব্যাচের (ক্লাস ৯ সায়েন্স, আর্টস ও কমার্স) শিক্ষার্থীদের জন্য Rakib's Classroom × ACS-এর ফুল ইয়ার একাডেমিক কোর্স, বই, ৫০% কিস্তি এবং RCSAVE প্রোমো কোডের সম্পূর্ণ গাইড।",
+    category: "SSC 2028",
+    readTime: "৩ মিনিট পড়া",
+    publishedAt: "2026-12-24",
+    keywords: [
+      "rakibs classroom ssc 2028",
+      "rakib's classroom ssc 2028",
+      "rakib classroom ssc 28",
+      "class 9 academic course 2027",
+      "RCSAVE",
+    ],
+    sections: [
+      {
+        heading: "SSC 2028 (Class 9) একাডেমিক কোর্সে কী কী থাকছে?",
+        paragraphs: [
+          "SSC 2028 ব্যাচের জন্য ক্লাস ৯-এর শুরু থেকেই সায়েন্স, আর্টস ও কমার্স—তিন বিভাগের জন্য আলাদা ফুল ইয়ার একাডেমিক কোর্স রয়েছে। প্রতিদিন লাইভ ক্লাস, কালারফুল লেকচার শিট, ডেইলি কুইজ এবং বোর্ড স্ট্যান্ডার্ড লিখিত পরীক্ষার মাধ্যমে ৯ম ও ১০ম শ্রেণির ভিত্তি শক্ত করা হয়।",
+          "যারা শুধু বিজ্ঞান বিভাগের মূল ৫টি বিষয় পড়তে চায় তাদের জন্য PCMMB বান্ডেল (৳৯,০০০) এবং সব বিষয়সহ ফুল বান্ডেল (৳১৪,০০০) রয়েছে।",
+        ],
+      },
+      {
+        heading: "SSC 2028 কোর্সে কীভাবে সর্বোচ্চ ৳২,২০০ ছাড় ও ৫০% কিস্তি পাবেন?",
+        paragraphs: [
+          "ক্লাস ৯ (SSC 2028) ফুল কোর্সগুলোতে মেইন সাইটের EARLYBIRD (-৳১,০০০) ও Ex-ACS/AFS (-৳১,০০০) ডিসকাউন্টের পাশাপাশি আমাদের অফিশিয়াল পার্টনার কোড RCSAVE ব্যবহার করলে আরও ৳১৫০–৳২০০ ইনস্ট্যান্ট ডিসকাউন্ট যোগ হয়।",
+        ],
+        bullets: [
+          "Class 9 Science Full: EARLYBIRD + Ex-ACS + RCSAVE (-৳২০০) একসাথে স্ট্যাক হয়",
+          "Class 9 Arts & Commerce Full: RCSAVE কোডে অতিরিক্ত -৳১৫০ ইনস্ট্যান্ট ছাড়",
+          "একসাথে পুরো টাকা না থাকলে প্রথমে ৫০% দিয়ে ক্লাস শুরু করুন, বাকি ৫০% ৩০ দিনের মধ্যে!",
+        ],
+      },
+    ],
+    ctaText: "SSC 2028 (Class 9) সকল কোর্স দেখুন",
+    ctaHref: "/courses?category=class-9",
+  },
+  {
+    slug: "rakibs-classroom-login-app-vs-browser-coupon-guide",
+    coverSlug: "smc27",
+    title:
+      "Rakib's Classroom Login & App গাইড: অ্যাপ বনাম ব্রাউজার — কীভাবে লগইন করে কুপন (RCSAVE) ব্যবহার করবেন?",
+    excerpt:
+      "Rakib's Classroom-এ লগইন করতে বা প্রোমো কোড (RCSAVE) অ্যাপ্লাই করতে সমস্যা হচ্ছে? জানুন কীভাবে Chrome/Safari ব্রাউজারে লগইন করে সর্বোচ্চ ডিসকাউন্ট নিশ্চিত করবেন এবং অ্যাপে ক্লাস করবেন।",
+    category: "Login & Promo Guide",
+    readTime: "২ মিনিট পড়া",
+    publishedAt: "2026-12-24",
+    keywords: [
+      "rakibs classroom login",
+      "rakibs classroom app",
+      "acs coupon code hsc 28",
+      "acs arts commerce course",
+      "RCSAVE",
+    ],
+    sections: [
+      {
+        heading: "Rakib's Classroom-এ সঠিকভাবে লগইন ও ভর্তি হওয়ার নিয়ম",
+        paragraphs: [
+          "অনেক শিক্ষার্থী সরাসরি মোবাইল অ্যাপে ঢুকে কোর্স কিনতে গিয়ে রেফারাল বা পার্টনার ডিসকাউন্ট মিস করে ফেলেন। মনে রাখবেন: ভর্তি ও পেমেন্ট সবসময় Chrome বা Safari ওয়েব ব্রাউজার থেকে আমাদের পার্টনার লিংকের (?ref=RCSAVE) মাধ্যমে করতে হবে।",
+          "পেমেন্ট সম্পন্ন হওয়ার ১ মিনিটের মধ্যেই আপনি Rakib's Classroom মোবাইল অ্যাপে একই ফোন নম্বর বা গুগল অ্যাকাউন্ট দিয়ে লগইন করে সব লাইভ ও রেকর্ডেড ক্লাস করতে পারবেন।",
+        ],
+        bullets: [
+          "ধাপ ১: Chrome/Safari ব্রাউজারে আমাদের কোর্স লিংকে ক্লিক করুন (RCSAVE অটো-অ্যাপ্লাই হবে)",
+          "ধাপ ২: আপনার ফোন নম্বর বা Google অ্যাকাউন্ট দিয়ে Rakib's Classroom-এ লগইন করুন",
+          "ধাপ ৩: চেকআউটে ডিসকাউন্ট নিশ্চিত করে bKash / Nagad / Card দিয়ে পেমেন্ট করুন",
+          "ধাপ ৪: এরপর Play Store থেকে Rakib's Classroom App ইনস্টল করে লগইন করে ক্লাস শুরু করুন!",
+        ],
+      },
+    ],
+    ctaText: "সকল কোর্স ও RCSAVE প্রোমো কোড দেখুন",
+    ctaHref: "/promo-code",
+  },
 ];

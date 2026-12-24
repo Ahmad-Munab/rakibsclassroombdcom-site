@@ -14,9 +14,9 @@ import { BooksCatalog } from "@/components/books-catalog";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Rakib's Classroom Book Store | SSC 27/28 ও HSC 28 কম্প্যাক্ট সিরিজ বই (RCSAVE)",
+  title: "Rakib's Classroom × ACS বুক স্টোর — SSC 27/28 ও HSC 28 বই ও ডিসকাউন্ট (RCSAVE)",
   description:
-    "Rakib's Classroom × ACS-এর SSC 27/28 ও HSC 28 কম্প্যাক্ট সিরিজ এবং পদার্থ, রসায়ন (ChemShifu), গণিত ও জীববিজ্ঞান বইয়ের বান্ডেল সরাসরি অফিশিয়াল পার্টনার লিংকে (RCSAVE) অর্ডার করুন।",
+    "Rakib's Classroom × ACS-এর ১৪+ অফিশিয়াল বইয়ের বান্ডেল (SSC 27/28 ও HSC 28 কম্প্যাক্ট সিরিজ, Physics, Chemistry, Math, Biology)। RCSAVE পার্টনার লিংকে হোম ডেলিভারিসহ অর্ডার করুন।",
   alternates: { canonical: "/books" },
 };
 
