@@ -276,7 +276,7 @@ export function WelcomeOfferPopup() {
               </button>
             </div>
 
-            {/* Secondary CTA: Instant WhatsApp @md.salman7 */}
+            {/* Secondary CTA: Instant WhatsApp */}
             <button
               type="button"
               onClick={handleWhatsAppConnect}

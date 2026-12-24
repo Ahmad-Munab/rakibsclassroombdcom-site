@@ -84,8 +84,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   brandName: process.env.NEXT_PUBLIC_BRAND_NAME || "Rakib's Classroom",
   brandTagline:
     "অফিশিয়াল অ্যাফিলিয়েট পার্টনার (Code: RCSAVE) — এক্সক্লুসিভ সাপোর্ট ও গাইডলাইন",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "md.salman7",
-  whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || "@md.salman7",
+  whatsappNumber: "8801581981332",
+  whatsappDisplay: "+880 1581-981332",
   defaultDiscountPercent: 5,
   announcementText:
     "অফিশিয়াল অ্যাফিলিয়েট পার্টনার (RCSAVE) • সরাসরি ডিসকাউন্ট লিংক ও WhatsApp গাইডলাইন",

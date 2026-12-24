@@ -950,7 +950,7 @@ export function AdminDashboard({
                     whatsappNumber: e.target.value,
                   }))
                 }
-                placeholder="8801700000000"
+                placeholder="8801581981332"
                 className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--text-primary)]"
               />
             </div>
@@ -968,7 +968,7 @@ export function AdminDashboard({
                     whatsappDisplay: e.target.value,
                   }))
                 }
-                placeholder="+880 1700-000000"
+                placeholder="+880 1581-981332"
                 className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--text-primary)]"
               />
             </div>

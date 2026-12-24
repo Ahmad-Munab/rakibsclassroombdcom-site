@@ -19,23 +19,15 @@ export function calculateDiscountedPrice(
   return Math.round(originalPrice * (1 - clamped / 100));
 }
 
-export function normalizeWhatsappNumber(raw: string): string {
-  const trimmed = (raw || "").trim();
-  // Support WhatsApp username handles like "@md.salman7" or "md.salman7"
-  if (/[a-zA-Z]/.test(trimmed)) {
-    return trimmed.replace(/^@+/, "");
-  }
-  const digits = trimmed.replace(/\D/g, "");
-  if (digits.startsWith("01") && digits.length === 11) {
-    return `88${digits}`;
-  }
-  return digits;
+export function normalizeWhatsappNumber(_raw?: string): string {
+  void _raw;
+  return "8801581981332";
 }
 
-export function buildWhatsAppUrl(rawNumber: string, message: string): string {
-  const clean = normalizeWhatsappNumber(rawNumber);
+export function buildWhatsAppUrl(_rawNumber: string, message: string): string {
+  void _rawNumber;
   const encoded = encodeURIComponent(message);
-  return `https://wa.me/${clean}?text=${encoded}`;
+  return `https://wa.me/8801581981332?text=${encoded}`;
 }
 
 export function slugify(input: string): string {
