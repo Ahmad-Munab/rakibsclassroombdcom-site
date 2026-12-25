@@ -541,8 +541,8 @@ function CourseSliderCard({
               </span>
             )}
             {!isFree && pricing.totalExtraSavings > 0 && (
-              <span className="rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-black text-emerald-700 [html[data-theme='dark']_&]:text-emerald-400">
-                -৳{pricing.totalExtraSavings.toLocaleString("en-US")}
+              <span className="rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 px-2 py-0.5 text-[11px] font-black text-white shadow-sm">
+                🔥 -৳{pricing.totalExtraSavings.toLocaleString("en-US")}
               </span>
             )}
           </div>

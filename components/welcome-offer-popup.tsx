@@ -181,7 +181,7 @@ export function WelcomeOfferPopup() {
                 {teacher.meta}
               </p>
               <p className="mt-1.5 inline-block rounded-lg bg-emerald-500/90 px-2 py-0.5 text-[10px] font-black text-white shadow">
-                🔥 সর্বোচ্চ ৳৪,২০০ পর্যন্ত ছাড় + ৫০% কিস্তি!
+                🔥 সর্বোচ্চ ৳৫,০০০ পর্যন্ত ছাড় + ৫০% কিস্তি!
               </p>
             </div>
           </div>
