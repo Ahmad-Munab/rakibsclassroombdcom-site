@@ -1,8 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, Copy, ExternalLink, Globe } from "lucide-react";
-import { AFFILIATE_CODE, ensureRefLink } from "@/lib/affiliate-config";
+import { ArrowRight, Check, Copy, ExternalLink, Globe, MessageCircle } from "lucide-react";
+import {
+  AFFILIATE_CODE,
+  DEFAULT_WHATSAPP_NUMBER,
+  ensureRefLink,
+} from "@/lib/affiliate-config";
+import { buildWhatsAppUrl } from "@/lib/utils";
 
 interface CopyCodeGoProps {
   href?: string;
@@ -106,6 +111,30 @@ export function CopyCodeGo({
             </>
           )}
         </button>
+
+        <a
+          href={buildWhatsAppUrl(
+            DEFAULT_WHATSAPP_NUMBER,
+            `আসসালামু আলাইকুম! আমি ${AFFILIATE_CODE} কোড দিয়ে সর্বোচ্চ এক্সট্রা ডিসকাউন্ট ও ৫০% কিস্তিতে ভর্তি হতে চাই।`
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => {
+            try {
+              const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+              w.gtag?.("event", "whatsapp_extra_discount_click", {
+                code: AFFILIATE_CODE,
+                target_url: targetUrl,
+              });
+            } catch {
+              // ignore
+            }
+          }}
+          className={`inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#25D366] font-extrabold text-[#052e16] shadow-md shadow-emerald-600/20 transition hover:opacity-95 ${padding}`}
+        >
+          <MessageCircle className="h-4 w-4 fill-current shrink-0" />
+          <span>এক্সট্রা ছাড়ের জন্য WhatsApp</span>
+        </a>
 
         <a
           href={targetUrl}

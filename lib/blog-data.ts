@@ -341,4 +341,68 @@ export const BLOG_POSTS: BlogPost[] = [
     ctaText: "সকল কোর্স ও RCSAVE প্রোমো কোড দেখুন",
     ctaHref: "/promo-code",
   },
+  {
+    slug: "acs-hsc-28-ict-book-ebi-course-discount-guide",
+    coverSlug: "hsc-28-ebi-ict",
+    title:
+      "ACS HSC 28 ICT Book & EBI Course (বাংলা, ইংরেজি, ICT): সিলেবাস, বই ও ডিসকাউন্ট গাইড",
+    excerpt:
+      "HSC 28 ব্যাচের জন্য ACS EBI (Bangla, English, ICT) ফুল কম্বো, ICT কম্প্যাক্ট বই এবং RCSAVE প্রোমো কোড দিয়ে কীভাবে সর্বোচ্চ ছাড়ে ভর্তি হবেন—সবিস্তারে জানুন।",
+    category: "HSC 28",
+    readTime: "৩ মিনিট পড়া",
+    publishedAt: "2026-12-25",
+    keywords: [
+      "acs ict book hsc 28",
+      "hsc 28 ebi ict course",
+      "rakib's classroom hsc",
+      "acs coupon code hsc 28",
+      "RCSAVE",
+    ],
+    sections: [
+      {
+        heading: "HSC 28-এ EBI ও ICT-এর প্রস্তুতি কেন শুরু থেকেই জরুরি?",
+        paragraphs: [
+          "বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা—তিন বিভাগের জন্যই বাংলা, ইংরেজি ও ICT (EBI) বোর্ড পরীক্ষায় A+ পাওয়ার সবচেয়ে সহজ পথ। ACS HSC 28 EBI Full Combo-তে মাত্র ৳২,৫০০ টাকায় তিন বিষয় একসাথে এবং আলাদাভাবে ICT কোর্স মাত্র ৳১,২৫০ টাকায় পাওয়া যায়।",
+          "এছাড়া HSC 28-এর কম্প্যাক্ট সিরিজ বইগুলো আমাদের বুক স্টোর থেকে হোম ডেলিভারিসহ অর্ডার করা যাবে।",
+        ],
+      },
+      {
+        heading: "কীভাবে RCSAVE কোড দিয়ে EBI ও ICT কোর্সে ভর্তি হবেন?",
+        paragraphs: [
+          "আমাদের ভেরিফায়েড পার্টনার লিংকে ক্লিক করে ব্রাউজার থেকে লগইন করলেই RCSAVE কোড অটো-অ্যাপ্লাই হবে। বড় PCMB+EBI বান্ডেলে ৳২০০ পর্যন্ত ইনস্ট্যান্ট ডিসকাউন্ট ও ৫০% কিস্তি সুবিধাও রয়েছে।",
+        ],
+      },
+    ],
+    ctaText: "HSC 28 EBI ও ICT কোর্স দেখুন",
+    ctaHref: "/courses/hsc-28-ebi-ict",
+  },
+  {
+    slug: "acs-arts-commerce-hsc-27-28-course-review-discount",
+    coverSlug: "acs-arts-commerce-hsc-27-28",
+    title:
+      "ACS Arts & Commerce Master Course (HSC 27 & 28): সব বিষয় একসাথে, ফি ও ভর্তি গাইড",
+    excerpt:
+      "মানবিক ও ব্যবসায় শিক্ষা বিভাগের HSC 27 ও HSC 28 শিক্ষার্থীদের জন্য ACS Arts & Commerce Master Course-এর সম্পূর্ণ সিলেবাস, ক্লাস রুটিন ও ডিসকাউন্টের বিস্তারিত।",
+    category: "Arts & Commerce",
+    readTime: "৩ মিনিট পড়া",
+    publishedAt: "2026-12-25",
+    keywords: [
+      "acs arts course",
+      "acs commerce course",
+      "acs arts commerce hsc 27 28",
+      "rakibs classroom arts commerce",
+      "RCSAVE",
+    ],
+    sections: [
+      {
+        heading: "মানবিক ও ব্যবসায় শিক্ষার জন্য কেন এই মাস্টার কোর্স সেরা?",
+        paragraphs: [
+          "ACS Arts & Commerce Master Course (HSC 27 & 28) সাজানো হয়েছে ঢাকা বিশ্ববিদ্যালয় ও দেশসেরা টিচার প্যানেল দিয়ে। মাত্র ৳২,৫০০ টাকায় মানবিক ও ব্যবসায় শিক্ষার গুরুত্বপূর্ণ সব অধ্যায়ের লাইভ ক্লাস, লেকচার শিট ও বোর্ড স্ট্যান্ডার্ড পরীক্ষা পাওয়া যায়।",
+          "ক্লাস ৯–১০ এবং SSC 27-এর মানবিক ও ব্যবসায় শিক্ষা বিভাগের শিক্ষার্থীদের জন্যও আমাদের আলাদা ফুল বান্ডেল ও RCSAVE ডিসকাউন্ট (৳১০০–৳৩৫০ ছাড়!) চালু রয়েছে।",
+        ],
+      },
+    ],
+    ctaText: "ACS Arts & Commerce কোর্স বিস্তারিত দেখুন",
+    ctaHref: "/courses/acs-arts-commerce-hsc-27-28",
+  },
 ];
