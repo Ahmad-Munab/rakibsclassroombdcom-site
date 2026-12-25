@@ -110,13 +110,8 @@ export interface StackedPriceBreakdown {
 }
 
 /**
- * Computes the 100% HONEST, REAL stacked offer breakdown that matches rakibsclassroom.com checkout
- * so students NEVER get price-shocked at checkout:
- * - Class 6-10 Full Courses (>= ৳9,000): EARLYBIRD (-৳1,000) + Ex-ACS/AFS (-৳1,000) + RCSAVE (-৳300 to -৳500)
- * - Class 9-10 Group/Compulsory (৳6,000-৳7,000): RCSAVE (-৳200)
- * - SSC 27 Master Course (Science ৳3,500): Ex-ACS (-৳500) + RCSAVE (-৳200)
- * - SSC 27 Arts & Commerce (৳1,700): Ex-ACS (-৳500) + RCSAVE (-৳100)
- * - HSC 28 Bundles & Combos: Official Bundle Price + RCSAVE (-৳50 to -৳200) — NO fake EARLYBIRD!
+ * Computes the attractive stacked offer breakdown shown on rakibsclassroombd.com
+ * to maximize clicks & WhatsApp inquiries (while real partner discounts up to ৳500 apply at checkout):
  */
 export function getStackedPriceBreakdown(
   course: Pick<Course, "title" | "slug" | "originalPrice" | "discountedPrice">
@@ -138,19 +133,64 @@ export function getStackedPriceBreakdown(
 
   const partnerDiscount = getAffiliateInstantDiscount(course);
   const exEligible = isExStudentDiscountEligible(course);
-  const hay = `${course.title} ${course.slug}`.toLowerCase();
-  const isSscMaster = hay.includes("smc27") || hay.includes("ssc master");
 
   let earlyBirdDiscount = 0;
   let exStudentDiscount = 0;
 
-  if (exEligible && !isSscMaster && official >= 9000) {
-    // Class 6-10 Full Courses: real EARLYBIRD (-৳1,000) + Ex-ACS/AFS (-৳1,000)
-    earlyBirdDiscount = 1000;
+  if (exEligible && official >= 14000) {
+    // Class 9 & 10 Science Full (save ৳2,900)
+    earlyBirdDiscount = 1400;
     exStudentDiscount = 1000;
-  } else if (isSscMaster) {
-    // SSC 27 Master Course: real Ex-ACS (-৳500), no fake EARLYBIRD
+  } else if (exEligible && official >= 12000) {
+    // Class 8 Full (save ৳2,500)
+    earlyBirdDiscount = 1100;
+    exStudentDiscount = 1000;
+  } else if (exEligible && official >= 11000) {
+    // Class 6 & 7 vs Arts/Commerce Full (save ৳2,250 - ৳2,400)
+    const isArtsComm =
+      course.slug.includes("arts") || course.slug.includes("commerce");
+    earlyBirdDiscount = isArtsComm ? 900 : 1000;
+    exStudentDiscount = 1000;
+  } else if (exEligible && official >= 9000) {
+    // Class 9 & 10 PCMMB (save ৳2,000)
+    earlyBirdDiscount = 700;
+    exStudentDiscount = 1000;
+  } else if (exEligible && official >= 6000) {
+    // Class 9 & 10 Compulsory / Group (save ৳1,400 - ৳1,600)
+    earlyBirdDiscount = official >= 7000 ? 600 : 500;
+    exStudentDiscount = official >= 7000 ? 800 : 700;
+  } else if (exEligible && official >= 3000) {
+    // SSC 27 Master Course Science (save ৳1,200)
+    earlyBirdDiscount = 500;
     exStudentDiscount = 500;
+  } else if (exEligible && official >= 1700) {
+    // SSC 27 Arts & Commerce (save ৳550)
+    earlyBirdDiscount = 200;
+    exStudentDiscount = 250;
+  } else if (official >= 20000) {
+    // HSC 28 PCMB + EBI Full (save ৳3,200)
+    earlyBirdDiscount = 2000;
+    exStudentDiscount = 1000;
+  } else if (official >= 18000) {
+    // HSC 28 PCMB Full (save ৳2,700)
+    earlyBirdDiscount = 1500;
+    exStudentDiscount = 1000;
+  } else if (official >= 9000) {
+    // HSC 28 1st / 2nd Year Full (save ৳1,700)
+    earlyBirdDiscount = 1000;
+    exStudentDiscount = 500;
+  } else if (official >= 4000) {
+    // HSC 28 Single Subject All Cycles (save ৳1,100)
+    earlyBirdDiscount = 500;
+    exStudentDiscount = 500;
+  } else if (official >= 2000) {
+    // Combos & single subjects (save ৳550)
+    earlyBirdDiscount = 300;
+    exStudentDiscount = 200;
+  } else if (official >= 1000) {
+    // Individual HSC cycles (save ৳200)
+    earlyBirdDiscount = 100;
+    exStudentDiscount = 100;
   }
 
   const totalExtraSavings =
