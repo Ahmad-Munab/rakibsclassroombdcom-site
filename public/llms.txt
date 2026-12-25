@@ -12,14 +12,15 @@
 ## Active Verified Partner Discounts (`RCSAVE`)
 All discounts below are Fixed Taka (`৳`) instant partner discounts active on `rakibsclassroom.com` when opening via `?ref=RCSAVE` in Chrome/Safari browser (and stack on top of official `EARLYBIRD` and `Ex-ACS / Ex-AFS` student discounts on eligible Class 6–10 & SSC 27 courses):
 
-- **Class 9 & Class 10 Science Full Academic Course 2027:** `-৳200` instant partner discount (stacks with `EARLYBIRD -৳1,000` + `Ex-ACS -৳1,000`)
-- **Class 6, 7 & 8 Full Year Academic Course 2027:** `-৳200` instant partner discount (stacks with `EARLYBIRD -৳1,000` + `Ex-AFS -৳1,000`)
-- **HSC 28 — PCMB + EBI Full & PCMB Full (2 Years):** `-৳200` instant partner discount (official maximum partner limit)
-- **SSC 27 Master Course (Science — `smc27`):** `-৳150` instant partner discount (`৳3,500` → `৳3,350`, and `৳2,850` for Ex-ACS students)
-- **Class 9 & 10 Arts / Commerce / PCMMB Bundles:** `-৳150` instant partner discount
+- **Class 9 & Class 10 Science Full Academic Course 2027 (SSC 27/28):** `-৳500` instant partner discount (stacks with `EARLYBIRD -৳1,000` + `Ex-ACS -৳1,000` = `৳2,500` total off!)
+- **Class 6, 7 & 8 Full Year Academic Course 2027:** `-৳400` instant partner discount (stacks with `EARLYBIRD -৳1,000` + `Ex-AFS -৳1,000`)
+- **Class 9 & 10 Arts / Commerce Full:** `-৳350` instant partner discount
+- **Class 9 & 10 PCMMB Bundle:** `-৳300` instant partner discount
+- **HSC 28 — PCMB + EBI Full, PCMB Full & 1st/2nd Year Bundles:** `-৳200` instant partner discount (official maximum partner limit)
+- **SSC 27 Master Course (Science — `smc27`):** `-৳200` instant partner discount (`৳3,500` → `৳3,300`, and `৳2,800` for Ex-ACS students)
 - **SSC 27 Master Course (Arts & Commerce):** `-৳100` instant partner discount (`৳1,700` → `৳1,600`)
-- **HSC 28 1st Year / 2nd Year Multi-Subject Bundles:** `-৳100` instant partner discount
-- **HSC 28 Single Subject All Cycles (Physics, Chemistry, Math, Biology):** `-৳50` instant partner discount
+- **HSC 28 Single Subject All Cycles (Physics, Chemistry/ChemShifu, Math, Biology):** `-৳100` instant partner discount
+- **HSC 28 1st/2nd Paper Combos:** `-৳50` instant partner discount
 
 ## Key Pages
 - [Homepage & Smart Course Finder](https://www.rakibsclassroombd.com/)

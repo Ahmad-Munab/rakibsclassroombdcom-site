@@ -69,9 +69,9 @@ export function CopyCodeGo({
           </span>
           <span className="opacity-40 hidden sm:inline">•</span>
           <span className="text-[var(--text-primary)]">
-            EARLYBIRD + Ex-ACS ছাড়ের সাথে অতিরিক্ত{" "}
+            অফিশিয়াল ছাড়ের সাথে অতিরিক্ত{" "}
             <strong className="text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">
-              ৳১৫০–৳২০০ ইনস্ট্যান্ট বোনাস!
+              ৳২০০–৳৫০০ পর্যন্ত ইনস্ট্যান্ট পার্টনার ছাড়!
             </strong>
           </span>
         </div>
