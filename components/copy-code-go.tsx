@@ -151,10 +151,10 @@ export function CopyCodeGo({
         <p className="flex items-start gap-2 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-200 dark:text-amber-200 [html[data-theme='light']_&]:text-amber-900">
           <Globe className="h-4 w-4 shrink-0 mt-0.5 text-amber-400 [html[data-theme='light']_&]:text-amber-600" />
           <span>
-            <strong>গুরুত্বপূর্ণ:</strong> ডিসকাউন্ট পেতে{" "}
+            <strong>গুরুত্বপূর্ণ:</strong> সর্বোচ্চ ডিসকাউন্ট পেতে{" "}
             <strong>মোবাইল অ্যাপে নয়</strong>, সরাসরি Chrome/Safari ব্রাউজারেই এই
-            লিংকে ঢুকে লগইন করে পেমেন্ট সম্পন্ন করুন। ভর্তি হওয়ার পর অ্যাপে ক্লাস
-            করতে পারবেন।
+            লিংকে ঢুকে পেমেন্ট সম্পন্ন করুন। পেমেন্ট বা কিস্তিতে কোনো সমস্যা হলে অন্য
+            হেল্পলাইন নয়—সরাসরি আমাদের <strong>WhatsApp</strong> বাটনে মেসেজ দিন!
           </span>
         </p>
       )}
