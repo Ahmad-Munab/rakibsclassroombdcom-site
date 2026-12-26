@@ -415,6 +415,12 @@ export default async function CourseDetailPage({
     .slice(0, 3);
 
   const isFree = course.discountedPrice <= 0;
+  const hasFreeGiftBundle =
+    !isFree &&
+    course.discountedPrice >= 9000 &&
+    (category?.slug === "class-6-8" ||
+      category?.slug === "class-9" ||
+      category?.slug === "class-10");
   const pricing = getStackedPriceBreakdown(course);
   const rich = getRichAcademicDetails(
     category?.slug || "",
@@ -618,6 +624,59 @@ export default async function CourseDetailPage({
                 </div>
 
                 {/* Exclusive RCSAVE Self-Serve Free Bonus Pack */}
+                {hasFreeGiftBundle && (
+                  <div className="rc-beam-wrap-gold rounded-3xl shadow-lg shadow-amber-500/15">
+                    <div className="relative z-10 rounded-[calc(1.5rem-2px)] bg-gradient-to-br from-amber-50 via-[var(--bg-card)] to-emerald-50/70 [html[data-theme='dark']_&]:from-[#1a1508] [html[data-theme='dark']_&]:via-[#141414] [html[data-theme='dark']_&]:to-[#071f17] p-5 sm:p-6">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3 py-0.5 text-[11px] font-black uppercase tracking-wider text-slate-950 shadow-sm">
+                            🎁 ফ্রি এক্সক্লুসিভ গিফট
+                          </span>
+                          <h2 className="mt-1.5 text-lg sm:text-xl font-black text-[var(--text-primary)]">
+                            বান্ডেলের সাথে যা ফ্রি পাচ্ছো!
+                          </h2>
+                          <p className="text-xs text-[var(--text-muted)]">
+                            কুরিয়ারে পাঠানো হবে — চেকআউটে বা কেনার পরে ঠিকানা দিলেই হবে।
+                          </p>
+                        </div>
+                        <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-extrabold text-emerald-700 [html[data-theme='dark']_&]:text-emerald-300">
+                          🚚 সারাদেশে কুরিয়ারে ডেলিভারি
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-4 items-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 shadow-sm">
+                        <div className="overflow-hidden rounded-xl bg-[var(--bg-soft)] aspect-[4/3]">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src="https://assets.codervai.com/cdn-cgi/image/width=600,quality=80,fit=scale-down,format=auto,onerror=redirect/gifts/1795626668742-h84t1t-cropped-image.webp"
+                            alt="Rakib's Classroom Official Hoodie + Water Bottle Free Gift"
+                            loading="lazy"
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <h3 className="text-base sm:text-lg font-black text-[var(--text-primary)]">
+                            Official Hoodie + Water Bottle
+                          </h3>
+                          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                            এই ফুল একাডেমিক বান্ডেলে ভর্তি হলেই পাচ্ছো{" "}
+                            <strong>Rakib&apos;s Classroom-এর প্রিমিয়াম হুডি + ওয়াটার বোটল</strong>{" "}
+                            সম্পূর্ণ ফ্রি—সরাসরি তোমার বাসার ঠিকানায় কুরিয়ার করে পাঠানো হবে!
+                          </p>
+                          <div className="flex flex-wrap gap-2 pt-1">
+                            <span className="rounded-lg bg-emerald-500/15 px-2.5 py-1 text-[11px] font-extrabold text-emerald-700 [html[data-theme='dark']_&]:text-emerald-300">
+                              ✓ ১০০% ফ্রি গিফট
+                            </span>
+                            <span className="rounded-lg bg-sky-500/15 px-2.5 py-1 text-[11px] font-extrabold text-sky-700 [html[data-theme='dark']_&]:text-sky-300">
+                              ✓ হোম ডেলিভারি
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/[0.08] via-[var(--bg-card)] to-sky-500/[0.06] p-5 space-y-2.5">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
                     <Sparkles className="h-3 w-3" />
@@ -680,6 +739,11 @@ export default async function CourseDetailPage({
                           <div className="relative z-10 rounded-[calc(1rem-2px)] bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 px-4 py-2.5 text-center text-sm font-black text-white">
                             🔥 এই কোর্সে মোট ৳{pricing.totalExtraSavings.toLocaleString("en-US")} পর্যন্ত ছাড়!
                           </div>
+                        </div>
+                      )}
+                      {hasFreeGiftBundle && (
+                        <div className="rounded-xl border border-amber-400/50 bg-amber-400/15 px-3.5 py-2 text-center text-xs font-black text-amber-900 [html[data-theme='dark']_&]:text-amber-300">
+                          🎁 সাথে ফ্রি: Official Hoodie + Water Bottle (🚚 কুরিয়ারে ডেলিভারি!)
                         </div>
                       )}
                       {/* Package Selector Visual: Course Only + Course + Books with Rotating Gold Beam */}
