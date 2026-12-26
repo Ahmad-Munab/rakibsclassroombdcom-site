@@ -97,8 +97,23 @@ export async function getStorefrontData(options?: {
       ? catRows
       : catRows.filter((c) => c.isActive);
 
+    const THUMBNAIL_OVERRIDES: Record<string, string> = {
+      "acs-class-9-physics":
+        "https://assets.codervai.com/courses/1798106562715-qb7jtz-Class_9.webp",
+      "acs-class-10-physics":
+        "https://assets.codervai.com/courses/1798106502236-a3mdl5-Class_10.webp",
+    };
+
+    const normalizedCourses: Course[] = courseRows.map((c) => {
+      const fixedThumb = THUMBNAIL_OVERRIDES[c.slug];
+      if (fixedThumb && (!c.thumbnailUrl || c.thumbnailUrl.includes("1795375743482") || c.thumbnailUrl.includes("1795378621805"))) {
+        return { ...c, thumbnailUrl: fixedThumb };
+      }
+      return c;
+    });
+
     const coursesByCat = new Map<number, Course[]>();
-    for (const course of courseRows) {
+    for (const course of normalizedCourses) {
       const list = coursesByCat.get(course.categoryId) ?? [];
       list.push(course);
       coursesByCat.set(course.categoryId, list);
@@ -118,8 +133,8 @@ export async function getStorefrontData(options?: {
 
     return {
       categories: categoriesWithCourses,
-      allCourses: courseRows,
-      featuredCourses: courseRows.filter((c) => c.isFeatured),
+      allCourses: normalizedCourses,
+      featuredCourses: normalizedCourses.filter((c) => c.isFeatured),
       settings: normalizedSettings,
       dbConnected: true,
     };

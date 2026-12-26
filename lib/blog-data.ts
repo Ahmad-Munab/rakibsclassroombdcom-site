@@ -440,4 +440,74 @@ export const BLOG_POSTS: BlogPost[] = [
     ctaText: "বাংলা ব্যঞ্জন ৫.০ কোর্স ও অফার দেখুন",
     ctaHref: "/courses/hsc-28-by-abida-apu",
   },
+  {
+    slug: "hsc-28-pcmb-full-vs-1st-year-bundle-comparison-2027",
+    coverSlug: "hsc-28-pcmb-full",
+    title:
+      "HSC 28 PCMB Full (1st + 2nd Year) নাকি 1st Year Full — কোন বান্ডেল নিলে বেশি লাভ?",
+    excerpt:
+      "HSC 28 বিজ্ঞান বিভাগের শিক্ষার্থীরা প্রায়ই কনফিউজড হয় ২ বছরের PCMB Full বান্ডেল নেবে নাকি শুধু 1st Year Full। খরচ, সাইকেল সংখ্যা ও RCSAVE ডিসকাউন্টের পূর্ণ তুলনা।",
+    category: "HSC 28",
+    readTime: "৩ মিনিট পড়া",
+    publishedAt: "2026-12-26",
+    keywords: [
+      "hsc 28 pcmb full",
+      "hsc 28 pcmb 1st year full",
+      "rakib's classroom hsc 28",
+      "acs hsc 28 bundle discount",
+      "RCSAVE",
+    ],
+    sections: [
+      {
+        heading: "১ম বর্ষ বান্ডেল বনাম ২ বছরের ফুল বান্ডেলের পার্থক্য",
+        paragraphs: [
+          "HSC 28 PCMB 1st Year Full বান্ডেলে Physics, Chemistry, Higher Math ও Biology-এর ১ম পত্রের সব ১২টি একাডেমিক সাইকেল একসাথে পাওয়া যায়। অন্যদিকে PCMB Full (1st + 2nd Year) বান্ডেলে ১ম ও ২য় পত্রের সব ২৪টি সাইকেল একসাথে নেওয়ায় আলাদা আলাদা কেনার চেয়ে কয়েক হাজার টাকা সাশ্রয় হয়।",
+          "আর বাংলা, ইংরেজি ও ICT-সহ সব ২৬+ সাইকেল একসাথে চাইলে PCMB + EBI Full বান্ডেলটি সবচেয়ে সেরা চয়েস।",
+        ],
+      },
+      {
+        heading: "সর্বোচ্চ ছাড়ে কীভাবে ভর্তি হবে?",
+        paragraphs: [
+          "আমাদের অফিশিয়াল পার্টনার কোড RCSAVE ব্যবহার করলে HSC 28-এর সব মাল্টি-সাবজেক্ট ফুল বান্ডেলে অ্যাকাডেমির সর্বোচ্চ ইনস্ট্যান্ট ডিসকাউন্ট অটো-অ্যাপ্লাই হয়। যেকোনো কনফিউশনে সরাসরি আমাদের WhatsApp-এ মেসেজ দাও।",
+        ],
+      },
+    ],
+    ctaText: "HSC 28 PCMB Full বান্ডেল দেখুন",
+    ctaHref: "/courses/hsc-28-pcmb-full",
+  },
+  {
+    slug: "class-10-science-pcmmb-physics-academic-course-2027-guide",
+    coverSlug: "acs-class-10-science-full",
+    title:
+      "ক্লাস ১০ বিজ্ঞান, PCMMB ও পদার্থবিজ্ঞান একাডেমিক কোর্স ২০২৭: সিলেবাস, ফি ও সর্বোচ্চ ছাড়",
+    excerpt:
+      "দশম শ্রেণির শিক্ষার্থীদের জন্য Class 10 Science Full, PCMMB বান্ডেল এবং একক পদার্থবিজ্ঞান (Physics) কোর্সের সম্পূর্ণ তুলনা, ৫০% কিস্তি ও RCSAVE ডিসকাউন্ট গাইড।",
+    category: "Class 10",
+    readTime: "৩ মিনিট পড়া",
+    publishedAt: "2026-12-26",
+    keywords: [
+      "class 10 science academic course 2027",
+      "class 10 pcmmb bundle",
+      "class 10 physics rakibs classroom",
+      "rakibs classroom class 10",
+      "RCSAVE",
+    ],
+    sections: [
+      {
+        heading: "ক্লাস ১০-এ কোন প্যাকেজটি তোমার জন্য সেরা?",
+        paragraphs: [
+          "তুমি যদি বাংলা, ইংরেজি, ICT, BGS-সহ বিজ্ঞান বিভাগের সব বিষয় এক কোর্সে গুছিয়ে পড়তে চাও, তাহলে ক্লাস ১০ Science ফুল একাডেমিক কোর্স ২০২৭ সেরা। আর শুধু Physics, Chemistry, Higher Math, General Math ও Biology চাইলে PCMMB বান্ডেলটি দারুণ বাজেট-ফ্রেন্ডলি।",
+          "যারা শুধু নির্দিষ্ট একটি বিষয় (যেমন ১০ম শ্রেণি পদার্থবিজ্ঞান, রসায়ন বা জীববিজ্ঞান) দুর্বলতা কাটাতে চাও, তাদের জন্য আলাদা একক সাবজেক্ট কোর্সও রয়েছে।",
+        ],
+      },
+      {
+        heading: "EARLYBIRD + Ex-ACS + RCSAVE একসাথে সর্বোচ্চ ছাড়!",
+        paragraphs: [
+          "ক্লাস ১০ ফুল কোর্সগুলোতে EARLYBIRD ও Ex-ACS ছাড়ের পাশাপাশি আমাদের RCSAVE কোডে অ্যাকাডেমির সর্বোচ্চ পার্টনার ডিসকাউন্ট স্ট্যাক হয় এবং ৫০%+৫০% কিস্তি সুবিধাও রয়েছে।",
+        ],
+      },
+    ],
+    ctaText: "ক্লাস ১০ সকল কোর্স ও অফার দেখুন",
+    ctaHref: "/courses?category=class-10",
+  },
 ];

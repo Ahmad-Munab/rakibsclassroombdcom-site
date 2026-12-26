@@ -486,8 +486,8 @@ export default async function CourseDetailPage({
       />
       <Navbar settings={data.settings} />
 
-      <main className="flex-1 pt-24 pb-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <main className="flex-1 pt-20 sm:pt-24 pb-28 lg:pb-20">
+        <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <div className="mb-6 flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
             <Link
@@ -842,6 +842,45 @@ export default async function CourseDetailPage({
         featuredCourses={data.featuredCourses}
       />
       <FloatingWhatsapp whatsappNumber={data.settings.whatsappNumber} />
+
+      {/* Mobile Sticky Quick-Enroll + WhatsApp Action Bar */}
+      <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur-xl px-3 py-2.5 shadow-[0_-8px_24px_rgba(15,23,42,0.12)]">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[10px] font-bold text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400 leading-none">
+              {isFree ? "সম্পূর্ণ ফ্রি" : `কোড: ${AFFILIATE_CODE}`}
+            </p>
+            <p className="mt-0.5 text-base font-black text-[var(--text-primary)] tabular-nums leading-tight">
+              {isFree ? "৳0" : formatBDT(pricing.lowestEffectivePrice)}
+              {!isFree && pricing.officialPrice > pricing.lowestEffectivePrice && (
+                <span className="ml-1.5 text-[11px] font-semibold text-[var(--text-muted)] line-through">
+                  {formatBDT(pricing.officialPrice)}
+                </span>
+              )}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1 rounded-xl bg-[#25D366] px-3 py-2.5 text-xs font-black text-[#052e16] shadow-sm"
+            >
+              <MessageCircle className="h-4 w-4 fill-current" />
+              <span>WhatsApp</span>
+            </a>
+            <a
+              href={buyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1 rounded-xl bg-emerald-600 px-3.5 py-2.5 text-xs font-black text-white shadow-sm"
+            >
+              <span>ভর্তি হোন →</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
