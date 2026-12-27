@@ -27,6 +27,7 @@ import { Footer } from "@/components/footer";
 import { FloatingWhatsapp } from "@/components/floating-whatsapp";
 import { CopyCodeGo } from "@/components/copy-code-go";
 import { CourseCard } from "@/components/course-card";
+import { OfferCountdown } from "@/components/offer-countdown";
 
 export const dynamic = "force-dynamic";
 
@@ -738,6 +739,7 @@ export default async function CourseDetailPage({
                   <p className="text-3xl font-black text-green-500">সম্পূর্ণ ফ্রি!</p>
                 ) : (
                   <div className="space-y-2">
+                    <OfferCountdown variant="badge" />
                     {/* Clean Main-Site Style Package Box */}
                     <div className="rounded-2xl border-2 border-[var(--text-primary)]/15 bg-[var(--bg-soft)] p-3.5 flex items-center justify-between">
                       <div>

@@ -20,6 +20,7 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsapp } from "@/components/floating-whatsapp";
 import { CopyCodeGo } from "@/components/copy-code-go";
+import { OfferCountdown } from "@/components/offer-countdown";
 
 export const dynamic = "force-dynamic";
 
@@ -141,9 +142,12 @@ export default async function PromoCodePage() {
           {/* Hero Coupon Box */}
           <section className="rounded-3xl border border-[var(--border-subtle)] bg-[#0a0a0a] text-white p-6 sm:p-10 shadow-2xl relative overflow-hidden">
             <div className="relative z-10 max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-500/35 px-3.5 py-1 text-xs font-bold text-emerald-400 mb-4">
-                <ShieldCheck className="h-4 w-4" />
-                100% Verified Official Partner · 2027 Active
+              <div className="flex flex-wrap items-center gap-2 mb-4">
+                <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-500/35 px-3.5 py-1 text-xs font-bold text-emerald-400">
+                  <ShieldCheck className="h-4 w-4" />
+                  100% Verified Official Partner · 2027 Active
+                </div>
+                <OfferCountdown variant="banner" />
               </div>
 
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">

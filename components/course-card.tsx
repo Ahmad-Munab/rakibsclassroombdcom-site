@@ -6,6 +6,7 @@ import {
   ensureRefLink,
   getStackedPriceBreakdown,
 } from "@/lib/affiliate-config";
+import { OfferCountdown } from "@/components/offer-countdown";
 import type { Course } from "@/db/schema";
 
 interface CourseCardProps {
@@ -119,15 +120,18 @@ export function CourseCard({
                 )}
               </span>
             ) : (
-              <div className="flex flex-col">
-                <span className="text-lg font-black text-[var(--text-primary)] tabular-nums leading-tight">
-                  {formatBDT(pricing.lowestEffectivePrice)}
-                  {pricing.officialPrice > pricing.lowestEffectivePrice && (
-                    <span className="text-xs text-[var(--text-muted)] font-medium line-through ml-1.5">
-                      {formatBDT(pricing.officialPrice)}
-                    </span>
-                  )}
-                </span>
+              <div className="flex flex-col gap-0.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-lg font-black text-[var(--text-primary)] tabular-nums leading-tight">
+                    {formatBDT(pricing.lowestEffectivePrice)}
+                    {pricing.officialPrice > pricing.lowestEffectivePrice && (
+                      <span className="text-xs text-[var(--text-muted)] font-medium line-through ml-1">
+                        {formatBDT(pricing.officialPrice)}
+                      </span>
+                    )}
+                  </span>
+                  <OfferCountdown variant="compact" />
+                </div>
                 {isKistiEligible ? (
                   <span className="text-[10px] font-extrabold text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
                     💳 ৬০% কিস্তিতে আজ মাত্র {formatBDT(kistiTodayAmount)}
