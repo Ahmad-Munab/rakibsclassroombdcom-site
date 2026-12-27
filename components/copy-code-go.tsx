@@ -37,19 +37,21 @@ export function CopyCodeGo({
     }
   };
 
-  const handleCopyAndGo = async () => {
+  const handleCopyAndGo = () => {
     try {
       const w = window as unknown as { gtag?: (...args: unknown[]) => void };
       w.gtag?.("event", "enroll_click", {
         code: AFFILIATE_CODE,
         target_url: targetUrl,
       });
-      await navigator.clipboard.writeText(AFFILIATE_CODE);
+      if (navigator.clipboard?.writeText) {
+        void navigator.clipboard.writeText(AFFILIATE_CODE).catch(() => {});
+      }
       setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
     } catch {
       // ignore
     }
-    window.open(targetUrl, "_blank", "noopener,noreferrer");
   };
 
   const padding =
@@ -84,14 +86,16 @@ export function CopyCodeGo({
 
       <div className="flex flex-wrap items-center gap-2.5">
         <div className="rc-beam-wrap rounded-xl shadow-lg shadow-emerald-600/25">
-          <button
-            type="button"
+          <a
+            href={targetUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={handleCopyAndGo}
             className={`relative z-10 inline-flex items-center justify-center gap-2 rounded-[calc(0.75rem-2px)] bg-gradient-to-r from-emerald-600 to-green-600 font-extrabold text-white transition hover:from-emerald-700 hover:to-green-700 active:scale-[0.98] cursor-pointer ${padding}`}
           >
             <span>{copied ? `কোড কপি হয়েছে! ব্রাউজারে ওপেন হচ্ছে...` : label}</span>
             <ArrowRight className="h-4 w-4" />
-          </button>
+          </a>
         </div>
 
         <button

@@ -813,32 +813,73 @@ export default async function CourseDetailPage({
                   )}
                 </div>
 
-                {/* BOLD কিস্তি (Installment) সুবিধা — Rotating Light Beam Border */}
-                {!isFree && course.discountedPrice >= 3000 && (
-                  <div className="rc-beam-wrap rounded-2xl shadow-md">
-                    <div className="relative z-10 rounded-[calc(1rem-2px)] bg-gradient-to-br from-[#eff6ff] via-[var(--bg-card)] to-[#ecfdf5] [html[data-theme='dark']_&]:from-[#0f172a] [html[data-theme='dark']_&]:to-[#064e3b]/50 p-4 space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-full bg-[#1d4ed8] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
-                          কিস্তি সুবিধা চালু আছে
-                        </span>
-                        <span className="text-xs font-black text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
-                          ৫০% + ৫০%
-                        </span>
+                {/* Official 60/40 কিস্তি (Class 6-10) OR Smart Budget Saver (HSC 28 High-Ticket) */}
+                {!isFree &&
+                  course.discountedPrice >= 6000 &&
+                  category?.slug !== "hsc-28" && (
+                    <div className="rc-beam-wrap rounded-2xl shadow-md">
+                      <div className="relative z-10 rounded-[calc(1rem-2px)] bg-gradient-to-br from-[#eff6ff] via-[var(--bg-card)] to-[#ecfdf5] [html[data-theme='dark']_&]:from-[#0f172a] [html[data-theme='dark']_&]:to-[#064e3b]/50 p-4 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="rounded-full bg-[#1d4ed8] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+                            অফিশিয়াল কিস্তি চালু আছে
+                          </span>
+                          <span className="text-xs font-black text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
+                            ৬০% + ৪০%
+                          </span>
+                        </div>
+                        <p className="text-xs sm:text-sm font-extrabold text-[var(--text-primary)] leading-snug">
+                          এখন মাত্র{" "}
+                          <span className="text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
+                            {formatBDT(Math.round(pricing.officialPrice * 0.6))}
+                          </span>{" "}
+                          (৬০%) দিয়েই ক্লাস শুরু করো!
+                        </p>
+                        <p className="text-[11px] font-semibold text-[var(--text-secondary)] leading-relaxed">
+                          বাকি <strong>৪০% পরে পরিশোধ</strong> করতে পারবে +{" "}
+                          <strong>{AFFILIATE_CODE}</strong> পার্টনার ডিসকাউন্টও পাবে।
+                          পার্সোনাল কিস্তি লিংকের জন্য নিচের WhatsApp বাটনে নক দাও!
+                        </p>
                       </div>
-                      <p className="text-xs sm:text-sm font-extrabold text-[var(--text-primary)] leading-snug">
-                        এখন মাত্র{" "}
-                        <span className="text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
-                          {formatBDT(Math.round(pricing.lowestEffectivePrice / 2))}
-                        </span>{" "}
-                        দিয়েই ভর্তি হোন!
-                      </p>
-                      <p className="text-[11px] font-semibold text-[var(--text-secondary)] leading-relaxed">
-                        বাকি <strong>৫০% পরবর্তী ৩০ দিনের মধ্যে</strong> পরিশোধ করতে পারবেন।
-                        কিস্তিতে ভর্তি হতে নিচের WhatsApp বাটনে নক দিন!
-                      </p>
                     </div>
-                  </div>
-                )}
+                  )}
+
+                {!isFree &&
+                  category?.slug === "hsc-28" &&
+                  course.discountedPrice >= 9000 && (
+                    <div className="rc-beam-wrap rounded-2xl shadow-md">
+                      <div className="relative z-10 rounded-[calc(1rem-2px)] bg-gradient-to-br from-sky-50 via-[var(--bg-card)] to-emerald-50 [html[data-theme='dark']_&]:from-[#0c1a2e] [html[data-theme='dark']_&]:to-[#07261c] p-4 space-y-2.5">
+                        <span className="inline-block rounded-full bg-sky-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+                          💡 বাজেট কম? ছোট প্যাক দিয়ে শুরু করো!
+                        </span>
+                        <p className="text-xs font-bold text-[var(--text-secondary)] leading-relaxed">
+                          একসাথে ফুল বান্ডেল নিতে সমস্যা হলে কম বাজেটের অফিশিয়াল বান্ডেল দিয়ে
+                          আজই ক্লাস শুরু করতে পারো (কোড{" "}
+                          <strong className="font-mono text-[var(--text-primary)]">
+                            {AFFILIATE_CODE}
+                          </strong>{" "}
+                          অটো-অ্যাপ্লাই হবে):
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          <a
+                            href={`https://rakibsclassroom.com/bundles/hsc-28-ebi-full-hsc-combo-acs?ref=${AFFILIATE_CODE}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 text-xs font-extrabold text-emerald-800 [html[data-theme='dark']_&]:text-emerald-300 hover:bg-emerald-500/20 transition"
+                          >
+                            🔥 EBI Full Combo →
+                          </a>
+                          <a
+                            href={`https://rakibsclassroom.com/bundles/hsc-28-pcmb-1st-year-full?ref=${AFFILIATE_CODE}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-xl border border-sky-500/35 bg-sky-500/10 px-3 py-2 text-xs font-extrabold text-sky-800 [html[data-theme='dark']_&]:text-sky-300 hover:bg-sky-500/20 transition"
+                          >
+                            📘 PCMB 1st Year →
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
                 <CopyCodeGo
                   href={buyUrl}

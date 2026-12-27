@@ -165,6 +165,52 @@ export default async function PromoCodePage() {
                 />
               </div>
 
+              {/* 1-Click Direct Affiliate Links for Hottest Courses (Fixes 11s bounce on /promo-code) */}
+              <div className="mt-6 rounded-2xl border border-white/15 bg-white/[0.05] p-4">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-400 mb-2.5">
+                  ⚡ সরাসরি কোর্সে ঢুকে RCSAVE অটো-অ্যাপ্লাই করুন (১ ক্লিকেই):
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    {
+                      label: "🔥 HSC 28 EBI Full Combo",
+                      href: `https://rakibsclassroom.com/bundles/hsc-28-ebi-full-hsc-combo-acs?ref=${AFFILIATE_CODE}`,
+                    },
+                    {
+                      label: "🎓 Class 9 Science",
+                      href: `https://rakibsclassroom.com/bundles/acs-class-9-science-full?ref=${AFFILIATE_CODE}`,
+                    },
+                    {
+                      label: "🎓 Class 10 Science",
+                      href: `https://rakibsclassroom.com/bundles/acs-class-10-science-full?ref=${AFFILIATE_CODE}`,
+                    },
+                    {
+                      label: "🚀 HSC 28 PCMB Full",
+                      href: `https://rakibsclassroom.com/bundles/hsc-28-pcmb-full?ref=${AFFILIATE_CODE}`,
+                    },
+                    {
+                      label: "📚 Class 6–8 Full",
+                      href: `https://rakibsclassroom.com/courses/acs-class8?ref=${AFFILIATE_CODE}`,
+                    },
+                    {
+                      label: "🎯 SSC 27 Science",
+                      href: `https://rakibsclassroom.com/courses/smc27?ref=${AFFILIATE_CODE}`,
+                    },
+                  ].map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-white transition hover:bg-emerald-500/30"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-emerald-300" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+
               <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-white/60">
                 <a
                   href={AFFILIATE_PUBLIC_PAGE}
