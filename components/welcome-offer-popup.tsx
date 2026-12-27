@@ -38,16 +38,16 @@ const POPUP_TEACHERS = [
       "https://assets.codervai.com/cdn-cgi/image/width=600,quality=85,fit=scale-down,format=auto,onerror=redirect/teachers/1789486025697-cropped-image.webp",
   },
   {
-    name: "আবিদা পারভীন আপু",
-    meta: "ঢাবি · বাংলা ব্যঞ্জন ৫.০",
-    imageUrl:
-      "https://assets.codervai.com/courses/1794843637610-Abida_Course_thum-02.webp",
-  },
-  {
     name: "সঞ্জয় দাদা",
     meta: "BUET · Chemistry Panel",
     imageUrl:
       "https://assets.codervai.com/cdn-cgi/image/width=600,quality=85,fit=scale-down,format=auto,onerror=redirect/teachers/1785781376675-cropped-image.webp",
+  },
+  {
+    name: "শুভ্র ভাইয়া",
+    meta: "ShSMC · Biology Expert",
+    imageUrl:
+      "https://assets.codervai.com/cdn-cgi/image/width=600,quality=85,fit=scale-down,format=auto,onerror=redirect/teachers/1785781349518-cropped-image.webp",
   },
 ];
 
