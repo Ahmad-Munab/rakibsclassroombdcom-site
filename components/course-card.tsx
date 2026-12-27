@@ -21,6 +21,13 @@ export function CourseCard({
 }: CourseCardProps) {
   const isFree = course.discountedPrice <= 0;
   const pricing = getStackedPriceBreakdown(course);
+  const hay = `${course.slug} ${course.title}`.toLowerCase();
+  const isKistiEligible =
+    !isFree &&
+    course.discountedPrice >= 6000 &&
+    !hay.includes("hsc") &&
+    !hay.includes("pcmb");
+  const kistiTodayAmount = Math.round(pricing.officialPrice * 0.6);
 
   const defaultWaMsg = isFree
     ? `আসসালামু আলাইকুম! আমি "${course.title}" ফ্রি কোর্সটি সম্পর্কে জানতে চাই।`
@@ -121,10 +128,16 @@ export function CourseCard({
                     </span>
                   )}
                 </span>
-                {pricing.totalExtraSavings > 0 && (
-                  <span className="text-[10px] font-semibold text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">
-                    কুপন + {AFFILIATE_CODE} সহ সর্বনিম্ন প্রাইস
+                {isKistiEligible ? (
+                  <span className="text-[10px] font-extrabold text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
+                    💳 ৬০% কিস্তিতে আজ মাত্র {formatBDT(kistiTodayAmount)}
                   </span>
+                ) : (
+                  pricing.totalExtraSavings > 0 && (
+                    <span className="text-[10px] font-semibold text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">
+                      🔒 সর্বোচ্চ ছাড় আনলক: WhatsApp / {AFFILIATE_CODE}
+                    </span>
+                  )
                 )}
               </div>
             )}

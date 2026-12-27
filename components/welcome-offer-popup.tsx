@@ -99,11 +99,13 @@ export function WelcomeOfferPopup() {
 
   const handleClose = () => setOpen(false);
 
-  const handleWhatsAppConnect = () => {
+  const waPopupHref = buildWhatsAppUrl(
+    DEFAULT_WHATSAPP_NUMBER,
+    `আসসালামু আলাইকুম! আমি ${selectedBatch.label} ব্যাচের স্টুডেন্ট। Rakib's Classroom-এর কোর্সে সর্বোচ্চ এক্সক্লুসিভ ডিসকাউন্ট (${AFFILIATE_CODE}) ও ৬০/৪০ কিস্তিতে ভর্তি হতে চাই।`
+  );
+
+  const handleWhatsAppTrack = () => {
     trackEvent("popup_whatsapp_lead", { batch: selectedBatch.label });
-    const msg = `আসসালামু আলাইকুম! আমি ${selectedBatch.label} ব্যাচের স্টুডেন্ট। Rakib's Classroom-এর কোর্সে সর্বোচ্চ এক্সক্লুসিভ ডিসকাউন্ট (${AFFILIATE_CODE}) ও ৫০% কিস্তিতে ভর্তি হতে চাই।`;
-    const url = buildWhatsAppUrl(DEFAULT_WHATSAPP_NUMBER, msg);
-    window.open(url, "_blank", "noopener,noreferrer");
     setOpen(false);
   };
 
@@ -156,33 +158,63 @@ export function WelcomeOfferPopup() {
             <X className="h-4 w-4" />
           </button>
 
-          {/* Left/Top HUGE Full-Bleed Real Teacher Portrait */}
-          <div className="relative h-52 sm:h-auto sm:min-h-[360px] bg-slate-900 overflow-hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={teacher.imageUrl}
-              alt={teacher.name}
-              className="h-full w-full object-cover object-top"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/25 to-transparent" />
-
-            <div className="absolute top-3 left-3 z-10">
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-slate-950 shadow">
-                <ShieldCheck className="h-3 w-3" />
-                RCSAVE Official
-              </span>
+          {/* Left/Top Teacher Showcase — Mobile: crisp uncropped side-by-side header; Desktop: full-bleed portrait */}
+          <div className="relative bg-gradient-to-br from-slate-900 via-[#0f172a] to-[#064e3b] overflow-hidden">
+            {/* Mobile uncropped card layout (prevents face/head cropping on small screens) */}
+            <div className="flex sm:hidden items-center gap-3.5 p-3.5 pr-11">
+              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border-2 border-amber-400/70 bg-slate-800 shadow-md">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={teacher.imageUrl}
+                  alt={teacher.name}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <div className="min-w-0 text-white space-y-1">
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-slate-950">
+                  <ShieldCheck className="h-2.5 w-2.5" />
+                  RCSAVE Official
+                </span>
+                <p className="text-sm font-black leading-tight truncate">
+                  {teacher.name}
+                </p>
+                <p className="text-[11px] text-white/80 font-semibold leading-snug line-clamp-1">
+                  {teacher.meta}
+                </p>
+                <p className="inline-block rounded-md bg-emerald-500/90 px-2 py-0.5 text-[10px] font-black text-white">
+                  🔥 সর্বোচ্চ ছাড় + ৬০/৪০ কিস্তি!
+                </p>
+              </div>
             </div>
 
-            <div className="absolute inset-x-0 bottom-0 p-4 text-white z-10">
-              <p className="text-base sm:text-lg font-black leading-tight drop-shadow">
-                {teacher.name}
-              </p>
-              <p className="text-[11px] text-white/85 font-semibold">
-                {teacher.meta}
-              </p>
-              <p className="mt-1.5 inline-block rounded-lg bg-emerald-500/90 px-2 py-0.5 text-[10px] font-black text-white shadow">
-                🔥 সর্বোচ্চ ৳৫,০০০ পর্যন্ত ছাড় + ৫০% কিস্তি!
-              </p>
+            {/* Desktop full-bleed teacher portrait */}
+            <div className="hidden sm:block relative h-full min-h-[360px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={teacher.imageUrl}
+                alt={teacher.name}
+                className="h-full w-full object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/25 to-transparent" />
+
+              <div className="absolute top-3 left-3 z-10">
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-slate-950 shadow">
+                  <ShieldCheck className="h-3 w-3" />
+                  RCSAVE Official
+                </span>
+              </div>
+
+              <div className="absolute inset-x-0 bottom-0 p-4 text-white z-10">
+                <p className="text-lg font-black leading-tight drop-shadow">
+                  {teacher.name}
+                </p>
+                <p className="text-[11px] text-white/85 font-semibold">
+                  {teacher.meta}
+                </p>
+                <p className="mt-1.5 inline-block rounded-lg bg-emerald-500/90 px-2 py-0.5 text-[10px] font-black text-white shadow">
+                  🔥 সর্বোচ্চ ৳৫,০০০ পর্যন্ত ছাড় + ৬০/৪০ কিস্তি!
+                </p>
+              </div>
             </div>
           </div>
 
@@ -237,16 +269,18 @@ export function WelcomeOfferPopup() {
               })}
             </div>
 
-            {/* PRIMARY WhatsApp-First CTA with Rotating Gold Light Beam */}
+            {/* PRIMARY WhatsApp-First CTA with Rotating Gold Light Beam (native <a> for Safari/in-app reliability) */}
             <div className="rc-beam-wrap-gold rounded-xl shadow-lg shadow-emerald-600/25">
-              <button
-                type="button"
-                onClick={handleWhatsAppConnect}
+              <a
+                href={waPopupHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleWhatsAppTrack}
                 className="relative z-10 w-full inline-flex items-center justify-center gap-2 rounded-[calc(0.75rem-2px)] bg-[#25D366] px-3.5 py-3 text-xs sm:text-sm font-black text-[#052e16] hover:opacity-95 active:scale-[0.99] transition cursor-pointer"
               >
                 <MessageCircle className="h-4 w-4 fill-current shrink-0" />
                 <span>WhatsApp-এ সর্বোচ্চ ছাড়ের লিংক নিন</span>
-              </button>
+              </a>
             </div>
 
             {/* Secondary CTA: Explore our classwise page */}
