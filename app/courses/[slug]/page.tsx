@@ -721,165 +721,99 @@ export default async function CourseDetailPage({
                 )}
               </div>
 
-              <div className="p-6 space-y-5">
-                <div>
+              <div className="p-5 space-y-4">
+                <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">
                     <ShieldCheck className="h-4 w-4" />
-                    Official Partner Checkout ({AFFILIATE_CODE})
+                    Official Partner ({AFFILIATE_CODE})
                   </span>
-
-                  {isFree ? (
-                    <p className="mt-2 text-3xl font-black text-green-500">
-                      সম্পূর্ণ ফ্রি!
-                    </p>
-                  ) : (
-                    <div className="mt-3 space-y-2.5">
-                      {pricing.totalExtraSavings > 0 && (
-                        <div className="rc-beam-wrap-gold rounded-2xl shadow-lg shadow-emerald-600/20">
-                          <div className="relative z-10 rounded-[calc(1rem-2px)] bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 px-4 py-2.5 text-center text-sm font-black text-white">
-                            🔥 এই কোর্সে মোট ৳{pricing.totalExtraSavings.toLocaleString("en-US")} পর্যন্ত ছাড়!
-                          </div>
-                        </div>
-                      )}
-                      {hasFreeGiftBundle && (
-                        <div className="rounded-xl border border-amber-400/50 bg-amber-400/15 px-3.5 py-2 text-center text-xs font-black text-amber-900 [html[data-theme='dark']_&]:text-amber-300">
-                          🎁 সাথে ফ্রি: Official Hoodie + Water Bottle (🚚 কুরিয়ারে ডেলিভারি!)
-                        </div>
-                      )}
-                      {/* Package Selector Visual: Course Only + Course + Books with Rotating Gold Beam */}
-                      <div className="rc-beam-wrap-gold rounded-2xl shadow-md shadow-amber-500/15">
-                        <div className="relative z-10 rounded-[calc(1rem-2px)] bg-gradient-to-r from-amber-50 via-[var(--bg-card)] to-emerald-50/70 [html[data-theme='dark']_&]:from-[#1a1608] [html[data-theme='dark']_&]:via-[#141414] [html[data-theme='dark']_&]:to-[#071f17] p-3.5 flex items-center justify-between">
-                          <div>
-                            <p className="text-xs font-black text-[var(--text-primary)]">
-                              Course Only (সর্বোচ্চ ছাড়সহ)
-                            </p>
-                            <p className="text-[11px] font-semibold text-[var(--text-muted)]">
-                              অফিশিয়াল <span className="line-through">{formatBDT(pricing.officialPrice)}</span> →
-                            </p>
-                          </div>
-                          <span className="text-2xl font-black text-emerald-700 [html[data-theme='dark']_&]:text-emerald-400 tabular-nums">
-                            {formatBDT(pricing.lowestEffectivePrice)}
-                          </span>
-                        </div>
-                      </div>
-
-                      {rich.booksAddonPrice > 0 && (
-                        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-soft)] p-3.5 flex items-center justify-between">
-                          <div>
-                            <p className="text-xs font-bold text-[var(--text-primary)]">
-                              Course + Books (প্রিন্টেড বইসহ)
-                            </p>
-                            <p className="text-[11px] text-[var(--text-muted)]">
-                              সারাদেশে হোম ডেলিভারিসহ
-                            </p>
-                          </div>
-                          <span className="text-lg font-extrabold text-[var(--text-primary)] tabular-nums">
-                            {formatBDT(
-                              pricing.lowestEffectivePrice +
-                                rich.booksAddonPrice
-                            )}
-                          </span>
-                        </div>
-                      )}
-
-                      {/* Transparent Stacked Savings Breakdown */}
-                      <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/8 p-3.5 space-y-1.5 text-xs">
-                        {pricing.earlyBirdDiscount > 0 && (
-                          <div className="flex items-center justify-between text-emerald-700 [html[data-theme='dark']_&]:text-emerald-300 font-semibold">
-                            <span className="inline-flex items-center gap-1">
-                              <Tag className="h-3.5 w-3.5" />
-                              আর্লি বার্ড কুপন ({EARLY_BIRD_CODE})
-                            </span>
-                            <span>-৳{pricing.earlyBirdDiscount.toLocaleString("en-US")}</span>
-                          </div>
-                        )}
-                        {pricing.exStudentDiscount > 0 && (
-                          <div className="flex items-center justify-between text-emerald-700 [html[data-theme='dark']_&]:text-emerald-300 font-semibold">
-                            <span>পুরাতন শিক্ষার্থী (Ex-ACS / AFS) ছাড়</span>
-                            <span>-৳{pricing.exStudentDiscount.toLocaleString("en-US")}</span>
-                          </div>
-                        )}
-                        {pricing.partnerDiscount > 0 && (
-                          <div className="flex items-center justify-between text-emerald-700 [html[data-theme='dark']_&]:text-emerald-300 font-semibold">
-                            <span className="inline-flex items-center gap-1">
-                              <Sparkles className="h-3.5 w-3.5" />
-                              পার্টনার কোড ({AFFILIATE_CODE})
-                            </span>
-                            <span>-৳{pricing.partnerDiscount} পর্যন্ত</span>
-                          </div>
-                        )}
-                      </div>
-                    </div>
+                  {!isFree && pricing.totalExtraSavings > 0 && (
+                    <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-black text-white">
+                      -৳{pricing.totalExtraSavings.toLocaleString("en-US")} ছাড়
+                    </span>
                   )}
                 </div>
 
-                {/* Official 60/40 কিস্তি (Class 6-10) OR Smart Budget Saver (HSC 28 High-Ticket) */}
-                {!isFree &&
-                  course.discountedPrice >= 6000 &&
-                  category?.slug !== "hsc-28" && (
-                    <div className="rc-beam-wrap rounded-2xl shadow-md">
-                      <div className="relative z-10 rounded-[calc(1rem-2px)] bg-gradient-to-br from-[#eff6ff] via-[var(--bg-card)] to-[#ecfdf5] [html[data-theme='dark']_&]:from-[#0f172a] [html[data-theme='dark']_&]:to-[#064e3b]/50 p-4 space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="rounded-full bg-[#1d4ed8] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
-                            অফিশিয়াল কিস্তি চালু আছে
-                          </span>
-                          <span className="text-xs font-black text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
-                            ৬০% + ৪০%
-                          </span>
-                        </div>
-                        <p className="text-xs sm:text-sm font-extrabold text-[var(--text-primary)] leading-snug">
-                          এখন মাত্র{" "}
-                          <span className="text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
-                            {formatBDT(Math.round(pricing.officialPrice * 0.6))}
-                          </span>{" "}
-                          (৬০%) দিয়েই ক্লাস শুরু করো!
+                {isFree ? (
+                  <p className="text-3xl font-black text-green-500">সম্পূর্ণ ফ্রি!</p>
+                ) : (
+                  <div className="space-y-2">
+                    {/* Clean Main-Site Style Package Box */}
+                    <div className="rounded-2xl border-2 border-[var(--text-primary)]/15 bg-[var(--bg-soft)] p-3.5 flex items-center justify-between">
+                      <div>
+                        <p className="text-xs font-extrabold text-[var(--text-primary)]">
+                          Course Only
                         </p>
-                        <p className="text-[11px] font-semibold text-[var(--text-secondary)] leading-relaxed">
-                          বাকি <strong>৪০% পরে পরিশোধ</strong> করতে পারবে +{" "}
-                          <strong>{AFFILIATE_CODE}</strong> পার্টনার ডিসকাউন্টও পাবে।
-                          পার্সোনাল কিস্তি লিংকের জন্য নিচের WhatsApp বাটনে নক দাও!
+                        <p className="text-[11px] text-[var(--text-muted)]">
+                          {pricing.earlyBirdDiscount > 0
+                            ? `${EARLY_BIRD_CODE} + ${AFFILIATE_CODE} সহ`
+                            : `কোড ${AFFILIATE_CODE} সহ`}
                         </p>
                       </div>
-                    </div>
-                  )}
-
-                {!isFree &&
-                  category?.slug === "hsc-28" &&
-                  course.discountedPrice >= 9000 && (
-                    <div className="rc-beam-wrap rounded-2xl shadow-md">
-                      <div className="relative z-10 rounded-[calc(1rem-2px)] bg-gradient-to-br from-sky-50 via-[var(--bg-card)] to-emerald-50 [html[data-theme='dark']_&]:from-[#0c1a2e] [html[data-theme='dark']_&]:to-[#07261c] p-4 space-y-2.5">
-                        <span className="inline-block rounded-full bg-sky-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
-                          💡 বাজেট কম? ছোট প্যাক দিয়ে শুরু করো!
+                      <div className="text-right">
+                        <span className="text-2xl font-black text-emerald-700 [html[data-theme='dark']_&]:text-emerald-400 tabular-nums">
+                          {formatBDT(pricing.lowestEffectivePrice)}
                         </span>
-                        <p className="text-xs font-bold text-[var(--text-secondary)] leading-relaxed">
-                          একসাথে ফুল বান্ডেল নিতে সমস্যা হলে কম বাজেটের অফিশিয়াল বান্ডেল দিয়ে
-                          আজই ক্লাস শুরু করতে পারো (কোড{" "}
-                          <strong className="font-mono text-[var(--text-primary)]">
-                            {AFFILIATE_CODE}
-                          </strong>{" "}
-                          অটো-অ্যাপ্লাই হবে):
-                        </p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          <a
-                            href={`https://rakibsclassroom.com/bundles/hsc-28-ebi-full-hsc-combo-acs?ref=${AFFILIATE_CODE}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 text-xs font-extrabold text-emerald-800 [html[data-theme='dark']_&]:text-emerald-300 hover:bg-emerald-500/20 transition"
-                          >
-                            🔥 EBI Full Combo →
-                          </a>
-                          <a
-                            href={`https://rakibsclassroom.com/bundles/hsc-28-pcmb-1st-year-full?ref=${AFFILIATE_CODE}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="rounded-xl border border-sky-500/35 bg-sky-500/10 px-3 py-2 text-xs font-extrabold text-sky-800 [html[data-theme='dark']_&]:text-sky-300 hover:bg-sky-500/20 transition"
-                          >
-                            📘 PCMB 1st Year →
-                          </a>
-                        </div>
+                        {pricing.officialPrice > pricing.lowestEffectivePrice && (
+                          <p className="text-[11px] font-semibold text-[var(--text-muted)] line-through tabular-nums">
+                            {formatBDT(pricing.officialPrice)}
+                          </p>
+                        )}
                       </div>
                     </div>
-                  )}
+
+                    {rich.booksAddonPrice > 0 && (
+                      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 flex items-center justify-between">
+                        <span className="text-xs font-bold text-[var(--text-secondary)]">
+                          Course + Books (হোম ডেলিভারি)
+                        </span>
+                        <span className="text-base font-extrabold text-[var(--text-primary)] tabular-nums">
+                          {formatBDT(pricing.lowestEffectivePrice + rich.booksAddonPrice)}
+                        </span>
+                      </div>
+                    )}
+
+                    {/* Compact 1-line Gift / Kisti Pills */}
+                    {hasFreeGiftBundle && (
+                      <p className="rounded-xl bg-amber-400/15 border border-amber-400/40 px-3 py-1.5 text-[11px] font-extrabold text-amber-900 [html[data-theme='dark']_&]:text-amber-300">
+                        🎁 ফ্রি গিফট: Official Hoodie + Water Bottle (কুরিয়ারে)
+                      </p>
+                    )}
+
+                    {course.discountedPrice >= 6000 && category?.slug !== "hsc-28" && (
+                      <div className="rounded-xl border border-[#1d4ed8]/30 bg-[#1d4ed8]/[0.07] px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                        <span className="font-extrabold text-[var(--text-primary)]">
+                          💳 ৬০/৪০ কিস্তি চালু আছে
+                        </span>
+                        <span className="font-black text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
+                          আজ মাত্র {formatBDT(Math.round(pricing.lowestEffectivePrice * 0.6))}
+                        </span>
+                      </div>
+                    )}
+
+                    {category?.slug === "hsc-28" && course.discountedPrice >= 9000 && (
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] pt-0.5">
+                        <span className="font-bold text-[var(--text-muted)]">কম বাজেটে:</span>
+                        <a
+                          href={`https://rakibsclassroom.com/bundles/hsc-28-ebi-full-hsc-combo-acs?ref=${AFFILIATE_CODE}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-lg bg-emerald-500/15 px-2 py-1 font-extrabold text-emerald-700 [html[data-theme='dark']_&]:text-emerald-300 hover:bg-emerald-500/25"
+                        >
+                          EBI Combo →
+                        </a>
+                        <a
+                          href={`https://rakibsclassroom.com/bundles/hsc-28-pcmb-1st-year-full?ref=${AFFILIATE_CODE}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-lg bg-sky-500/15 px-2 py-1 font-extrabold text-sky-700 [html[data-theme='dark']_&]:text-sky-300 hover:bg-sky-500/25"
+                        >
+                          PCMB 1st Year →
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 <CopyCodeGo
                   href={buyUrl}
@@ -887,27 +821,9 @@ export default async function CourseDetailPage({
                   label={
                     isFree
                       ? "ফ্রি কোর্সে জয়েন করুন"
-                      : `${AFFILIATE_CODE} কপি করে ব্রাউজারে ভর্তি হোন`
+                      : `${AFFILIATE_CODE} দিয়ে ভর্তি হোন`
                   }
                 />
-
-                <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
-                  <a
-                    href={waHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-sm font-bold text-[#052e16] hover:opacity-90 transition"
-                  >
-                    <MessageCircle className="h-4 w-4 fill-current" />
-                    WhatsApp-এ হেল্প / Assisted ভর্তি নিন
-                  </a>
-                  <Link
-                    href="/how-to-enroll"
-                    className="block text-center text-xs font-semibold text-[var(--rc-blue)] hover:underline"
-                  >
-                    কীভাবে EARLYBIRD + Ex-Student + RCSAVE একসাথে পাবেন? →
-                  </Link>
-                </div>
               </div>
             </aside>
           </div>
