@@ -13,11 +13,13 @@ import {
   EyeOff,
   FolderKanban,
   LogOut,
+  MessageCircle,
   Plus,
   Save,
   Settings,
   Trash2,
 } from "lucide-react";
+import { LeadFollowupTool } from "@/components/admin/lead-followup-tool";
 import { calculateDiscountedPrice, formatBDT } from "@/lib/utils";
 import type { Category, Course, SiteSettings } from "@/db/schema";
 import type { CategoryWithCourses } from "@/lib/data";
@@ -29,7 +31,7 @@ interface AdminDashboardProps {
   dbConnected: boolean;
 }
 
-type TabKey = "courses" | "categories" | "settings";
+type TabKey = "followup" | "courses" | "categories" | "settings";
 
 export function AdminDashboard({
   categories,
@@ -38,7 +40,7 @@ export function AdminDashboard({
   dbConnected,
 }: AdminDashboardProps) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<TabKey>("courses");
+  const [activeTab, setActiveTab] = useState<TabKey>("followup");
   const [statusMsg, setStatusMsg] = useState<{
     type: "ok" | "err";
     text: string;
@@ -369,6 +371,18 @@ export function AdminDashboard({
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
+          onClick={() => setActiveTab("followup")}
+          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition cursor-pointer ${
+            activeTab === "followup"
+              ? "bg-emerald-600 text-white"
+              : "border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)]"
+          }`}
+        >
+          <MessageCircle className="h-4 w-4" />
+          ⚡ Lead Follow-Up (WhatsApp + SMS)
+        </button>
+        <button
+          type="button"
           onClick={() => setActiveTab("courses")}
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition cursor-pointer ${
             activeTab === "courses"
@@ -404,6 +418,9 @@ export function AdminDashboard({
           WhatsApp ও সাইট সেটিংস
         </button>
       </div>
+
+      {/* TAB 0: LEAD FOLLOW-UP (WHATSAPP + SMS) */}
+      {activeTab === "followup" && <LeadFollowupTool courses={courses} />}
 
       {/* TAB 1: COURSES */}
       {activeTab === "courses" && (
