@@ -148,7 +148,9 @@ export default function RootLayout({
                   url: "https://www.rakibsclassroombd.com",
                   logo: {
                     "@type": "ImageObject",
-                    url: "https://cdn.rakibsclassroom.com/media/1779645739472-cropped-image.webp",
+                    url: "https://www.rakibsclassroombd.com/icon-192.png",
+                    width: 192,
+                    height: 192,
                   },
                   sameAs: ["https://rakibsclassroom.com/a/RCSAVE"],
                   contactPoint: {
