@@ -22,6 +22,8 @@ export function CourseCard({
 }: CourseCardProps) {
   const isFree = course.discountedPrice <= 0;
   const pricing = getStackedPriceBreakdown(course);
+  const strikePrice = Math.max(pricing.regularPrice, pricing.officialPrice);
+  const totalRealSavings = Math.max(0, strikePrice - pricing.lowestEffectivePrice);
   const hay = `${course.slug} ${course.title}`.toLowerCase();
   const isKistiEligible =
     !isFree &&
@@ -78,10 +80,10 @@ export function CourseCard({
           </span>
         )}
 
-        {!isFree && pricing.totalExtraSavings > 0 && (
+        {!isFree && totalRealSavings > 0 && (
           <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-3 py-1 text-xs font-black text-white shadow-lg shadow-emerald-700/30">
             <Sparkles className="h-3.5 w-3.5" />
-            ৳{pricing.totalExtraSavings.toLocaleString("en-US")} ছাড়!
+            ৳{totalRealSavings.toLocaleString("en-US")} ছাড়!
           </span>
         )}
       </Link>
@@ -124,9 +126,9 @@ export function CourseCard({
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-lg font-black text-[var(--text-primary)] tabular-nums leading-tight">
                     {formatBDT(pricing.lowestEffectivePrice)}
-                    {pricing.officialPrice > pricing.lowestEffectivePrice && (
+                    {strikePrice > pricing.lowestEffectivePrice && (
                       <span className="text-xs text-[var(--text-muted)] font-medium line-through ml-1">
-                        {formatBDT(pricing.officialPrice)}
+                        {formatBDT(strikePrice)}
                       </span>
                     )}
                   </span>

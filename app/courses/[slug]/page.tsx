@@ -697,7 +697,7 @@ export default async function CourseDetailPage({
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />
-                      <span>ভর্তি, এক্স-স্টুডেন্ট ভেরিফিকেশন ও ৫০% কিস্তি সাপোর্ট</span>
+                      <span>ভর্তি, এক্স-স্টুডেন্ট ভেরিফিকেশন ও ৬০/৪০ কিস্তি সাপোর্ট</span>
                     </li>
                   </ul>
                 </div>
@@ -728,11 +728,18 @@ export default async function CourseDetailPage({
                     <ShieldCheck className="h-4 w-4" />
                     Official Partner ({AFFILIATE_CODE})
                   </span>
-                  {!isFree && pricing.totalExtraSavings > 0 && (
-                    <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-black text-white">
-                      -৳{pricing.totalExtraSavings.toLocaleString("en-US")} ছাড়
-                    </span>
-                  )}
+                  {!isFree &&
+                    Math.max(pricing.regularPrice, pricing.officialPrice) >
+                      pricing.lowestEffectivePrice && (
+                      <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-black text-white">
+                        -৳
+                        {(
+                          Math.max(pricing.regularPrice, pricing.officialPrice) -
+                          pricing.lowestEffectivePrice
+                        ).toLocaleString("en-US")}{" "}
+                        মোট ছাড়
+                      </span>
+                    )}
                 </div>
 
                 {isFree ? (
@@ -740,25 +747,30 @@ export default async function CourseDetailPage({
                 ) : (
                   <div className="space-y-2">
                     <OfferCountdown variant="badge" />
-                    {/* Clean Main-Site Style Package Box */}
-                    <div className="rounded-2xl border-2 border-[var(--text-primary)]/15 bg-[var(--bg-soft)] p-3.5 flex items-center justify-between">
+                    {/* Clean Main-Site Style Package Box with Regular + Discounted Price */}
+                    <div className="rounded-2xl border-2 border-[var(--text-primary)]/15 bg-[var(--bg-soft)] p-3.5 flex items-center justify-between gap-2">
                       <div>
                         <p className="text-xs font-extrabold text-[var(--text-primary)]">
                           Course Only
                         </p>
                         <p className="text-[11px] text-[var(--text-muted)]">
-                          {pricing.earlyBirdDiscount > 0
-                            ? `${EARLY_BIRD_CODE} + ${AFFILIATE_CODE} সহ`
-                            : `কোড ${AFFILIATE_CODE} সহ`}
+                          {pricing.regularPrice > pricing.officialPrice
+                            ? `রেগুলার ${formatBDT(pricing.regularPrice)} · অফিশিয়াল ${formatBDT(pricing.officialPrice)}`
+                            : pricing.earlyBirdDiscount > 0
+                              ? `${EARLY_BIRD_CODE} + ${AFFILIATE_CODE} সহ`
+                              : `কোড ${AFFILIATE_CODE} সহ`}
                         </p>
                       </div>
-                      <div className="text-right">
+                      <div className="text-right shrink-0">
                         <span className="text-2xl font-black text-emerald-700 [html[data-theme='dark']_&]:text-emerald-400 tabular-nums">
                           {formatBDT(pricing.lowestEffectivePrice)}
                         </span>
-                        {pricing.officialPrice > pricing.lowestEffectivePrice && (
+                        {Math.max(pricing.regularPrice, pricing.officialPrice) >
+                          pricing.lowestEffectivePrice && (
                           <p className="text-[11px] font-semibold text-[var(--text-muted)] line-through tabular-nums">
-                            {formatBDT(pricing.officialPrice)}
+                            {formatBDT(
+                              Math.max(pricing.regularPrice, pricing.officialPrice)
+                            )}
                           </p>
                         )}
                       </div>
