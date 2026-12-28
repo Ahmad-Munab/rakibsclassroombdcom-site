@@ -9,34 +9,34 @@ export const dynamic = "force-dynamic";
 
 const CATEGORY_META: Record<string, { title: string; description: string }> = {
   "class-6-8": {
-    title: "Class 6, 7 & 8 Academic Course 2027 | Rakib's Classroom × ACS (৳২০০ ছাড়)",
+    title: "Class 6–8 Academic Course 2027",
     description:
-      "Rakib's Classroom × ACS ক্লাস ৬, ৭ ও ৮ ফুল ইয়ার একাডেমিক কোর্স ২০২৭। EARLYBIRD + Ex-AFS + RCSAVE কোডে সর্বোচ্চ ৳২,২০০ ছাড় ও ৫০%+৫০% কিস্তিতে ভর্তি হোন।",
+      "Rakib's Classroom × ACS Class 6, 7 & 8 Full Year Academic Course 2027. EARLYBIRD + RCSAVE instant discount, 60/40 Kisti & free Official Hoodie gift.",
   },
   "class-9": {
-    title: "Class 9 Academic Course 2027 (SSC 2028) | Rakib's Classroom × ACS (RCSAVE)",
+    title: "Class 9 Academic Course 2027 (SSC 28)",
     description:
-      "SSC 2028 ব্যাচের ক্লাস ৯ সায়েন্স, আর্টস ও কমার্স ফুল একাডেমিক কোর্স ২০২৭। EARLYBIRD + Ex-ACS + RCSAVE কোডে ৳২,২০০ পর্যন্ত ছাড় ও ৫০% কিস্তি সুবিধা।",
+      "Rakib's Classroom × ACS Class 9 Science, PCMMB, Arts & Commerce Academic Course 2027. EARLYBIRD + RCSAVE discount, 60/40 Kisti & free Hoodie + Water Bottle.",
   },
   "class-10": {
-    title: "Class 10 Academic Course 2027 (SSC 27) | Rakib's Classroom × ACS (RCSAVE)",
+    title: "Class 10 Academic Course 2027 (SSC 27)",
     description:
-      "ক্লাস ১০ বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা ফুল একাডেমিক কোর্স ২০২৭। EARLYBIRD + Ex-ACS + RCSAVE কোডে সর্বোচ্চ ছাড় ও ৫০%+৫০% কিস্তিতে ভর্তি হোন।",
+      "Rakib's Classroom × ACS Class 10 Science, PCMMB, Arts & Commerce Academic Course 2027. EARLYBIRD + RCSAVE discount, 60/40 Kisti & free Hoodie + Water Bottle.",
   },
   "ssc-27": {
-    title: "SSC 27 Master Course (Science, Arts & Commerce) | Rakib's Classroom (RCSAVE)",
+    title: "SSC 27 Master Course (Science, Arts & Commerce)",
     description:
-      "Rakib's Classroom × ACS SSC 27 মাস্টার কোর্স (১২০+ ক্লাস + কম্প্যাক্ট বই)। RCSAVE কোডে ৳১৫০ ইনস্ট্যান্ট ছাড় + Ex-ACS ৳৫০০ ডিসকাউন্ট! সরাসরি ব্রাউজার লিংকে ভর্তি হোন।",
+      "Rakib's Classroom × ACS SSC 27 Master Course (120+ classes + Compact Books). Instant RCSAVE partner discount via direct browser checkout.",
   },
   "hsc-28": {
-    title: "HSC 28 Academic Courses (PCMB, EBI, ChemShifu) | Rakib's Classroom (RCSAVE)",
+    title: "HSC 28 Academic Courses (PCMB, EBI & Cycles)",
     description:
-      "ACS HSC 28 PCMB + EBI ফুল বান্ডেল, ChemShifu ও একক সাইকেল কোর্সসমূহ। RCSAVE প্রোমো কোডে অফিশিয়াল সর্বোচ্চ ৳২০০ ইনস্ট্যান্ট ডিসকাউন্ট ও বুক বান্ডেল।",
+      "Rakib's Classroom × ACS HSC 28 PCMB + EBI Full, EBI Full Combo, Physics, Chemistry (ChemShifu), Math & Biology cycles with instant RCSAVE discount.",
   },
   "free-courses": {
-    title: "Rakib's Classroom Free Courses (৳০) — SSC & Class 6–10 Basic to Advance",
+    title: "Free Courses (SSC & Class 6–10)",
     description:
-      "Rakib's Classroom × ACS-এর ১০০% ফ্রি কোর্স (SSC Physics, Chemistry, Higher Math, General Math, Biology Basic to Advance) — আজই বিনামূল্যে ক্লাস শুরু করুন।",
+      "100% Free courses from Rakib's Classroom × ACS — SSC Physics, Chemistry, Higher Math, General Math & Biology Basic to Advance.",
   },
 };
 
@@ -53,9 +53,9 @@ export async function generateMetadata({
     };
   }
   return {
-    title: "Rakib's Classroom Courses — ক্লাস ৬–১০, SSC 27/28, HSC 28 ও ফ্রি কোর্স (RCSAVE)",
+    title: "Courses (Class 6–10, SSC 27 & HSC 28)",
     description:
-      "Rakib's Classroom × ACS-এর ৯৬+ পেইড ও ফ্রি কোর্স (Class 6–10, SSC 27/28, HSC 28 PCMB, EBI, ChemShifu, Arts & Commerce) — সরাসরি অফিশিয়াল ডিসকাউন্ট লিংকে (RCSAVE) ৳২০০ পর্যন্ত অতিরিক্ত ছাড়ে ভর্তি হোন।",
+      "Explore all 96+ Rakib's Classroom × ACS paid & free courses (Class 6–10, SSC 27, HSC 28 PCMB & EBI) with official RCSAVE partner discount & 60/40 Kisti.",
     alternates: { canonical: "/courses" },
   };
 }

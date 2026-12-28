@@ -40,12 +40,11 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "192x192", type: "image/png" }],
   },
   title: {
-    default:
-      "Rakib's Classroom × ACS | ক্লাস ৬–১০, SSC 27/28 ও HSC 28 কোর্স, বই ও ডিসকাউন্ট (RCSAVE)",
-    template: "%s | Rakib's Classroom × ACS",
+    default: "Rakib's Classroom × ACS — Courses, Books & Discount",
+    template: "%s — Rakib's Classroom × ACS",
   },
   description:
-    "Rakib's Classroom × ACS অফিশিয়াল পার্টনার পোর্টাল (Code: RCSAVE)। ক্লাস ৬–১০, SSC 27/28, HSC 28 (PCMB, EBI, ChemShifu) কোর্স ও বইয়ে ৳২০০ পর্যন্ত অতিরিক্ত ডিসকাউন্ট, ৫০% কিস্তি ও ফ্রি বোনাস PDF।",
+    "Rakib's Classroom × ACS Official Partner Portal (Code: RCSAVE). Class 6–10, SSC 27 & HSC 28 (PCMB, EBI) courses, Compact Series books, 60/40 Kisti & instant discount.",
   keywords: [
     "rakibs classroom",
     "rakib's classroom",
@@ -69,11 +68,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "bn_BD",
     url: "https://www.rakibsclassroombd.com",
-    siteName: "Rakib's Classroom BD (RCSAVE)",
-    title:
-      "Rakib's Classroom Promo Code (RCSAVE) | ক্লাস ৬–১০, SSC 27 ও HSC 28 কোর্স ও ডিসকাউন্ট",
+    siteName: "Rakib's Classroom × ACS",
+    title: "Rakib's Classroom × ACS — Courses, Books & Discount (RCSAVE)",
     description:
-      "সরাসরি ব্রাউজার ডিসকাউন্ট লিংক (Code: RCSAVE), EARLYBIRD + Ex-ACS ছাড়ের গাইড, ৫০%+৫০% কিস্তি, বুক স্টোর এবং ২৪/৭ WhatsApp ভর্তি সাপোর্ট।",
+      "Official Partner Portal (Code: RCSAVE) for Class 6–10, SSC 27 & HSC 28 courses, 60/40 Kisti, free Official Hoodie gift & Compact Series books.",
     images: [
       {
         url: "https://cdn.rakibsclassroom.com/media/1779645739472-cropped-image.webp",

@@ -21,9 +21,9 @@ import { CopyCodeGo } from "@/components/copy-code-go";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "কীভাবে Rakib's Classroom কোর্সে ভর্তি হবেন ও প্রোমো কোড ব্যবহার করবেন",
+  title: "How to Enroll & 60/40 Kisti Guide",
   description:
-    "মাত্র ৩ ধাপে ব্রাউজার থেকে Rakib's Classroom কোর্সে ভর্তি, RCSAVE প্রোমো কোড অ্যাপ্লাই, Ex-ACS ৳৫০০ ডিসকাউন্ট এবং বিকাশ/নগদ Assisted Enrollment গাইড।",
+    "Step-by-step guide to enroll in Rakib's Classroom × ACS courses with promo code RCSAVE, EARLYBIRD coupon & official 60/40 Kisti.",
   alternates: { canonical: "/how-to-enroll" },
 };
 

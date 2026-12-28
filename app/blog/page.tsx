@@ -10,9 +10,9 @@ import { FloatingWhatsapp } from "@/components/floating-whatsapp";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Rakib's Classroom × ACS — কোর্স রিভিউ, প্রোমো কোড (RCSAVE) ও ভর্তি গাইড",
+  title: "Course Guides & Reviews",
   description:
-    "Rakib's Classroom × ACS প্রোমো কোড (RCSAVE), ক্লাস ৬–১০, SSC 27/28 মাস্টার কোর্স, HSC 28 (PCMB + ChemShifu) রিভিউ এবং ৳২০০ পর্যন্ত অতিরিক্ত ডিসকাউন্টের সম্পূর্ণ গাইড।",
+    "Rakib's Classroom × ACS course reviews, promo code (RCSAVE), SSC 27, Class 6–10 & HSC 28 (PCMB, EBI, Bangla) admission guides.",
   alternates: { canonical: "/blog" },
 };
 
@@ -31,7 +31,7 @@ export default async function BlogIndexPage() {
               Student Guides &amp; SEO Blog
             </span>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight">
-              স্টাডি ব্লগ, কোর্স রিভিউ ও ডিসকাউন্ট গাইড
+              Rakib&apos;s Classroom × ACS — Course Guides &amp; Reviews
             </h1>
             <p className="mt-2 max-w-2xl text-sm sm:text-base text-[var(--text-muted)]">
               সঠিক কোর্স বাছাই, প্রোমো কোড ব্যবহার এবং পরীক্ষার প্রস্তুতি নিয়ে আমাদের বিস্তারিত

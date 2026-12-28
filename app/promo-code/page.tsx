@@ -25,10 +25,9 @@ import { OfferCountdown } from "@/components/offer-countdown";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title:
-    "Rakib's Classroom Promo Code 2027 (RCSAVE) | ১০০% ভেরিফায়েড কুপন ও ডিসকাউন্ট",
+  title: "Promo Code (RCSAVE) — Official Discount",
   description:
-    "Rakib's Classroom × ACS-এর অফিশিয়াল প্রোমো কোড RCSAVE ব্যবহার করে ক্লাস ৬–১০, SSC 27 মাস্টার কোর্স এবং HSC 28 PCMB+EBI কোর্সে ইনস্ট্যান্ট ডিসকাউন্ট + Ex-ACS ৳৫০০ ছাড় পান।",
+    "Verified official Rakib's Classroom × ACS promo code RCSAVE for Class 6–10, SSC 27 & HSC 28 courses, 60/40 Kisti & free Official Hoodie gift.",
   alternates: { canonical: "/promo-code" },
 };
 
