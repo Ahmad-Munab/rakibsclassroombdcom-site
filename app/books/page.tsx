@@ -14,9 +14,9 @@ import { BooksCatalog } from "@/components/books-catalog";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Books Store (SSC 27 & HSC 28 Compact Series)",
+  title: "Books Store — SSC 27/28 & HSC 28 Compact Series & ICT Books (RCSAVE)",
   description:
-    "Order 14+ official Rakib's Classroom × ACS printed book bundles (SSC 27/28 & HSC 28 Compact Series) with nationwide home delivery & RCSAVE code.",
+    "Order 14+ official Rakib's Classroom × ACS Compact Series & HSC 28 ICT printed book bundles with nationwide home delivery & instant RCSAVE partner discount.",
   alternates: { canonical: "/books" },
 };
 

@@ -40,11 +40,11 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "192x192", type: "image/png" }],
   },
   title: {
-    default: "Rakib's Classroom × ACS — Courses, Books & Discount",
+    default: "Rakib's Classroom × ACS — Class 6–10, SSC 28 & HSC 28 Courses",
     template: "%s — Rakib's Classroom × ACS",
   },
   description:
-    "Rakib's Classroom × ACS Official Partner Portal (Code: RCSAVE). Class 6–10, SSC 27 & HSC 28 (PCMB, EBI) courses, Compact Series books, 60/40 Kisti & instant discount.",
+    "Official Partner Portal (Code: RCSAVE) — Save up to ৳4,300 on Class 6–10, SSC 27/28 & HSC 28 (PCMB, EBI) courses & Compact Series books. 60/40 Kisti + Free Official Hoodie!",
   keywords: [
     "rakibs classroom",
     "rakib's classroom",

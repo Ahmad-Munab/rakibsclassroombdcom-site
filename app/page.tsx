@@ -128,6 +128,40 @@ export default async function HomePage() {
           totalCourses={data.allCourses.length}
         />
 
+        {/* Exact-Match Brand H1 + 1-Click Autopilot Direct Checkout Strip (Boosts Google Pos + Self-Serve Sales) */}
+        <section className="px-3 sm:px-5 lg:px-6 pb-4">
+          <div className="mx-auto max-w-[1400px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3.5 sm:px-6 sm:py-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="min-w-0">
+              <h1 className="text-sm sm:text-base font-black text-[var(--text-primary)] tracking-tight">
+                Rakib&apos;s Classroom × ACS — Official Partner Portal ({AFFILIATE_CODE})
+              </h1>
+              <p className="text-[11px] sm:text-xs text-[var(--text-muted)]">
+                সরাসরি ব্রাউজারে ১ ক্লিকেই অটো-ডিসকাউন্ট নিয়ে ভর্তি হোন (ক্লাস ৬–১০, SSC 27/28, HSC 28 ও বই):
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+              {[
+                { label: "Class 9 (SSC 28)", href: `https://rakibsclassroom.com/bundles/acs-class-9-science-full?ref=${AFFILIATE_CODE}` },
+                { label: "Class 10 Science", href: `https://rakibsclassroom.com/bundles/acs-class-10-science-full?ref=${AFFILIATE_CODE}` },
+                { label: "HSC 28 EBI", href: `https://rakibsclassroom.com/bundles/hsc-28-ebi-full-hsc-combo-acs?ref=${AFFILIATE_CODE}` },
+                { label: "HSC 28 PCMB", href: `https://rakibsclassroom.com/bundles/hsc-28-pcmb-full?ref=${AFFILIATE_CODE}` },
+                { label: "SSC 27", href: `https://rakibsclassroom.com/courses/smc27?ref=${AFFILIATE_CODE}` },
+                { label: "Books Store", href: `https://rakibsclassroom.com/store?ref=${AFFILIATE_CODE}` },
+              ].map((pill) => (
+                <a
+                  key={pill.label}
+                  href={pill.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-extrabold text-emerald-700 [html[data-theme='dark']_&]:text-emerald-300 hover:bg-emerald-600 hover:text-white transition-colors"
+                >
+                  {pill.label} →
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <SmartCourseWizard
           allCourses={data.allCourses}
           categoryMap={categoryMap}

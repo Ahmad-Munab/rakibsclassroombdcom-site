@@ -510,4 +510,80 @@ export const BLOG_POSTS: BlogPost[] = [
     ctaText: "ক্লাস ১০ সকল কোর্স ও অফার দেখুন",
     ctaHref: "/courses?category=class-10",
   },
+  {
+    slug: "rakibs-classroom-app-login-browser-discount-guide",
+    coverSlug: "acs-class-9-science-full",
+    title:
+      "Rakib's Classroom App & Login Guide (2027) — ব্রাউজারে লগইন করে যেভাবে RCSAVE ডিসকাউন্ট পাবে",
+    excerpt:
+      "অনেকে Rakib's Classroom app বা login খুঁজে সরাসরি অ্যাপ থেকে কোর্স কিনতে গিয়ে ডিসকাউন্ট হারান। জেনে নিন Chrome/Safari ব্রাউজারে লগইন করে কীভাবে RCSAVE + ৬০/৪০ কিস্তি পাবেন।",
+    category: "App & Login Guide",
+    readTime: "২ মিনিট পড়া",
+    publishedAt: "2026-12-29",
+    keywords: [
+      "rakibs classroom app",
+      "rakibs classroom login",
+      "rakib's classroom.com",
+      "rakibs classroom ssc 2028",
+      "RCSAVE",
+    ],
+    sections: [
+      {
+        heading: "Rakib's Classroom অ্যাপে লগইন করার আগে যা জানা জরুরি",
+        paragraphs: [
+          "Rakib's Classroom × ACS-এর লাইভ ক্লাস, রেকর্ডেড ভিডিও, লেকচার শিট ও এক্সাম করার জন্য মোবাইল অ্যাপটি দারুণ। তবে নতুন কোর্সে ভর্তি হওয়ার সময় সরাসরি অ্যাপ থেকে পেমেন্ট করলে পার্টনার রেফারাল কোড (RCSAVE) অনেক সময় ট্র্যাক হয় না।",
+          "তাই সেরা উপায় হলো—প্রথমে Chrome বা Safari ব্রাউজারে rakibsclassroom.com/?ref=RCSAVE লিংকে ঢুকে আপনার ফোন নম্বর বা Google অ্যাকাউন্ট দিয়ে লগইন করে কোর্সটি কিনুন। পেমেন্ট সফল হলেই অ্যাপে একই নম্বর দিয়ে লগইন করে সব ক্লাস করতে পারবেন!",
+        ],
+      },
+      {
+        heading: "SSC 2028 (ক্লাস ৯), ক্লাস ১০ ও HSC 28-এ ইনস্ট্যান্ট ডিসকাউন্ট + ফ্রি হুডি",
+        paragraphs: [
+          "ব্রাউজারে আমাদের ভেরিফায়েড পার্টনার লিংক থেকে ভর্তি হলে ক্লাস ৬–১০ ফুল বান্ডেলে EARLYBIRD + RCSAVE মিলিয়ে ৳১,৩০০ পর্যন্ত ইনস্ট্যান্ট ছাড়, ৬০/৪০ কিস্তি এবং কুরিয়ারে ফ্রি Official Hoodie + Water Bottle পাওয়া যাবে।",
+        ],
+        bullets: [
+          "ধাপ ১: Chrome/Safari ব্রাউজারে rakibsclassroom.com/?ref=RCSAVE ওপেন করুন",
+          "ধাপ ২: আপনার ফোন নম্বর বা Google দিয়ে Login করুন",
+          "ধাপ ৩: কোর্স সিলেক্ট করে RCSAVE অটো-অ্যাপ্লাই দেখে bKash/Nagad-এ পেমেন্ট করুন",
+          "ধাপ ৪: এরপর Rakib's Classroom App-এ লগইন করে ক্লাস শুরু করুন!",
+        ],
+      },
+    ],
+    ctaText: "সরাসরি RCSAVE অফিশিয়াল লিংকে লগইন করুন",
+    ctaHref: "/promo-code",
+  },
+  {
+    slug: "acs-hsc-28-compact-series-ict-books-coupon-code-guide",
+    coverSlug: "hsc-28-ebi-full-hsc-combo-acs",
+    title:
+      "ACS HSC 28 Compact Series & ICT Books + Coupon Code (RCSAVE) — সম্পূর্ণ গাইড",
+    excerpt:
+      "HSC 28 ব্যাচের Physics, Chemistry (ChemShifu), Math, Biology ও ICT Compact Series বইয়ের দাম, হোম ডেলিভারি ও অফিশিয়াল কুপন কোড RCSAVE ব্যবহারের নিয়ম জানুন।",
+    category: "HSC 28 Books & Coupon",
+    readTime: "৩ মিনিট পড়া",
+    publishedAt: "2026-12-29",
+    keywords: [
+      "acs ict book hsc 28",
+      "acs compact series book hsc 28",
+      "acs coupon code hsc 28",
+      "rakib's classroom hsc",
+      "chemshifu hsc 28",
+    ],
+    sections: [
+      {
+        heading: "HSC 28 Compact Series ও ICT বই কেন জনপ্রিয়?",
+        paragraphs: [
+          "HSC 28 বোর্ড পরীক্ষা ও এডমিশন প্রস্তুতির জন্য ACS-এর Compact Series ও ICT বইগুলো প্রতিটি অধ্যায়ের টাইপভিত্তিক ফর্মুলা, বোর্ড CQ/MCQ এবং শর্টকাট নোটসহ সাজানো।",
+          "আপনি চাইলে কোর্সের সাথে কম্বো হিসেবে অথবা আমাদের বুক স্টোর থেকে আলাদাভাবে সারাদেশে হোম ডেলিভারিতে অর্ডার করতে পারবেন।",
+        ],
+      },
+      {
+        heading: "HSC 28 কোর্স ও বইয়ে অফিশিয়াল কুপন কোড (RCSAVE)",
+        paragraphs: [
+          "HSC 28-এর PCMB Full, PCMB + EBI Full, EBI Full Combo (বাংলা+ইংরেজি+ICT) এবং ChemShifu Chemistry কোর্সগুলোতে আমাদের ভেরিফায়েড কোড RCSAVE ব্যবহার করলে অফিশিয়াল সর্বোচ্চ পার্টনার ডিসকাউন্ট অটোমেটিক অ্যাপ্লাই হয়।",
+        ],
+      },
+    ],
+    ctaText: "HSC 28 কোর্স ও Compact Series বই দেখুন",
+    ctaHref: "/books",
+  },
 ];
