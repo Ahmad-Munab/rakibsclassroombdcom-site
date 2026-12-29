@@ -838,6 +838,22 @@ export default async function CourseDetailPage({
                       : `${AFFILIATE_CODE} দিয়ে ভর্তি হোন`
                   }
                 />
+
+                {/* Anonymous Visitor Capture: Save Offer / Share with Parents on WhatsApp */}
+                {!isFree && (
+                  <a
+                    href={buildWhatsAppUrl(
+                      data.settings.whatsappNumber,
+                      `হাই! আমি "${course.title}" (${formatBDT(pricing.lowestEffectivePrice)}) কোর্সটির অফিশিয়াল ${AFFILIATE_CODE} ডিসকাউন্ট ও কিস্তি লিংকটি আব্বু-আম্মুকে দেখানোর জন্য / পরে ভর্তি হওয়ার জন্য সেভ রাখতে চাই।`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/[0.07] px-3 py-2 text-[11px] font-extrabold text-emerald-700 [html[data-theme='dark']_&]:text-emerald-300 hover:bg-emerald-500/15 transition text-center"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                    <span>পরে কিনবে / আব্বু-আম্মুকে দেখাবে? অফারটি WhatsApp-এ সেভ রাখো</span>
+                  </a>
+                )}
               </div>
             </aside>
           </div>

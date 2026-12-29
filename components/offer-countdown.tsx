@@ -89,3 +89,43 @@ export function OfferCountdown({
     </div>
   );
 }
+
+export function OfferTopBar() {
+  const [left, setLeft] = useState<TimeLeft | null>(null);
+
+  useEffect(() => {
+    setLeft(computeTimeLeft());
+    const id = setInterval(() => {
+      setLeft(computeTimeLeft());
+    }, 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  if (left?.expired) return null;
+
+  const timeText = left
+    ? `${left.days}দিন ${pad2(left.hours)}:${pad2(left.minutes)}:${pad2(left.seconds)}`
+    : "৩১ ডিসেঃ শেষ";
+
+  return (
+    <div className="pointer-events-auto w-full bg-gradient-to-r from-red-600 via-rose-600 to-red-600 text-white px-3 py-1 text-center text-[11px] sm:text-xs font-extrabold shadow-sm">
+      <div className="mx-auto max-w-6xl flex items-center justify-center gap-2 flex-wrap">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-amber-300 animate-pulse shrink-0" />
+          <span>৩১ ডিসেঃ ৳১,০০০ আর্লি বার্ড শেষ! কোড RCSAVE + ৬০% কিস্তি</span>
+        </span>
+        <span className="rounded bg-black/25 px-1.5 py-0.5 font-mono text-[10px] sm:text-[11px] tabular-nums">
+          ⏳ {timeText}
+        </span>
+        <a
+          href="https://rakibsclassroom.com/?ref=RCSAVE"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-amber-300 underline-offset-2 text-amber-200 hover:text-white"
+        >
+          ভর্তি হোন →
+        </a>
+      </div>
+    </div>
+  );
+}

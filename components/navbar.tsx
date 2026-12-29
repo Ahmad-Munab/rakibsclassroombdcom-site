@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
+import { OfferTopBar } from "./offer-countdown";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import type { SiteSettings } from "@/db/schema";
 
@@ -66,13 +67,15 @@ export function Navbar({ settings }: NavbarProps) {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none md:pt-4 md:px-6">
-      <div className="pointer-events-auto md:max-w-6xl md:mx-auto">
-        <nav
-          className={`rc-navbar transition-all duration-300 md:rounded-2xl backdrop-blur-xl border-b md:border ${
-            scrolled ? "rc-navbar--scrolled" : ""
-          }`}
-        >
+    <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
+      <OfferTopBar />
+      <div className="pointer-events-auto md:pt-2.5 md:px-6">
+        <div className="md:max-w-6xl md:mx-auto">
+          <nav
+            className={`rc-navbar transition-all duration-300 md:rounded-2xl backdrop-blur-xl border-b md:border ${
+              scrolled ? "rc-navbar--scrolled" : ""
+            }`}
+          >
           <div className="flex items-center justify-between h-16 md:h-14 px-4 sm:px-6 gap-3">
             {/* Official Rakib's Classroom × ACS Logo (Native Light & Dark variants) */}
             <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
@@ -185,6 +188,7 @@ export function Navbar({ settings }: NavbarProps) {
             </div>
           </div>
         )}
+        </div>
       </div>
     </header>
   );
