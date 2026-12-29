@@ -586,4 +586,39 @@ export const BLOG_POSTS: BlogPost[] = [
     ctaText: "HSC 28 কোর্স ও Compact Series বই দেখুন",
     ctaHref: "/books",
   },
+  {
+    slug: "class-10-arts-commerce-academic-course-2027-review-discount",
+    coverSlug: "acs-class-10-arts-full",
+    title:
+      "ক্লাস ১০ মানবিক (Arts) ও ব্যবসায় শিক্ষা (Commerce) একাডেমিক কোর্স ২০২৭: ফি, ৬০/৪০ কিস্তি ও RCSAVE ছাড়",
+    excerpt:
+      "Rakib's Classroom × ACS ক্লাস ১০ মানবিক ও ব্যবসায় শিক্ষা ফুল একাডেমিক কোর্স ২০২৭-এ ৳১,৩০০ পর্যন্ত ছাড়, ৬০/৪০ কিস্তি ও ফ্রি Official Hoodie + Water Bottle পাওয়ার সম্পূর্ণ গাইড।",
+    category: "Class 10 Arts & Commerce",
+    readTime: "৩ মিনিট পড়া",
+    publishedAt: "2026-12-29",
+    keywords: [
+      "class 10 arts academic course 2027",
+      "class 10 commerce academic course 2027",
+      "ক্লাস ১০ মানবিক একাডেমিক কোর্স ২০২৭",
+      "rakibs classroom class 10 arts",
+      "RCSAVE",
+    ],
+    sections: [
+      {
+        heading: "ক্লাস ১০ মানবিক ও ব্যবসায় শিক্ষা ফুল কোর্সে কী কী থাকছে?",
+        paragraphs: [
+          "দশম শ্রেণির মানবিক (Arts) ও ব্যবসায় শিক্ষা (Commerce) বিভাগের শিক্ষার্থীদের জন্য বাংলা, ইংরেজি, সাধারণ গণিত, ICT এবং সকল গ্রুপ সাবজেক্টের সম্পূর্ণ বোর্ড প্রস্তুতি এক কোর্সেই সাজানো হয়েছে।",
+          "রেগুলার ফি ৳১২,০০০ হলেও অফিশিয়াল ডিসকাউন্ট, EARLYBIRD (৳১,০০০) ও আমাদের পার্টনার কোড RCSAVE (৳৩০০) মিলে সর্বনিম্ন ৳৯,৭০০ (Ex-ACS হলে আরও ৳১,০০০ ছাড় — মাত্র ৳৮,৭০০!)-এ ভর্তি হওয়া যাবে।",
+        ],
+      },
+      {
+        heading: "৬০/৪০ কিস্তি + ফ্রি Official Hoodie & Water Bottle",
+        paragraphs: [
+          "একসাথে পুরো টাকা দিতে না পারলে আজ মাত্র ৬০% কিস্তি দিয়েই ক্লাস শুরু করতে পারবে এবং বাকি ৪০% পরে পরিশোধের সুযোগ থাকছে। সাথে থাকছে সারাদেশে কুরিয়ারে ফ্রি Official Hoodie + Water Bottle গিফট!",
+        ],
+      },
+    ],
+    ctaText: "ক্লাস ১০ মানবিক ও কমার্স কোর্স দেখুন",
+    ctaHref: "/courses?category=class-10",
+  },
 ];
