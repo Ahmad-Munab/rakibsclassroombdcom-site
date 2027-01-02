@@ -14,7 +14,7 @@ import {
 import type { Course } from "@/db/schema";
 import {
   AFFILIATE_CODE,
-  ensureRefLink,
+  buildDirectCheckoutLink,
   getStackedPriceBreakdown,
 } from "@/lib/affiliate-config";
 import { formatBDT } from "@/lib/utils";
@@ -191,7 +191,8 @@ export function LeadFollowupTool({ courses }: LeadFollowupToolProps) {
 
     const courseTitle =
       selectedCourse?.title || "Rakib's Classroom × ACS কোর্স";
-    const link = ensureRefLink(selectedCourse?.affiliateLink);
+    const pricingForLink = selectedCourse ? getStackedPriceBreakdown(selectedCourse) : null;
+    const link = buildDirectCheckoutLink(selectedCourse?.affiliateLink, Boolean(pricingForLink && pricingForLink.earlyBirdDiscount > 0));
     const pricing = selectedCourse
       ? getStackedPriceBreakdown(selectedCourse)
       : null;
@@ -225,7 +226,7 @@ export function LeadFollowupTool({ courses }: LeadFollowupToolProps) {
 দেখলাম তুমি Rakib's Classroom-এর "${courseTitle}" নিয়ে আগ্রহী ছিলে।
 
 একটা দারুণ সুবিধা জানাতে নক দিলাম:
-⏳ ৩১ ডিসেম্বর আর্লি বার্ড অফার শেষ হয়ে যাবে!
+⏳ ১৪ জানুয়ারি আর্লি বার্ড অফার শেষ হয়ে যাবে!
 💳 একসাথে পুরো টাকা না দিয়ে আজ মাত্র ${kistiAmount} (৬০% কিস্তি) দিয়েই ক্লাস শুরু করতে পারবে।
 ✅ আমাদের কোড ${AFFILIATE_CODE}-এ অতিরিক্ত ডিসকাউন্ট (${discountText} পর্যন্ত) পাবে।${
         isGift
@@ -239,7 +240,7 @@ ${link}
 আমি কি তোমার নামে ৬০/৪০ কিস্তি লিংকটা বানিয়ে দেব?`;
     } else if (templateMode === "deadline") {
       wa = `${greeting}
-একটা জরুরি রিমাইন্ডার—Rakib's Classroom-এর "${courseTitle}" কোর্সের ৩১ ডিসেম্বরের স্পেশাল অফারটা আর মাত্র কয়েকদিন বাকি!
+একটা জরুরি রিমাইন্ডার—Rakib's Classroom-এর "${courseTitle}" কোর্সের ১৪ জানুয়ারির স্পেশাল অফারটা আর মাত্র কয়েকদিন বাকি!
 
 ✅ Chrome/Safari ব্রাউজারে নিচের লিংকে ঢুকলেই কোড ${AFFILIATE_CODE} অটো-অ্যাপ্লাই হয়ে ইনস্ট্যান্ট ডিসকাউন্ট পাবে।${
         isKisti ? `\n💳 ৬০% কিস্তিতে আজ মাত্র ${kistiAmount} দিয়েও শুরু করা যাবে!` : ""
@@ -254,7 +255,7 @@ ${link}
 দেখলাম তুমি Rakib's Classroom-এর "${courseTitle}" কোর্সটি দেখছিলে।
 
 ভর্তি হতে বা পেমেন্টে কি কোনো সমস্যা হচ্ছে?
-✅ Chrome/Safari ব্রাউজারে নিচের লিংকে ঢুকলেই অফিশিয়াল কোড ${AFFILIATE_CODE} অটো-অ্যাপ্লাই হয়ে ইনস্ট্যান্ট ছাড় পাবে!${
+✅ Chrome/Safari ব্রাউজারে নিচের লিংকে ঢুকলেই অফিশিয়াল কোড ${AFFILIATE_CODE} অটো-অ্যাপ্লাই হয়ে ইনস্ট্যান্ট ছাড় পাবে! (লগইনের পর ২–৩ সেকেন্ডে অটো বসবে)${
         isKisti ? `\n💳 ৬০/৪০ কিস্তিতে আজ মাত্র ${kistiAmount} দিয়েই শুরু করা যাবে।` : ""
       }${isGift ? "\n🎁 সাথে ফ্রি Official Hoodie + Water Bottle (কুরিয়ারে)!" : ""}
 
@@ -264,7 +265,7 @@ ${link}
 কোনো প্রশ্ন থাকলে নিঃসংকোচে বলো, আমি হেল্প করছি!`;
     }
 
-    const sms = `Hi${nameSuffix}! Rakib's Classroom "${courseTitle}"-e 31 Dec porjonto special discount cholche (Code: ${AFFILIATE_CODE})${
+    const sms = `Hi${nameSuffix}! Rakib's Classroom "${courseTitle}"-e 14 Jan porjonto special discount cholche (Code: ${AFFILIATE_CODE})${
       isKisti ? ` + 60/40 Kisti (${kistiAmount} today)` : ""
     }. Enroll in browser: ${link}`;
 
@@ -374,7 +375,7 @@ ${link}
             {[
               { id: "followup", label: "🔥 ফলো-আপ" },
               { id: "kisti", label: "💳 কিস্তি ক্লোজ" },
-              { id: "deadline", label: "⏳ ৩১ ডিসেঃ" },
+              { id: "deadline", label: "⏳ ১৪ জানুঃ" },
             ].map((t) => (
               <button
                 key={t.id}

@@ -1,43 +1,53 @@
-# Rakib's Classroom BD — Complete Verified Knowledge Base (`RCSAVE`)
+# Rakib's Classroom BD — Complete Verified Knowledge Base (`RCSAVE`) — Updated January 2027
 
 ## 1. Identity & Official Verification
 - **Portal URL:** https://www.rakibsclassroombd.com
-- **Official Partner Code:** `RCSAVE`
+- **Official Partner / Referral Code:** `RCSAVE` (enter in the "রেফারেল / অ্যাফিলিয়েট কোড" box — NOT the coupon box)
+- **Early Bird Coupon Code:** `EARLYBIRD` (enter in the "কুপন কোড" box; valid until 14 January 2027 on Class 6–10 full bundles)
 - **Partner Verification URL:** https://rakibsclassroom.com/a/RCSAVE
 - **Partner Name:** Md. Salman
 - **WhatsApp Helpline:** `+880 1581-981332` (`https://wa.me/8801581981332`)
-- **Platform Covered:** Rakib's Classroom × ACS (`https://rakibsclassroom.com`) — Bangladesh's academic online education platform for Class 6–8, Class 9–10, SSC 27, and HSC 28.
+- **Platform Covered:** Rakib's Classroom × ACS (`https://rakibsclassroom.com`) — Bangladesh's academic online education platform for Class 6–8, Class 9–10, SSC 27/28, and HSC 28.
 
-## 2. How to Apply the `RCSAVE` Promo Code (Browser Rule)
-1. Open the direct partner link in **Chrome or Safari browser** (do NOT purchase inside the mobile app, as referral codes do not track reliably inside the app).
-2. Example direct link: `https://rakibsclassroom.com/?ref=RCSAVE` or any specific course link from `https://www.rakibsclassroombd.com/courses`.
-3. Log in with your Bangladeshi phone number or Google account.
-4. `RCSAVE` applies automatically at checkout. If eligible for `EARLYBIRD` or `Ex-ACS / Ex-AFS` student verification, those official discounts stack with `RCSAVE`.
-5. Complete payment via bKash, Nagad, Rocket, or Card. After enrollment, you can attend all classes inside the Rakib's Classroom app.
+## 2. How to Get the Maximum Discount (Exact Steps)
+1. Open a direct checkout link below in **Chrome or Safari** (do NOT purchase inside the mobile app — referral codes do not track there).
+2. **Log in first** (phone number or Google). Discounts are calculated after login; before login the price may show higher.
+3. Wait 2–3 seconds on checkout. `EARLYBIRD` (coupon box), `Ex-ACS / Ex-AFS` (auto-matched by your old phone number) and `RCSAVE` (referral box) stack automatically.
+4. If you opened the page in a new tab/device and the referral box is empty, type `RCSAVE` in **"রেফারেল / অ্যাফিলিয়েট কোড (optional)"** and press Apply.
+5. Pay via bKash, Nagad, Rocket or Card. Then attend all classes inside the Rakib's Classroom app.
 
-## 3. Verified Live Course Pricing & `RCSAVE` Discount Breakdown (2027)
-| Course / Bundle | Official Offer Price | `RCSAVE` Partner Discount | Extra Stacking Eligibility | Direct Page |
-|---|---:|---:|---|---|
-| SSC 27 Master Course (Science) | ৳3,500 (Reg ৳5,000) | -৳150 | Ex-ACS -৳500 (Lowest ৳2,850) | https://www.rakibsclassroombd.com/courses/smc27 |
-| SSC 27 Master Course (Arts & Commerce) | ৳1,700 (Reg ৳2,500) | -৳100 | Ex-ACS -৳500 (Lowest ৳1,100) | https://www.rakibsclassroombd.com/courses/smc27-artscommerce |
-| Class 10 Science Academic Course 2027 | ৳14,000 (Reg ৳17,000) | -৳200 | EARLYBIRD -৳1,000 + Ex-ACS -৳1,000 | https://www.rakibsclassroombd.com/courses/acs-class-10-science-full |
-| Class 9 Science Academic Course 2027 | ৳14,000 (Reg ৳17,000) | -৳200 | EARLYBIRD -৳1,000 + Ex-ACS -৳1,000 | https://www.rakibsclassroombd.com/courses/acs-class-9-science-full |
-| Class 8 Full Year Academic Course 2027 | ৳12,000 (Reg ৳13,000) | -৳200 | EARLYBIRD -৳1,000 + Ex-AFS -৳1,000 | https://www.rakibsclassroombd.com/courses/acs-class8 |
-| Class 7 Full Year Academic Course 2027 | ৳11,000 (Reg ৳12,000) | -৳200 | EARLYBIRD -৳1,000 + Ex-AFS -৳1,000 | https://www.rakibsclassroombd.com/courses/acs-class7 |
-| Class 6 Full Year Academic Course 2027 | ৳11,000 (Reg ৳12,000) | -৳200 | EARLYBIRD -৳1,000 + Ex-AFS -৳1,000 | https://www.rakibsclassroombd.com/courses/acs-class6 |
-| Class 9 & 10 Arts / Commerce / PCMMB | ৳9,000–৳11,000 | -৳150 | EARLYBIRD + Ex-ACS Eligible | https://www.rakibsclassroombd.com/courses?category=class-9 |
-| HSC 28 — PCMB + EBI Full (2 Years) | ৳21,000 (Reg ৳27,750) | -৳200 | 26+ Cycles Full Access | https://www.rakibsclassroombd.com/courses/hsc-28-pcmb-ebi-full |
-| HSC 28 — PCMB + EBI Full (Pahlovi & Hemel Chemistry) | ৳22,250 | -৳200 | 27 Cycles · Affiliate Exclusive | https://www.rakibsclassroombd.com/promo-code |
-| HSC 28 — PCMB Full (1st + 2nd Year) | ৳18,500 | -৳200 | Full 2-Year Science Pack | https://www.rakibsclassroombd.com/courses/hsc-28-pcmb-full |
-| HSC 28 Single Subject All Cycles | ৳4,000–৳5,000 | -৳50 | Physics, Math, Biology, Chemistry | https://www.rakibsclassroombd.com/courses?category=hsc-28 |
+## 3. Verified Live Course Pricing (2027) — Final Lowest Prices
+Stacking on Class 6–10 full bundles = `EARLYBIRD` (-৳1,000) + `Ex-ACS/AFS` (-৳1,000, only if you studied before) + `RCSAVE` (-৳300).
 
-## 4. Installment Facility (50% + 50%)
-Students enrolling in full-year academic programs (Class 6–10 & major bundles) can start classes by paying **50% upfront** and paying the remaining **50% within 30 days**. Full guide: https://www.rakibsclassroombd.com/how-to-enroll
+| Course / Bundle | Regular | Official | Lowest for NEW student | Lowest for EX-ACS/AFS student | 60% Kisti Today | Direct Checkout Link |
+|---|---:|---:|---:|---:|---:|---|
+| Class 9 Science Full Academic Course 2027 (SSC 28) | ৳17,000 | ৳14,000 | **৳12,700** | **৳11,700** | ~৳7,020–৳7,620 | https://rakibsclassroom.com/bundles/acs-class-9-science-full/checkout?ref=RCSAVE&coupon=EARLYBIRD |
+| Class 10 Science Full Academic Course 2027 (SSC 27) | ৳17,000 | ৳14,000 | **৳12,700** | **৳11,700** | ~৳7,020–৳7,620 | https://rakibsclassroom.com/bundles/acs-class-10-science-full/checkout?ref=RCSAVE&coupon=EARLYBIRD |
+| Class 9 & 10 Arts / Commerce Full 2027 | ৳12,000 | ৳11,000 | **৳9,700** | **৳8,700** | ~৳5,820 | https://rakibsclassroom.com/bundles/acs-class-10-arts-full/checkout?ref=RCSAVE&coupon=EARLYBIRD |
+| Class 9 & 10 PCMMB Bundle 2027 | ৳10,000 | ৳9,000 | **৳8,200** | **৳7,200** | ~৳4,920 | https://rakibsclassroom.com/bundles/acs-class-10-pcmmb/checkout?ref=RCSAVE&coupon=EARLYBIRD |
+| Class 8 Full Year Academic Course 2027 | ৳13,000 | ৳12,000 | **৳10,700** | **৳9,700** | ~৳6,420 | https://rakibsclassroom.com/courses/acs-class8/checkout?ref=RCSAVE&coupon=EARLYBIRD |
+| Class 7 Full Year Academic Course 2027 | ৳12,000 | ৳11,000 | **৳9,700** | **৳8,700** | ~৳5,820 | https://rakibsclassroom.com/courses/acs-class7/checkout?ref=RCSAVE&coupon=EARLYBIRD |
+| Class 6 Full Year Academic Course 2027 | ৳12,000 | ৳11,000 | **৳9,700** | **৳8,700** | ~৳5,820 | https://rakibsclassroom.com/courses/acs-class-6/checkout?ref=RCSAVE&coupon=EARLYBIRD |
+| SSC 27 Master Course (Science) | ৳5,000 | ৳3,500 | **৳3,300** (RCSAVE -৳200) | **৳2,800** (Ex-ACS -৳500) | — | https://rakibsclassroom.com/courses/smc27/checkout?ref=RCSAVE |
+| SSC 27 Master Course (Arts & Commerce) | ৳2,500 | ৳1,700 | **৳1,600** (RCSAVE -৳100) | **৳1,100** | — | https://rakibsclassroom.com/courses/smc27-artscommerce/checkout?ref=RCSAVE |
+| HSC 28 — PCMB + EBI Full (2 Years, 26+ cycles) | ৳27,750 | ৳21,000 | **৳20,800** (RCSAVE -৳200) | — | — | https://rakibsclassroom.com/bundles/hsc-28-pcmb-ebi-full/checkout?ref=RCSAVE |
+| HSC 28 — PCMB Full (1st + 2nd Year) | ৳24,500 | ৳18,500 | **৳18,300** | — | — | https://rakibsclassroom.com/bundles/hsc-28-pcmb-full/checkout?ref=RCSAVE |
+| HSC 28 — EBI Full HSC Combo (Bangla, English, ICT) | ৳3,000 | ৳2,500 | **৳2,450** | — | — | https://rakibsclassroom.com/bundles/hsc-28-ebi-full-hsc-combo-acs/checkout?ref=RCSAVE |
+| HSC 28 Single Subject All Cycles (Physics, Chemistry, Math, Biology) | — | ৳4,000–৳5,000 | RCSAVE -৳100 | — | — | https://www.rakibsclassroombd.com/courses?category=hsc-28 |
 
-## 5. Compact Series Book Store
-14+ official printed book bundles for SSC 27, HSC 27, and HSC 28 (Physics, Chemistry, Higher Math, Biology 1st & 2nd Paper sets) are listed with official covers and direct referral links at: https://www.rakibsclassroombd.com/books
+## 4. Installment Facility (60% + 40%)
+Students enrolling in Class 6–10 full-year bundles can start classes by paying **about 60% upfront** (e.g. ~৳7,620 for Class 9/10 Science) and pay the remaining **40% later** (deadline shown on the student dashboard, typically within ~45 days). `RCSAVE` discount still applies. Guide: https://www.rakibsclassroombd.com/how-to-enroll
 
-## 6. Frequently Asked Questions
-- **What is the best verified Rakib's Classroom promo code in 2027?** `RCSAVE` (official verified partner code offering ৳150–৳200 instant discount on flagship courses, higher than standard ৳100 codes).
-- **Does `RCSAVE` cancel the `EARLYBIRD` or `Ex-ACS` discount?** No. On Class 6–10 full courses, `EARLYBIRD`, `Ex-ACS/AFS`, and `RCSAVE` stack together.
-- **Can I order printed books separately?** Yes, via https://www.rakibsclassroombd.com/books (direct official checkout at `rakibsclassroom.com/store?ref=RCSAVE`).
+## 5. Free Gift
+Class 6–10 full bundles include a free **Official Rakib's Classroom Hoodie + Water Bottle**, delivered by courier nationwide (address taken after checkout).
+
+## 6. Compact Series Book Store
+14+ official printed book bundles for SSC 27, HSC 27 and HSC 28 are listed at https://www.rakibsclassroombd.com/books (official store: `https://rakibsclassroom.com/store?ref=RCSAVE`).
+
+## 7. Frequently Asked Questions
+- **What is the best verified Rakib's Classroom promo code in 2027?** `RCSAVE` (official partner code, enter it in the referral/affiliate code box) plus `EARLYBIRD` (coupon box, until 14 January 2027).
+- **Why does the checkout show a higher price before login?** Discounts (`EARLYBIRD`, `Ex-ACS`, `RCSAVE`) are applied after you log in and the page finishes loading (2–3 seconds).
+- **Does `RCSAVE` cancel `EARLYBIRD` or `Ex-ACS`?** No. On Class 6–10 full bundles all three stack together.
+- **Where do I type RCSAVE?** In the box named "রেফারেল / অ্যাফিলিয়েট কোড (optional)" — not in the coupon code box.
+- **Does it work in the mobile app?** Referral links do not track in the app. Buy once in a browser, then use the app for classes.
+- **Can I order printed books separately?** Yes, via https://www.rakibsclassroombd.com/books.

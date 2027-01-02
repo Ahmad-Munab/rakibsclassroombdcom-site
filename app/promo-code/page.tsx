@@ -36,19 +36,19 @@ const PROMO_TABLE = [
     program: "ক্লাস ৯ ও ১০ Science ফুল একাডেমিক কোর্স ২০২৭ (SSC 27/28)",
     regular: "৳17,000",
     officialOffer: "৳14,000",
-    partnerDiscount: "-৳500 (RCSAVE)",
-    exStudentNote: "EARLYBIRD (-৳1,000) + Ex-ACS (-৳1,000) + RCSAVE (-৳500) = ৳2,500 ছাড়!",
+    partnerDiscount: "-৳300 (RCSAVE)",
+    exStudentNote: "EARLYBIRD (-৳1,000) + Ex-ACS (-৳1,000) + RCSAVE (-৳300) = ৳2,300 ছাড় → সর্বনিম্ন ৳11,700!",
     slug: "acs-class-10-science-full",
-    link: `https://rakibsclassroom.com/bundles/acs-class-10-science-full?ref=${AFFILIATE_CODE}`,
+    link: `https://rakibsclassroom.com/bundles/acs-class-10-science-full/checkout?ref=${AFFILIATE_CODE}&coupon=EARLYBIRD`,
   },
   {
     program: "ক্লাস ৬, ৭ ও ৮ ফুল ইয়ার একাডেমিক কোর্স ২০২৭",
     regular: "৳12,000–৳13,000",
     officialOffer: "৳11,000–৳12,000",
-    partnerDiscount: "-৳400 (RCSAVE)",
-    exStudentNote: "EARLYBIRD (-৳1,000) + Ex-AFS (-৳1,000) + RCSAVE (-৳400) স্ট্যাক হয়!",
+    partnerDiscount: "-৳300 (RCSAVE)",
+    exStudentNote: "EARLYBIRD (-৳1,000) + Ex-AFS (-৳1,000) + RCSAVE (-৳300) স্ট্যাক হয়!",
     slug: "acs-class8",
-    link: `https://rakibsclassroom.com/courses/acs-class8?ref=${AFFILIATE_CODE}`,
+    link: `https://rakibsclassroom.com/courses/acs-class8/checkout?ref=${AFFILIATE_CODE}&coupon=EARLYBIRD`,
   },
   {
     program: "SSC 27 Master Course (Science)",
@@ -57,7 +57,7 @@ const PROMO_TABLE = [
     partnerDiscount: "-৳200 (RCSAVE)",
     exStudentNote: "Ex-ACS হলে আরও -৳500 (সর্বনিম্ন ৳2,800)",
     slug: "smc27",
-    link: `https://rakibsclassroom.com/courses/smc27?ref=${AFFILIATE_CODE}`,
+    link: `https://rakibsclassroom.com/courses/smc27/checkout?ref=${AFFILIATE_CODE}`,
   },
   {
     program: "SSC 27 Master Course (Arts & Commerce)",
@@ -66,7 +66,7 @@ const PROMO_TABLE = [
     partnerDiscount: "-৳100 (RCSAVE)",
     exStudentNote: "Ex-ACS হলে আরও -৳500 (সর্বনিম্ন ৳1,100)",
     slug: "smc27-artscommerce",
-    link: `https://rakibsclassroom.com/courses/smc27-artscommerce?ref=${AFFILIATE_CODE}`,
+    link: `https://rakibsclassroom.com/courses/smc27-artscommerce/checkout?ref=${AFFILIATE_CODE}`,
   },
   {
     program: "HSC 28 — PCMB + EBI Full / 1st & 2nd Year Bundles",
@@ -270,7 +270,7 @@ export default async function PromoCodePage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />
-                  <span>৫০%+৫০% কিস্তি ও বুক বান্ডেল গাইড + সরাসরি ভেরিফায়েড সাপোর্ট</span>
+                  <span>৬০/৪০ কিস্তি ও বুক বান্ডেল গাইড + সরাসরি ভেরিফায়েড সাপোর্ট</span>
                 </li>
               </ul>
             </div>

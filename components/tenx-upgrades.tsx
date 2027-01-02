@@ -101,7 +101,7 @@ export function SmartCourseWizard({
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-[var(--text-muted)]">
               মেইন ওয়েবসাইটে ৯৬টি কোর্সের ভিড়ে না হারিয়ে সাথে সাথে তোমার জন্য সেরা ৩টি কোর্স,
-              সর্বোচ্চ ছাড় এবং ৫০% কিস্তির হিসাব দেখে নাও:
+              সর্বোচ্চ ছাড় এবং ৬০/৪০ কিস্তির হিসাব দেখে নাও:
             </p>
           </div>
         </div>
@@ -278,7 +278,7 @@ export function WhyPartnerComparison({
       partner: "এক ক্লিকে অটো-অ্যাপ্লাই + ধাপে ধাপে গাইড",
     },
     {
-      feature: "৫০% + ৫০% সহজ কিস্তি ও Assisted ভর্তি সাপোর্ট",
+      feature: "৬০/৪০ সহজ কিস্তি ও Assisted ভর্তি সাপোর্ট",
       direct: "অনলাইন পেমেন্টে আটকে গেলে সমাধান পেতে দেরি",
       partner: "WhatsApp-এ ১ মিনিটেই আমাদের মাধ্যমে ভর্তি",
     },

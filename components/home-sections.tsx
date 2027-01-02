@@ -1239,7 +1239,7 @@ export function TrustGridSection({ totalCourses }: TrustGridSectionProps) {
       icon: ShieldCheck,
     },
     {
-      title: "কিস্তিতে ভর্তির সুবিধা (৫০% + ৫০%)",
+      title: "কিস্তিতে ভর্তির সুবিধা (৬০% + ৪০%)",
       desc: "একসাথে পুরো টাকা দিতে সমস্যা? বড় একাডেমিক কোর্সে প্রথমে ৫০% এবং বাকি ৫০% ৩০ দিনের মধ্যে পরিশোধ করেই ভর্তি হতে পারবেন।",
       icon: Headphones,
     },
