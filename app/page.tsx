@@ -141,13 +141,13 @@ export default async function HomePage() {
             </div>
             <div className="flex flex-wrap items-center gap-1.5 shrink-0">
               {[
-                { label: "Class 10 Science", href: `https://rakibsclassroom.com/bundles/acs-class-10-science-full?ref=${AFFILIATE_CODE}` },
-                { label: "Class 10 Arts", href: `https://rakibsclassroom.com/bundles/acs-class-10-arts-full?ref=${AFFILIATE_CODE}` },
-                { label: "Class 10 PCMMB", href: `https://rakibsclassroom.com/bundles/acs-class-10-pcmmb?ref=${AFFILIATE_CODE}` },
-                { label: "Class 9 (SSC 28)", href: `https://rakibsclassroom.com/bundles/acs-class-9-science-full?ref=${AFFILIATE_CODE}` },
-                { label: "HSC 28 EBI", href: `https://rakibsclassroom.com/bundles/hsc-28-ebi-full-hsc-combo-acs?ref=${AFFILIATE_CODE}` },
-                { label: "HSC 28 PCMB", href: `https://rakibsclassroom.com/bundles/hsc-28-pcmb-full?ref=${AFFILIATE_CODE}` },
-                { label: "SSC 27", href: `https://rakibsclassroom.com/courses/smc27?ref=${AFFILIATE_CODE}` },
+                { label: "Class 10 Science", href: `https://rakibsclassroom.com/bundles/acs-class-10-science-full/checkout?ref=${AFFILIATE_CODE}&coupon=EARLYBIRD` },
+                { label: "Class 10 Arts", href: `https://rakibsclassroom.com/bundles/acs-class-10-arts-full/checkout?ref=${AFFILIATE_CODE}&coupon=EARLYBIRD` },
+                { label: "Class 10 PCMMB", href: `https://rakibsclassroom.com/bundles/acs-class-10-pcmmb/checkout?ref=${AFFILIATE_CODE}&coupon=EARLYBIRD` },
+                { label: "Class 9 (SSC 28)", href: `https://rakibsclassroom.com/bundles/acs-class-9-science-full/checkout?ref=${AFFILIATE_CODE}&coupon=EARLYBIRD` },
+                { label: "HSC 28 EBI", href: `https://rakibsclassroom.com/bundles/hsc-28-ebi-full-hsc-combo-acs/checkout?ref=${AFFILIATE_CODE}` },
+                { label: "HSC 28 PCMB", href: `https://rakibsclassroom.com/bundles/hsc-28-pcmb-full/checkout?ref=${AFFILIATE_CODE}` },
+                { label: "SSC 27", href: `https://rakibsclassroom.com/courses/smc27/checkout?ref=${AFFILIATE_CODE}` },
               ].map((pill) => (
                 <a
                   key={pill.label}

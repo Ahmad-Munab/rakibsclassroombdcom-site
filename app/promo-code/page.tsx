@@ -177,27 +177,27 @@ export default async function PromoCodePage() {
                   {[
                     {
                       label: "🔥 HSC 28 EBI Full Combo",
-                      href: `https://rakibsclassroom.com/bundles/hsc-28-ebi-full-hsc-combo-acs?ref=${AFFILIATE_CODE}`,
+                      href: `https://rakibsclassroom.com/bundles/hsc-28-ebi-full-hsc-combo-acs/checkout?ref=${AFFILIATE_CODE}`,
                     },
                     {
                       label: "🎓 Class 9 Science",
-                      href: `https://rakibsclassroom.com/bundles/acs-class-9-science-full?ref=${AFFILIATE_CODE}`,
+                      href: `https://rakibsclassroom.com/bundles/acs-class-9-science-full/checkout?ref=${AFFILIATE_CODE}&coupon=EARLYBIRD`,
                     },
                     {
                       label: "🎓 Class 10 Science",
-                      href: `https://rakibsclassroom.com/bundles/acs-class-10-science-full?ref=${AFFILIATE_CODE}`,
+                      href: `https://rakibsclassroom.com/bundles/acs-class-10-science-full/checkout?ref=${AFFILIATE_CODE}&coupon=EARLYBIRD`,
                     },
                     {
                       label: "🚀 HSC 28 PCMB Full",
-                      href: `https://rakibsclassroom.com/bundles/hsc-28-pcmb-full?ref=${AFFILIATE_CODE}`,
+                      href: `https://rakibsclassroom.com/bundles/hsc-28-pcmb-full/checkout?ref=${AFFILIATE_CODE}`,
                     },
                     {
                       label: "📚 Class 6–8 Full",
-                      href: `https://rakibsclassroom.com/courses/acs-class8?ref=${AFFILIATE_CODE}`,
+                      href: `https://rakibsclassroom.com/courses/acs-class8/checkout?ref=${AFFILIATE_CODE}&coupon=EARLYBIRD`,
                     },
                     {
                       label: "🎯 SSC 27 Science",
-                      href: `https://rakibsclassroom.com/courses/smc27?ref=${AFFILIATE_CODE}`,
+                      href: `https://rakibsclassroom.com/courses/smc27/checkout?ref=${AFFILIATE_CODE}`,
                     },
                   ].map((item) => (
                     <a

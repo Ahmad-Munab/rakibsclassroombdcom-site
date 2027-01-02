@@ -3,6 +3,7 @@ import { ArrowRight, GraduationCap, MessageCircle, Sparkles } from "lucide-react
 import { buildWhatsAppUrl, formatBDT } from "@/lib/utils";
 import {
   AFFILIATE_CODE,
+  buildDirectCheckoutLink,
   ensureRefLink,
   getStackedPriceBreakdown,
 } from "@/lib/affiliate-config";
@@ -42,7 +43,12 @@ export function CourseCard({
   );
 
   const detailHref = `/courses/${course.slug}`;
-  const directBuyHref = ensureRefLink(course.affiliateLink);
+  const directBuyHref = isFree
+    ? ensureRefLink(course.affiliateLink)
+    : buildDirectCheckoutLink(
+        course.affiliateLink,
+        pricing.earlyBirdDiscount > 0
+      );
 
   return (
     <article className="rc-course-card group rounded-2xl overflow-hidden shadow-sm flex flex-col">
