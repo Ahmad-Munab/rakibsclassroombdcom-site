@@ -138,15 +138,19 @@ export function getStackedPriceBreakdown(
   let exStudentDiscount = 0;
 
   if (exEligible && official >= 11000) {
-    // Class 6-10 Full Bundles (real official EARLYBIRD ৳1,000 + RCSAVE ৳300 = ৳1,300 off)
+    // Class 6-10 Full Bundles (EARLYBIRD ৳1,000 + Ex-ACS/AFS ৳1,000 + RCSAVE ৳300 = ৳2,300 off -> ৳11,700 / ৳9,700 / ৳8,700)
     earlyBirdDiscount = 1000;
-    exStudentDiscount = 0;
+    exStudentDiscount = 1000;
   } else if (exEligible && official >= 6000) {
-    // Class 9 & 10 PCMMB / Group (real official EARLYBIRD ৳500 + RCSAVE ৳200-300)
+    // Class 9 & 10 PCMMB / Group (EARLYBIRD ৳500 + Ex-ACS ৳1,000 + RCSAVE ৳200-300)
     earlyBirdDiscount = 500;
-    exStudentDiscount = 0;
+    exStudentDiscount = 1000;
+  } else if (exEligible && official >= 1700) {
+    // SSC 27 Master Course (Ex-ACS ৳500 + RCSAVE ৳100-200)
+    earlyBirdDiscount = 0;
+    exStudentDiscount = 500;
   } else {
-    // SSC 27 & HSC 28 — real instant RCSAVE partner discount (no inflated fake gap)
+    // HSC 28 — real instant RCSAVE partner discount
     earlyBirdDiscount = 0;
     exStudentDiscount = 0;
   }

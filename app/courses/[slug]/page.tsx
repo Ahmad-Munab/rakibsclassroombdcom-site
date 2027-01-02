@@ -796,17 +796,24 @@ export default async function CourseDetailPage({
                       </div>
                     )}
 
-                    {/* Compact 1-line Auto-Stack Breakdown (Explains ৳14k -> ৳11.7k clearly) */}
-                    {pricing.earlyBirdDiscount > 0 && (
+                    {/* Compact 1-line Auto-Stack Breakdown (Shows EARLYBIRD + Ex-ACS + RCSAVE clearly) */}
+                    {(pricing.earlyBirdDiscount > 0 || pricing.exStudentDiscount > 0) && (
                       <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.07] px-3 py-2 text-[11px] font-bold text-emerald-800 [html[data-theme='dark']_&]:text-emerald-300 leading-snug">
                         <span>
-                          ✓ {EARLY_BIRD_CODE} (-{formatBDT(pricing.earlyBirdDiscount)}) + ✓{" "}
-                          {AFFILIATE_CODE} (-{formatBDT(pricing.partnerDiscount)}) অটো বসবে
+                          {pricing.earlyBirdDiscount > 0 &&
+                            `✓ ${EARLY_BIRD_CODE} (-${formatBDT(pricing.earlyBirdDiscount)}) + `}
+                          {pricing.exStudentDiscount > 0 &&
+                            `✓ Ex-ACS (-${formatBDT(pricing.exStudentDiscount)}) + `}
+                          ✓ {AFFILIATE_CODE} (-{formatBDT(pricing.partnerDiscount)})
                         </span>
-                        {course.discountedPrice >= 11000 && (
-                          <span className="block mt-0.5 text-emerald-700 [html[data-theme='dark']_&]:text-emerald-400">
-                            ★ পুরাতন (Ex-ACS) স্টুডেন্ট হলে আরও -৳১,০০০ →{" "}
-                            <strong>{formatBDT(pricing.lowestEffectivePrice - 1000)}</strong>!
+                        {pricing.exStudentDiscount > 0 && (
+                          <span className="block mt-0.5 text-[10px] text-[var(--text-muted)]">
+                            নতুন স্টুডেন্ট (Ex-ACS ছাড়া):{" "}
+                            <strong className="text-[var(--text-primary)]">
+                              {formatBDT(
+                                pricing.lowestEffectivePrice + pricing.exStudentDiscount
+                              )}
+                            </strong>
                           </span>
                         )}
                       </div>
