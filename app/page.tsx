@@ -133,18 +133,18 @@ export default async function HomePage() {
           <div className="mx-auto max-w-[1400px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3.5 sm:px-6 sm:py-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div className="min-w-0">
               <h1 className="text-sm sm:text-base font-black text-[var(--text-primary)] tracking-tight">
-                Rakib&apos;s Classroom × ACS — Official Partner Portal ({AFFILIATE_CODE})
+                Rakibs Classroom × ACS — ক্লাস ৬ থেকে ১০, SSC 27/28 ও HSC 28
               </h1>
               <p className="text-[11px] sm:text-xs text-[var(--text-muted)]">
-                সরাসরি ব্রাউজারে ১ ক্লিকেই অটো-ডিসকাউন্ট নিয়ে ভর্তি হোন (ক্লাস ৬–১০, SSC 27/28, HSC 28 ও বই):
+                ক্লাস সিলেক্ট করে সরাসরি অটো-ডিসকাউন্ট ({AFFILIATE_CODE}) চেকআউটে ভর্তি হোন:
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-1.5 shrink-0">
               {[
                 { label: "Class 10 Science", href: `https://rakibsclassroom.com/bundles/acs-class-10-science-full/checkout?ref=${AFFILIATE_CODE}&coupon=EARLYBIRD` },
                 { label: "Class 10 Arts", href: `https://rakibsclassroom.com/bundles/acs-class-10-arts-full/checkout?ref=${AFFILIATE_CODE}&coupon=EARLYBIRD` },
-                { label: "Class 10 PCMMB", href: `https://rakibsclassroom.com/bundles/acs-class-10-pcmmb/checkout?ref=${AFFILIATE_CODE}&coupon=EARLYBIRD` },
                 { label: "Class 9 (SSC 28)", href: `https://rakibsclassroom.com/bundles/acs-class-9-science-full/checkout?ref=${AFFILIATE_CODE}&coupon=EARLYBIRD` },
+                { label: "Class 8 Full", href: `https://rakibsclassroom.com/courses/acs-class8/checkout?ref=${AFFILIATE_CODE}&coupon=EARLYBIRD` },
                 { label: "HSC 28 EBI", href: `https://rakibsclassroom.com/bundles/hsc-28-ebi-full-hsc-combo-acs/checkout?ref=${AFFILIATE_CODE}` },
                 { label: "HSC 28 PCMB", href: `https://rakibsclassroom.com/bundles/hsc-28-pcmb-full/checkout?ref=${AFFILIATE_CODE}` },
                 { label: "SSC 27", href: `https://rakibsclassroom.com/courses/smc27/checkout?ref=${AFFILIATE_CODE}` },
