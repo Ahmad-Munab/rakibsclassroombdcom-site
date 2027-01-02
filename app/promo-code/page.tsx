@@ -94,7 +94,7 @@ const PROMO_FAQS = [
     a: `আমাদের ভেরিফায়েড অফিশিয়াল পার্টনার কোড হলো ${AFFILIATE_CODE}। আপনি rakibsclassroom.com/a/${AFFILIATE_CODE} পেজে গিয়ে সরাসরি অফিশিয়াল ভেরিফিকেশন চেক করতে পারবেন।`,
   },
   {
-    q: "প্রোমো কোড দিলে কি Ex-ACS স্টুডেন্ট ৳৫০০ ডিসকাউন্ট বাতিল হয়ে যাবে?",
+    q: "প্রোমো কোড দিলে কি Ex-ACS স্টুডেন্ট (৳১,০০০ পর্যন্ত) ডিসকাউন্ট বাতিল হয়ে যাবে?",
     a: "না! ক্লাস ৬–১০ এবং SSC 27-এ Ex-ACS/AFS স্টুডেন্ট ভেরিফিকেশন ডিসকাউন্টের সাথে আমাদের পার্টনার কোড (RCSAVE) আলাদাভাবে যুক্ত হয়—কোনো ডিসকাউন্ট বাতিল হয় না।",
   },
   {
@@ -157,7 +157,7 @@ export default async function PromoCodePage() {
                 ভুয়া বা এক্সপায়ার্ড কোডে সময় নষ্ট না করে সরাসরি অফিশিয়াল পার্টনার কোড{" "}
                 <strong className="text-white font-mono">{AFFILIATE_CODE}</strong> ব্যবহার
                 করুন। ক্লাস ৬–১০, SSC 27 মাস্টার কোর্স এবং HSC 28-এর যেকোনো বান্ডেলে ইনস্ট্যান্ট
-                পার্টনার ছাড়ের পাশাপাশি পাবেন Ex-ACS ৳৫০০ ডিসকাউন্ট গাইড ও সরাসরি WhatsApp সাপোর্ট।
+                পার্টনার ছাড়ের পাশাপাশি পাবেন Ex-ACS ৳১,০০০ পর্যন্ত ডিসকাউন্ট গাইড ও সরাসরি WhatsApp সাপোর্ট।
               </p>
 
               <div className="mt-6">
@@ -241,7 +241,7 @@ export default async function PromoCodePage() {
               </h2>
               <ul className="mt-3 space-y-2 text-xs sm:text-sm text-[var(--text-muted)]">
                 <li>• শুধু অফিশিয়াল EARLYBIRD / Ex-ACS ছাড় পাবেন</li>
-                <li>• অতিরিক্ত ৳১৫০–৳২০০ ইনস্ট্যান্ট পার্টনার ছাড় মিস করবেন</li>
+                <li>• অতিরিক্ত ৳২০০–৳৩০০ ইনস্ট্যান্ট পার্টনার ছাড় মিস করবেন</li>
                 <li>• SSC 27 মাস্টার কোর্সে কোনো অটো-ডিসকাউন্ট নেই (৳৩,৫০০ পুরোটা দিতে হবে)</li>
                 <li>• পেমেন্ট বা কিস্তি সমস্যায় আলাদা পার্টনার হেল্পলাইন নেই</li>
               </ul>
@@ -253,7 +253,7 @@ export default async function PromoCodePage() {
                 আমাদের ভেরিফায়েড লিংকে ({AFFILIATE_CODE}) ভর্তি হলে
               </span>
               <h2 className="mt-1 text-lg font-extrabold text-[var(--text-primary)]">
-                অফিশিয়াল ছাড় + অতিরিক্ত ৳১৫০–৳২০০ ইনস্ট্যান্ট বোনাস!
+                অফিশিয়াল ছাড় + অতিরিক্ত ৳২০০–৳৩০০ ইনস্ট্যান্ট বোনাস!
               </h2>
               <ul className="mt-3 space-y-2 text-xs sm:text-sm text-[var(--text-primary)] font-medium">
                 <li className="flex items-start gap-2">
@@ -262,7 +262,7 @@ export default async function PromoCodePage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />
-                  <span>SSC 27-এ সরাসরি <strong>-৳১৫০</strong> এবং ক্লাস ৬–১০ / HSC 28 ফুল বান্ডেলে <strong>-৳২০০</strong> অতিরিক্ত ছাড়</span>
+                  <span>SSC 27-এ সরাসরি <strong>-৳২০০</strong> এবং ক্লাস ৬–১০ ফুল বান্ডেলে <strong>-৳৩০০</strong> অতিরিক্ত ছাড়</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />

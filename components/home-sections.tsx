@@ -379,7 +379,7 @@ export function HeroSection({
           <div className="relative z-10 rounded-[calc(1.6rem-2px)] bg-gradient-to-r from-[#eff6ff] via-[#ffffff] to-[#ecfdf5] p-4 sm:p-5 [html[data-theme='dark']_&]:from-[#0f172a] [html[data-theme='dark']_&]:via-[#111827] [html[data-theme='dark']_&]:to-[#064e3b]/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="flex items-start sm:items-center gap-3.5">
               <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1d4ed8] to-[#0ea5e9] text-white font-black text-base shadow-md shadow-blue-600/30">
-                ৫০%
+                ৬০%
               </span>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -391,8 +391,8 @@ export function HeroSection({
                   </h2>
                 </div>
                 <p className="mt-1 text-xs sm:text-sm font-semibold text-[var(--text-secondary)]">
-                  এখন মাত্র <strong className="text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">৫০% টাকা</strong> দিয়েই ক্লাস শুরু করুন — বাকি{" "}
-                  <strong className="text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">৫০% পরবর্তী ৩০ দিনের মধ্যে</strong> পরিশোধ করুন!
+                  এখন মাত্র <strong className="text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">৬০% টাকা</strong> দিয়েই ক্লাস শুরু করুন — বাকি{" "}
+                  <strong className="text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">৪০% পরবর্তী ৪৫ দিনের মধ্যে</strong> পরিশোধ করুন!
                 </p>
               </div>
             </div>
@@ -1240,7 +1240,7 @@ export function TrustGridSection({ totalCourses }: TrustGridSectionProps) {
     },
     {
       title: "কিস্তিতে ভর্তির সুবিধা (৬০% + ৪০%)",
-      desc: "একসাথে পুরো টাকা দিতে সমস্যা? বড় একাডেমিক কোর্সে প্রথমে ৫০% এবং বাকি ৫০% ৩০ দিনের মধ্যে পরিশোধ করেই ভর্তি হতে পারবেন।",
+      desc: "একসাথে পুরো টাকা দিতে সমস্যা? বড় একাডেমিক কোর্সে প্রথমে ৬০% এবং বাকি ৪০% পরবর্তী ৪৫ দিনের মধ্যে পরিশোধ করেই ভর্তি হতে পারবেন।",
       icon: Headphones,
     },
     {

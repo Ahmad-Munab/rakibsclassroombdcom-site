@@ -90,7 +90,7 @@ export default async function HowToEnrollPage() {
             </h1>
             <p className="mt-3 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
               সঠিক নিয়মে ভর্তি হলে আপনি পাবেন ইনস্ট্যান্ট পার্টনার ডিসকাউন্ট ({AFFILIATE_CODE}),
-              Ex-ACS ৳৫০০ ছাড়ের সুবিধা এবং পুরো বছরজুড়ে আমাদের ডেডিকেটেড WhatsApp সাপোর্ট।
+              Ex-ACS ৳১,০০০ পর্যন্ত ছাড়ের সুবিধা এবং পুরো বছরজুড়ে আমাদের ডেডিকেটেড WhatsApp সাপোর্ট।
             </p>
 
             <div className="mt-6">
