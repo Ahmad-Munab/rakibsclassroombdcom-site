@@ -732,116 +732,81 @@ export default async function CourseDetailPage({
               </div>
 
               <div className="p-5 space-y-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">
-                    <ShieldCheck className="h-4 w-4" />
-                    Official Partner ({AFFILIATE_CODE})
-                  </span>
-                  {!isFree &&
-                    Math.max(pricing.regularPrice, pricing.officialPrice) >
-                      pricing.lowestEffectivePrice && (
-                      <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-black text-white">
-                        -৳
-                        {(
-                          Math.max(pricing.regularPrice, pricing.officialPrice) -
-                          pricing.lowestEffectivePrice
-                        ).toLocaleString("en-US")}{" "}
-                        মোট ছাড়
-                      </span>
-                    )}
-                </div>
-
+                {/* 1. Clean Price + Red Deadline */}
                 {isFree ? (
                   <p className="text-3xl font-black text-green-500">সম্পূর্ণ ফ্রি!</p>
                 ) : (
-                  <div className="space-y-2">
-                    <OfferCountdown variant="badge" />
-                    {/* Clean Main-Site Style Package Box with Regular + Discounted Price */}
-                    <div className="rounded-2xl border-2 border-[var(--text-primary)]/15 bg-[var(--bg-soft)] p-3.5 flex items-center justify-between gap-2">
+                  <div className="space-y-3">
+                    <div className="flex items-end justify-between gap-2">
                       <div>
-                        <p className="text-xs font-extrabold text-[var(--text-primary)]">
-                          Course Only
-                        </p>
-                        <p className="text-[11px] text-[var(--text-muted)]">
-                          {pricing.regularPrice > pricing.officialPrice
-                            ? `রেগুলার ${formatBDT(pricing.regularPrice)} · অফিশিয়াল ${formatBDT(pricing.officialPrice)}`
-                            : pricing.earlyBirdDiscount > 0
-                              ? `${EARLY_BIRD_CODE} + ${AFFILIATE_CODE} সহ`
-                              : `কোড ${AFFILIATE_CODE} সহ`}
-                        </p>
-                      </div>
-                      <div className="text-right shrink-0">
-                        <span className="text-2xl font-black text-emerald-700 [html[data-theme='dark']_&]:text-emerald-400 tabular-nums">
-                          {formatBDT(pricing.lowestEffectivePrice)}
+                        <span className="text-xs font-bold text-emerald-600 [html[data-theme='dark']_&]:text-emerald-400">
+                          সব ছাড়সহ সর্বনিম্ন প্রাইস
                         </span>
-                        {Math.max(pricing.regularPrice, pricing.officialPrice) >
-                          pricing.lowestEffectivePrice && (
-                          <p className="text-[11px] font-semibold text-[var(--text-muted)] line-through tabular-nums">
-                            {formatBDT(
-                              Math.max(pricing.regularPrice, pricing.officialPrice)
-                            )}
-                          </p>
-                        )}
+                        <div className="flex items-baseline gap-2 mt-0.5">
+                          <span className="text-3xl font-black text-[var(--text-primary)] tabular-nums leading-none">
+                            {formatBDT(pricing.lowestEffectivePrice)}
+                          </span>
+                          {Math.max(pricing.regularPrice, pricing.officialPrice) >
+                            pricing.lowestEffectivePrice && (
+                            <span className="text-sm font-semibold text-[var(--text-muted)] line-through tabular-nums">
+                              {formatBDT(
+                                Math.max(pricing.regularPrice, pricing.officialPrice)
+                              )}
+                            </span>
+                          )}
+                        </div>
                       </div>
+                      {course.discountedPrice >= 6000 && category?.slug !== "hsc-28" && (
+                        <span className="rounded-xl bg-[#1d4ed8]/10 border border-[#1d4ed8]/25 px-2.5 py-1.5 text-right text-[11px] font-black text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400 leading-tight">
+                          ৬০% কিস্তি
+                          <span className="block text-xs">
+                            {formatBDT(Math.round(pricing.lowestEffectivePrice * 0.6))}
+                          </span>
+                        </span>
+                      )}
                     </div>
 
-                    {rich.booksAddonPrice > 0 && (
-                      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 flex items-center justify-between">
-                        <span className="text-xs font-bold text-[var(--text-secondary)]">
-                          Course + Books (হোম ডেলিভারি)
-                        </span>
-                        <span className="text-base font-extrabold text-[var(--text-primary)] tabular-nums">
-                          {formatBDT(pricing.lowestEffectivePrice + rich.booksAddonPrice)}
-                        </span>
-                      </div>
-                    )}
+                    <OfferCountdown variant="badge" />
 
-                    {/* Compact 1-line Auto-Stack Breakdown (Shows EARLYBIRD + Ex-ACS + RCSAVE clearly) */}
-                    {(pricing.earlyBirdDiscount > 0 || pricing.exStudentDiscount > 0) && (
-                      <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.07] px-3 py-2 text-[11px] font-bold text-emerald-800 [html[data-theme='dark']_&]:text-emerald-300 leading-snug">
-                        <span>
-                          {pricing.earlyBirdDiscount > 0 &&
-                            `✓ ${EARLY_BIRD_CODE} (-${formatBDT(pricing.earlyBirdDiscount)}) + `}
-                          {pricing.exStudentDiscount > 0 &&
-                            `✓ Ex-ACS (-${formatBDT(pricing.exStudentDiscount)}) + `}
-                          ✓ {AFFILIATE_CODE} (-{formatBDT(pricing.partnerDiscount)})
-                        </span>
-                        {pricing.exStudentDiscount > 0 && (
-                          <span className="block mt-0.5 text-[10px] text-[var(--text-muted)]">
-                            নতুন স্টুডেন্ট (Ex-ACS ছাড়া):{" "}
-                            <strong className="text-[var(--text-primary)]">
-                              {formatBDT(
-                                pricing.lowestEffectivePrice + pricing.exStudentDiscount
-                              )}
-                            </strong>
-                          </span>
-                        )}
-                      </div>
-                    )}
-
-                    {/* Compact 1-line Gift / Kisti Pills */}
-                    {hasFreeGiftBundle && (
-                      <p className="rounded-xl bg-amber-400/15 border border-amber-400/40 px-3 py-1.5 text-[11px] font-extrabold text-amber-900 [html[data-theme='dark']_&]:text-amber-300">
-                        🎁 ফ্রি গিফট: Official Hoodie + Water Bottle (কুরিয়ারে)
+                    {/* 2. Bold Visual 3-Step Arrow Box (Solves logged-out checkout confusion!) */}
+                    <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-3 space-y-2.5">
+                      <p className="text-xs font-black text-[var(--text-primary)]">
+                        কীভাবে {formatBDT(pricing.lowestEffectivePrice)} ডিসকাউন্ট পাবে?
                       </p>
-                    )}
-
-                    {course.discountedPrice >= 6000 && category?.slug !== "hsc-28" && (
-                      <div className="rounded-xl border border-[#1d4ed8]/30 bg-[#1d4ed8]/[0.07] px-3 py-2 flex items-center justify-between gap-2 text-xs">
-                        <span className="font-extrabold text-[var(--text-primary)]">
-                          💳 ৬০/৪০ কিস্তি চালু আছে
-                        </span>
-                        <span className="font-black text-[#1d4ed8] [html[data-theme='dark']_&]:text-sky-400">
-                          আজ মাত্র {formatBDT(Math.round(pricing.lowestEffectivePrice * 0.6))}
-                        </span>
+                      <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-1 text-center">
+                        <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] px-1.5 py-2 shadow-xs">
+                          <span className="block text-[10px] font-black text-emerald-600">ধাপ ১</span>
+                          <span className="block text-[11px] font-extrabold text-[var(--text-primary)] leading-tight mt-0.5">
+                            লগইন করো
+                          </span>
+                        </div>
+                        <span className="text-emerald-600 font-black text-sm">→</span>
+                        <div className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] px-1.5 py-2 shadow-xs">
+                          <span className="block text-[10px] font-black text-emerald-600">ধাপ ২</span>
+                          <span className="block text-[11px] font-extrabold text-[var(--text-primary)] leading-tight mt-0.5">
+                            {AFFILIATE_CODE} অটো বসবে
+                          </span>
+                        </div>
+                        <span className="text-emerald-600 font-black text-sm">→</span>
+                        <div className="rounded-xl bg-emerald-600 text-white px-1.5 py-2 shadow-xs">
+                          <span className="block text-[10px] font-bold opacity-90">ধাপ ৩</span>
+                          <span className="block text-[11px] font-black leading-tight mt-0.5 tabular-nums">
+                            {formatBDT(pricing.lowestEffectivePrice)}!
+                          </span>
+                        </div>
                       </div>
-                    )}
+                      <p className="text-[11px] font-extrabold text-amber-800 [html[data-theme='dark']_&]:text-amber-300 bg-amber-400/20 rounded-lg px-2.5 py-1.5 text-center leading-snug">
+                        ⚠️ লগইন করার আগে ছাড় দেখাবে না — লগইন করলেই সব ছাড় অটো বিয়োগ হবে!
+                      </p>
+                    </div>
                   </div>
                 )}
 
+                {/* 3. Clean Primary + WhatsApp Actions */}
                 <CopyCodeGo
                   href={buyUrl}
                   size="md"
+                  showBrowserWarning={false}
                   label={
                     isFree
                       ? "ফ্রি কোর্সে জয়েন করুন"
