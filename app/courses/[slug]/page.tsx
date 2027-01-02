@@ -369,14 +369,20 @@ export async function generateMetadata({
   }
 
   const pricing = getStackedPriceBreakdown(course);
-  const priceText =
-    course.discountedPrice > 0
-      ? `সর্বনিম্ন ${formatBDT(pricing.lowestEffectivePrice)} (৳${pricing.totalExtraSavings.toLocaleString("en-US")} পর্যন্ত ছাড় — কোড: ${AFFILIATE_CODE})`
-      : "সম্পূর্ণ ফ্রি কোর্স";
+  const isFreeCourse = course.discountedPrice <= 0;
+  const strikePrice = Math.max(pricing.regularPrice, pricing.officialPrice);
+  const totalSavings = Math.max(0, strikePrice - pricing.lowestEffectivePrice);
+  const priceText = !isFreeCourse
+    ? `৳${pricing.lowestEffectivePrice.toLocaleString("en-US")} (৳${totalSavings.toLocaleString("en-US")} ছাড় — কোড: ${AFFILIATE_CODE})`
+    : "সম্পূর্ণ ফ্রি কোর্স";
 
   return {
-    title: `${course.title} — কুপন কোড (${AFFILIATE_CODE}), সিলেবাস ও ভর্তি গাইড`,
-    description: `${course.title} — ${priceText}। ক্লাস সংখ্যা, টিচার প্যানেল, সময়সূচি, EARLYBIRD + Ex-Student ছাড় ও সরাসরি ব্রাউজার ভর্তি লিংক।`,
+    title: isFreeCourse
+      ? `${course.title} (Free Course)`
+      : `${course.title} — ${AFFILIATE_CODE} Discount`,
+    description: isFreeCourse
+      ? `${course.title} — Rakib's Classroom × ACS-এর ১০০% ফ্রি কোর্স। ক্লাস সংখ্যা, টিচার প্যানেল ও সরাসরি জয়েন লিংক।`
+      : `${course.title} — ${priceText}। EARLYBIRD + Ex-ACS + ${AFFILIATE_CODE} অটো-ডিসকাউন্ট, ৬০/৪০ কিস্তি ও সরাসরি ব্রাউজার চেকআউট লিংক।`,
     alternates: {
       canonical: `/courses/${course.slug}`,
     },
@@ -823,28 +829,6 @@ export default async function CourseDetailPage({
                         </span>
                       </div>
                     )}
-
-                    {category?.slug === "hsc-28" && course.discountedPrice >= 9000 && (
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] pt-0.5">
-                        <span className="font-bold text-[var(--text-muted)]">কম বাজেটে:</span>
-                        <a
-                          href={`https://rakibsclassroom.com/bundles/hsc-28-ebi-full-hsc-combo-acs?ref=${AFFILIATE_CODE}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="rounded-lg bg-emerald-500/15 px-2 py-1 font-extrabold text-emerald-700 [html[data-theme='dark']_&]:text-emerald-300 hover:bg-emerald-500/25"
-                        >
-                          EBI Combo →
-                        </a>
-                        <a
-                          href={`https://rakibsclassroom.com/bundles/hsc-28-pcmb-1st-year-full?ref=${AFFILIATE_CODE}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="rounded-lg bg-sky-500/15 px-2 py-1 font-extrabold text-sky-700 [html[data-theme='dark']_&]:text-sky-300 hover:bg-sky-500/25"
-                        >
-                          PCMB 1st Year →
-                        </a>
-                      </div>
-                    )}
                   </div>
                 )}
 
@@ -857,22 +841,6 @@ export default async function CourseDetailPage({
                       : `${AFFILIATE_CODE} দিয়ে ভর্তি হোন`
                   }
                 />
-
-                {/* Anonymous Visitor Capture: Save Offer / Share with Parents on WhatsApp */}
-                {!isFree && (
-                  <a
-                    href={buildWhatsAppUrl(
-                      data.settings.whatsappNumber,
-                      `হাই! আমি "${course.title}" (${formatBDT(pricing.lowestEffectivePrice)}) কোর্সটির অফিশিয়াল ${AFFILIATE_CODE} ডিসকাউন্ট ও কিস্তি লিংকটি আব্বু-আম্মুকে দেখানোর জন্য / পরে ভর্তি হওয়ার জন্য সেভ রাখতে চাই।`
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/[0.07] px-3 py-2 text-[11px] font-extrabold text-emerald-700 [html[data-theme='dark']_&]:text-emerald-300 hover:bg-emerald-500/15 transition text-center"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5 shrink-0" />
-                    <span>পরে কিনবে / আব্বু-আম্মুকে দেখাবে? অফারটি WhatsApp-এ সেভ রাখো</span>
-                  </a>
-                )}
               </div>
             </aside>
           </div>
@@ -911,7 +879,9 @@ export default async function CourseDetailPage({
         categories={data.categories}
         featuredCourses={data.featuredCourses}
       />
-      <FloatingWhatsapp whatsappNumber={data.settings.whatsappNumber} />
+      <div className="hidden lg:block">
+        <FloatingWhatsapp whatsappNumber={data.settings.whatsappNumber} />
+      </div>
 
       {/* Mobile Sticky Quick-Enroll + WhatsApp Action Bar */}
       <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur-xl px-3 py-2.5 shadow-[0_-8px_24px_rgba(15,23,42,0.12)]">
