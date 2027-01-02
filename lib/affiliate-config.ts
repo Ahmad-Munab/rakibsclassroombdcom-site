@@ -178,6 +178,35 @@ export function ensureRefLink(url?: string | null): string {
 }
 
 /**
+ * Builds a direct rakibsclassroom.com /checkout?ref=RCSAVE(&coupon=EARLYBIRD) URL
+ * so students land directly on Checkout with Course Only selected and all discounts auto-stacking.
+ */
+export function buildDirectCheckoutLink(
+  url?: string | null,
+  includeEarlyBird = false
+): string {
+  const raw = (url || "").trim();
+  if (!raw) return HOME_REF_LINK;
+  try {
+    const parsed = new URL(raw);
+    const cleanPath = parsed.pathname.replace(/\/+$/, "");
+    if (
+      (cleanPath.startsWith("/bundles/") || cleanPath.startsWith("/courses/")) &&
+      !cleanPath.endsWith("/checkout")
+    ) {
+      parsed.pathname = `${cleanPath}/checkout`;
+    }
+    parsed.searchParams.set("ref", AFFILIATE_CODE);
+    if (includeEarlyBird) {
+      parsed.searchParams.set("coupon", EARLY_BIRD_CODE);
+    }
+    return parsed.toString();
+  } catch {
+    return ensureRefLink(raw);
+  }
+}
+
+/**
  * Always resolves to the canonical WhatsApp number (8801581981332).
  */
 export function resolveWhatsappNumber(_raw?: string | null): string {

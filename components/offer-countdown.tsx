@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { Clock } from "lucide-react";
 
-// 31 December 2026 23:59:59 Bangladesh Standard Time (UTC+06:00)
-const DEADLINE_MS = new Date("2026-12-31T23:59:59+06:00").getTime();
+// 14 January 2027 23:59:59 Bangladesh Standard Time (UTC+06:00)
+const DEADLINE_MS = new Date("2027-01-14T23:59:59+06:00").getTime();
 
 interface TimeLeft {
   days: number;
@@ -53,7 +53,7 @@ export function OfferCountdown({
 
   const timeText = left
     ? `${left.days}দিন ${pad2(left.hours)}:${pad2(left.minutes)}:${pad2(left.seconds)}`
-    : "৩১ ডিসেঃ শেষ";
+    : "১৪ জানুঃ শেষ";
 
   if (variant === "compact") {
     return (
@@ -72,7 +72,7 @@ export function OfferCountdown({
         className={`inline-flex items-center gap-2 rounded-xl bg-red-600/15 border border-red-500/40 px-3 py-1.5 text-xs font-black text-red-400 tabular-nums ${className}`}
       >
         <Clock className="h-3.5 w-3.5 text-red-500 animate-pulse shrink-0" />
-        <span>৩১ ডিসেঃ অফার শেষ হতে বাকি: {timeText}</span>
+        <span>১৪ জানুঃ অফার শেষ হতে বাকি: {timeText}</span>
       </div>
     );
   }
@@ -83,7 +83,7 @@ export function OfferCountdown({
     >
       <span className="inline-flex items-center gap-1.5">
         <span className="h-2 w-2 rounded-full bg-red-600 animate-pulse shrink-0" />
-        ৩১ ডিসেম্বর অফার শেষ!
+        ১৪ জানুয়ারি অফার শেষ!
       </span>
       <span className="font-mono tracking-tight">{timeText}</span>
     </div>
@@ -105,14 +105,14 @@ export function OfferTopBar() {
 
   const timeText = left
     ? `${left.days}দিন ${pad2(left.hours)}:${pad2(left.minutes)}:${pad2(left.seconds)}`
-    : "৩১ ডিসেঃ শেষ";
+    : "১৪ জানুঃ শেষ";
 
   return (
     <div className="pointer-events-auto w-full bg-gradient-to-r from-red-600 via-rose-600 to-red-600 text-white px-3 py-1 text-center text-[11px] sm:text-xs font-extrabold shadow-sm">
       <div className="mx-auto max-w-6xl flex items-center justify-center gap-2 flex-wrap">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full bg-amber-300 animate-pulse shrink-0" />
-          <span>৩১ ডিসেঃ ৳১,০০০ আর্লি বার্ড শেষ! কোড RCSAVE + ৬০% কিস্তি</span>
+          <span>১৪ জানুঃ পর্যন্ত ৳১,০০০ আর্লি বার্ড + কোড RCSAVE + ৬০% কিস্তি!</span>
         </span>
         <span className="rounded bg-black/25 px-1.5 py-0.5 font-mono text-[10px] sm:text-[11px] tabular-nums">
           ⏳ {timeText}

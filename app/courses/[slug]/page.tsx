@@ -18,6 +18,7 @@ import {
   AFFILIATE_CODE,
   EARLY_BIRD_CODE,
   SITE_URL,
+  buildDirectCheckoutLink,
   ensureRefLink,
   getStackedPriceBreakdown,
 } from "@/lib/affiliate-config";
@@ -431,7 +432,9 @@ export default async function CourseDetailPage({
     course.highlights
   );
 
-  const buyUrl = ensureRefLink(course.affiliateLink);
+  const buyUrl = isFree
+    ? ensureRefLink(course.affiliateLink)
+    : buildDirectCheckoutLink(course.affiliateLink, pricing.earlyBirdDiscount > 0);
   const waHref = buildWhatsAppUrl(
     data.settings.whatsappNumber,
     course.whatsappMessage?.trim() ||
@@ -784,6 +787,22 @@ export default async function CourseDetailPage({
                         <span className="text-base font-extrabold text-[var(--text-primary)] tabular-nums">
                           {formatBDT(pricing.lowestEffectivePrice + rich.booksAddonPrice)}
                         </span>
+                      </div>
+                    )}
+
+                    {/* Compact 1-line Auto-Stack Breakdown (Explains ৳14k -> ৳11.7k clearly) */}
+                    {pricing.earlyBirdDiscount > 0 && (
+                      <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.07] px-3 py-2 text-[11px] font-bold text-emerald-800 [html[data-theme='dark']_&]:text-emerald-300 leading-snug">
+                        <span>
+                          ✓ {EARLY_BIRD_CODE} (-{formatBDT(pricing.earlyBirdDiscount)}) + ✓{" "}
+                          {AFFILIATE_CODE} (-{formatBDT(pricing.partnerDiscount)}) অটো বসবে
+                        </span>
+                        {course.discountedPrice >= 11000 && (
+                          <span className="block mt-0.5 text-emerald-700 [html[data-theme='dark']_&]:text-emerald-400">
+                            ★ পুরাতন (Ex-ACS) স্টুডেন্ট হলে আরও -৳১,০০০ →{" "}
+                            <strong>{formatBDT(pricing.lowestEffectivePrice - 1000)}</strong>!
+                          </span>
+                        )}
                       </div>
                     )}
 

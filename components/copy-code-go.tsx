@@ -29,6 +29,11 @@ export function CopyCodeGo({
 
   const handleCopyOnly = async () => {
     try {
+      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+      w.gtag?.("event", "copy_code", {
+        code: AFFILIATE_CODE,
+        target_url: targetUrl,
+      });
       await navigator.clipboard.writeText(AFFILIATE_CODE);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
@@ -121,12 +126,18 @@ export function CopyCodeGo({
       </div>
 
       {showBrowserWarning && (
-        <p className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
-          <Globe className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
-          <span>
-            ব্রাউজারে ওপেন করলেই <strong className="font-mono text-[var(--text-primary)]">{AFFILIATE_CODE}</strong> অটো-অ্যাপ্লাই হবে।
-          </span>
-        </p>
+        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-amber-900 [html[data-theme='dark']_&]:text-amber-200">
+          <div className="flex items-start gap-1.5">
+            <Globe className="h-3.5 w-3.5 shrink-0 mt-0.5 text-amber-600 [html[data-theme='dark']_&]:text-amber-400" />
+            <span>
+              <strong>অটো-ডিসকাউন্ট টিপস:</strong> চেকআউট পেজে ২–৩ সেকেন্ড অপেক্ষা
+              করলেই <strong className="font-mono">{AFFILIATE_CODE}</strong> অটো বসে
+              যাবে। অন্য ট্যাব/ডিভাইসে খুললে{" "}
+              <strong>&quot;রেফারেল / অ্যাফিলিয়েট কোড&quot;</strong> বক্সে{" "}
+              <strong className="font-mono">{AFFILIATE_CODE}</strong> বসিয়ে Apply দিন!
+            </span>
+          </div>
+        </div>
       )}
     </div>
   );
